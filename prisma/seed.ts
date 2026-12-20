@@ -102,30 +102,224 @@ async function seedRegionAndMasterData(): Promise<void> {
 
 async function seedCmsDefaults(): Promise<void> {
   // Autentikasi akun & password dikelola penuh oleh SSO Takmir Digital (zero local passwords).
+  const officialVisionDoc = JSON.stringify({
+    type: "doc",
+    content: [
+      {
+        type: "blockquote",
+        content: [
+          {
+            type: "paragraph",
+            content: [
+              {
+                type: "text",
+                marks: [{ type: "italic" }],
+                text: "“Terwujudnya ekosistem masjid Nahdlatul Ulama yang tertata, makmur, terawat, mandiri, inklusif dan berdaya sebagai pusat peribadatan, dakwah, pendidikan, pemberdayaan umat dan peradaban masyarakat.”",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  });
+
+  const officialMissionDoc = JSON.stringify({
+    type: "doc",
+    content: [
+      {
+        type: "paragraph",
+        content: [
+          {
+            type: "text",
+            text: "Untuk mewujudkan visi tersebut, LTM NU Kota Tangerang menetapkan enam misi:",
+          },
+        ],
+      },
+      {
+        type: "orderedList",
+        content: [
+          {
+            type: "listItem",
+            content: [
+              {
+                type: "paragraph",
+                content: [
+                  {
+                    type: "text",
+                    marks: [{ type: "bold" }],
+                    text: "Memperkuat tata kelola kelembagaan dan administrasi masjid ",
+                  },
+                  {
+                    type: "text",
+                    text: "melalui pendataan, pemetaan, standardisasi, penguatan manajemen, serta digitalisasi pengelolaan masjid.",
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            type: "listItem",
+            content: [
+              {
+                type: "paragraph",
+                content: [
+                  {
+                    type: "text",
+                    marks: [{ type: "bold" }],
+                    text: "Mengembangkan dakwah, pendidikan, dan pembinaan keagamaan ",
+                  },
+                  {
+                    type: "text",
+                    text: "melalui penguatan kapasitas imam, khatib, guru ngaji, kader, remaja masjid, serta pengembangan kegiatan pendidikan dan literasi.",
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            type: "listItem",
+            content: [
+              {
+                type: "paragraph",
+                content: [
+                  {
+                    type: "text",
+                    marks: [{ type: "bold" }],
+                    text: "Meningkatkan kualitas sarana prasarana, kesehatan, dan lingkungan masjid ",
+                  },
+                  {
+                    type: "text",
+                    text: "agar tercipta masjid yang layak, bersih, sehat, aman, nyaman, dan ramah bagi jamaah.",
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            type: "listItem",
+            content: [
+              {
+                type: "paragraph",
+                content: [
+                  {
+                    type: "text",
+                    marks: [{ type: "bold" }],
+                    text: "Mendorong pemberdayaan jamaah, perempuan, dan kemandirian ekonomi masjid ",
+                  },
+                  {
+                    type: "text",
+                    text: "melalui pengembangan potensi masyarakat, keluarga, UMKM, dan unit usaha berbasis masjid.",
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            type: "listItem",
+            content: [
+              {
+                type: "paragraph",
+                content: [
+                  {
+                    type: "text",
+                    marks: [{ type: "bold" }],
+                    text: "Membangun kemitraan dan kolaborasi pengembangan masjid ",
+                  },
+                  {
+                    type: "text",
+                    text: "dengan struktur Nahdlatul Ulama, pemerintah, lembaga pendidikan, dunia usaha, komunitas, dan berbagai pemangku kepentingan.",
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            type: "listItem",
+            content: [
+              {
+                type: "paragraph",
+                content: [
+                  {
+                    type: "text",
+                    marks: [{ type: "bold" }],
+                    text: "Mewujudkan organisasi yang akuntabel, adaptif, dan berkelanjutan ",
+                  },
+                  {
+                    type: "text",
+                    text: "melalui penguatan tata kerja, pengelolaan sumber daya, monitoring, evaluasi, serta pengembangan inovasi kelembagaan.",
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  });
+
+  const officialStrategicGoalsDoc = JSON.stringify({
+    type: "doc",
+    content: [
+      {
+        type: "paragraph",
+        content: [
+          {
+            type: "text",
+            text: "Pelaksanaan Misi tersebut diarahkan untuk mencapai 8 tujuan strategis:",
+          },
+        ],
+      },
+      {
+        type: "orderedList",
+        content: [
+          "Terwujudnya kelembagaan LTMNU yang tertata dan terkoordinasi.",
+          "Terbangunnya sistem pendataan, pemetaan, dan administrasi masjid yang akurat.",
+          "Meningkatnya kapasitas takmir dan profesionalisme pengelolaan masjid.",
+          "Berkembangnya dakwah, pendidikan, kaderisasi, dan moderasi beragama di lingkungan masjid.",
+          "Meningkatnya kualitas infrastruktur, kebersihan, kesehatan, dan keamanan masjid.",
+          "Menguatnya pemberdayaan jamaah, perempuan, keluarga, dan ekonomi berbasis masjid.",
+          "Terbangunnya jejaring kemitraan dan kolaborasi lintas sektor.",
+          "Terwujudnya program pembinaan masjid yang terukur, terdokumentasi, dan berkelanjutan.",
+        ].map((goal) => ({
+          type: "listItem",
+          content: [
+            {
+              type: "paragraph",
+              content: [{ type: "text", text: goal }],
+            },
+          ],
+        })),
+      },
+    ],
+  });
+
   await prisma.organizationProfile.upsert({
     where: { id: "default" },
-    update: {},
+    update: {
+      vision: officialVisionDoc,
+      missionJson: [officialMissionDoc],
+      strategicGoalsJson: [officialStrategicGoalsDoc],
+      secretariatAddress:
+        "Jl. Irigasi Sipon, Kel. Cipondoh, Kec. Cipondoh, Kota Tangerang",
+      phone: "0852 1869 8609",
+      whatsappNumber: "6285218698609",
+    },
     create: {
       id: "default",
       name: "PC LTMNU Kota Tangerang",
       tagline:
         "Lembaga Takmir Masjid Nahdlatul Ulama Kota Tangerang — Memakmurkan Masjid, Menyejahterakan Umat",
-      vision:
-        "Terwujudnya masjid-masjid di Kota Tangerang yang makmur, transparan, inklusif, dan berdaya secara manajemen Idarah, Imarah, dan Riayah berbasis nilai Ahlussunnah wal Jama'ah An-Nahdliyah.",
-      missionJson: [
-        "Menguatkan tata kelola administrasi dan digitalisasi takmir di 13 kecamatan dan 104 kelurahan Kota Tangerang.",
-        "Mendorong transparansi pengelolaan kas masjid, ZISWAF, dan program kemakmuran umat.",
-        "Mengembangkan program dakwah moderat, khutbah berkualitas, dan pemberdayaan marbot serta jamaah.",
-        "Menyediakan jejaring kolaborasi dan crowdfunding kemakmuran sarana ibadah antar-masjid.",
-      ],
+      vision: officialVisionDoc,
+      missionJson: [officialMissionDoc],
+      strategicGoalsJson: [officialStrategicGoalsDoc],
       skNumber: "SK PCNU Kota Tangerang No. 014/PC.LTMNU/A.II/01/2025",
       skIssuedAt: new Date("2025-01-15T00:00:00.000Z"),
       secretariatAddress:
-        "Gedung PCNU Kota Tangerang, Jl. Jenderal Sudirman, Cikokol, Kec. Tangerang, Kota Tangerang, Banten 15117",
+        "Jl. Irigasi Sipon, Kel. Cipondoh, Kec. Cipondoh, Kota Tangerang",
       mapsExternalUrl: "https://maps.google.com/?q=PCNU+Kota+Tangerang",
       email: "sekretariat@ltmnukotatangerang.com",
-      phone: "(021) 5579-0000",
-      whatsappNumber: "6281200001234",
+      phone: "0852 1869 8609",
+      whatsappNumber: "6285218698609",
     },
   });
 
@@ -200,8 +394,75 @@ async function seedCmsDefaults(): Promise<void> {
     });
   }
 
+  await prisma.takmirDigitalSection.upsert({
+    where: { id: "default" },
+    update: {},
+    create: {
+      id: "default",
+      title: "TakmirDigital",
+      tagline: "Satu Platform, Terintegrasi untuk Kemajuan Masjid.",
+      description:
+        "Sudah saatnya pengelolaan masjid didukung oleh sistem informasi yang tertib, akurat, dan terintegrasi. TakmirDigital hadir sebagai ikhtiar transformasi digital untuk membantu pendataan, pemetaan, administrasi, pengelolaan program, hingga monitoring pengembangan masjid. Bukan sekadar mendata masjid, tetapi menjadikan data sebagai dasar pembinaan, pengambilan keputusan, dan pemberdayaan umat.",
+      badgeTitle: "TakmirDigital",
+      badgeSubtitle: "Platform Digital Pendataan Masjid",
+      ctaLabel: "ISI DATA MASJID",
+      ctaHref: "https://takmirdigital.ltmnukotatangerang.com",
+      imageUrl: null,
+      imageAlt:
+        "Ilustrasi dashboard platform TakmirDigital LTMNU Kota Tangerang",
+      isPublished: true,
+    },
+  });
+
+  const heroSeeds = [
+    {
+      id: "hero-slide-1",
+      title: "Penguatan Ekosistem Masjid NU di 13 Kecamatan Kota Tangerang",
+      subtitle:
+        "Sinergi PC LTMNU bersama pengurus takmir dalam pendataan, pemetaan, standardisasi Idarah, Imarah, dan Riayah untuk memakmurkan masjid secara berkelanjutan.",
+      imageUrl: "/images/hero-masjid-illustration.jpg",
+      imageAlt: "Ilustrasi arsitektur masjid modern LTMNU Kota Tangerang",
+      ctaLabel: "Lihat Program Prioritas",
+      ctaHref: "/program/kegiatan",
+      sortOrder: 1,
+      isActive: true,
+    },
+    {
+      id: "hero-slide-2",
+      title: "Gerebek Masjid: Gerakan Bersih & Sehat 100 Masjid",
+      subtitle:
+        "Kolaborasi takmir, relawan, dan jamaah dalam revitalisasi sanitasi, tempat wudhu ramah lansia, serta perawatan halaman masjid agar ibadah semakin nyaman.",
+      imageUrl: "/images/hero-gerebek-masjid.jpg",
+      imageAlt: "Ilustrasi relawan membersihkan halaman masjid bersama",
+      ctaLabel: "Cek Agenda Lapangan",
+      ctaHref: "/program/kegiatan",
+      sortOrder: 2,
+      isActive: true,
+    },
+    {
+      id: "hero-slide-3",
+      title: "Transparansi Crowdfunding & Keuangan Kemakmuran Masjid",
+      subtitle:
+        "Salurkan infaq pembangunan sarana ibadah dan kafalah marbot melalui sistem pencatatan terverifikasi yang dapat dipantau jamaah secara terbuka.",
+      imageUrl: "/images/hero-crowdfunding-digital.jpg",
+      imageAlt: "Ilustrasi transparansi keuangan digital dan filantropi masjid",
+      ctaLabel: "Jelajahi Crowdfunding",
+      ctaHref: "/program/crowdfunding",
+      sortOrder: 3,
+      isActive: true,
+    },
+  ] as const;
+
+  for (const slide of heroSeeds) {
+    await prisma.heroSlide.upsert({
+      where: { id: slide.id },
+      update: {},
+      create: slide,
+    });
+  }
+
   console.info(
-    "Unified seed completed: Master Wilayah, OrganizationProfile, SiteSetting, and OrganizationTimeline ready (SSO Auth delegated to Takmir Digital).",
+    "Unified seed completed: Master Wilayah, OrganizationProfile, SiteSetting, OrganizationTimeline, TakmirDigitalSection, and 3 HeroSlides ready (SSO Auth delegated to Takmir Digital).",
   );
 }
 

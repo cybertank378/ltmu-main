@@ -1,13 +1,18 @@
 "use client";
 
 import { Building2, Save } from "lucide-react";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import {
   type CmsActionState,
   updateOrganizationProfileAction,
 } from "@/modules/cms/presentation/actions/CmsCoreActions";
 import type { OrganizationProfileRecord } from "@/modules/organization/domain/interfaces/OrganizationProfileInterfaces";
+import {
+  missionsToTiptapJson,
+  plainTextToTiptapJson,
+} from "@/modules/organization/domain/value-objects/orgRichText";
 import { Button } from "@/shared-ui/components/Button";
+import { RichTextEditor } from "@/shared-ui/components/RichTextEditor";
 import TextAreaField from "@/shared-ui/components/TextAreaField";
 import TextField from "@/shared-ui/components/TextField";
 
@@ -23,6 +28,16 @@ export function OrgProfileFormCard({ profile }: OrgProfileFormCardProps) {
     INITIAL_STATE,
   );
 
+  const [visionJson, setVisionJson] = useState(() =>
+    plainTextToTiptapJson(profile?.vision ?? ""),
+  );
+  const [missionsJson, setMissionsJson] = useState(() =>
+    missionsToTiptapJson(profile?.missionJson ?? []),
+  );
+  const [strategicGoalsJson, setStrategicGoalsJson] = useState(() =>
+    missionsToTiptapJson(profile?.strategicGoalsJson ?? []),
+  );
+
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
       <div className="flex items-start gap-3 border-b border-slate-100 pb-4">
@@ -34,8 +49,8 @@ export function OrgProfileFormCard({ profile }: OrgProfileFormCardProps) {
             Profil Resmi Lembaga
           </h2>
           <p className="text-xs text-slate-500">
-            Informasi identitas, nomor SK, visi, misi, dan kontak sekretariat
-            yang tampil di halaman Profil publik.
+            Informasi identitas, nomor SK, visi, misi (editor rich text Tiptap),
+            dan kontak sekretariat yang tampil di halaman Profil publik.
           </p>
         </div>
       </div>
@@ -72,27 +87,53 @@ export function OrgProfileFormCard({ profile }: OrgProfileFormCardProps) {
           />
         </div>
 
-        {/* Visi & Misi */}
+        {/* Visi, Misi & 8 Tujuan Strategis (Tiptap Rich Text Editor) */}
         <div className="space-y-4 border-t border-slate-100 pt-5">
           <h3 className="text-xs font-bold uppercase tracking-wider text-ltmnu-900">
-            2. Visi &amp; Misi Lembaga
+            2. Visi, Misi &amp; 8 Tujuan Strategis (Tiptap Editor)
           </h3>
-          <TextAreaField
-            id="org-vision"
-            name="vision"
-            label="Visi Lembaga"
-            rows={3}
-            defaultValue={profile?.vision ?? ""}
-            required
-          />
-          <TextAreaField
-            id="org-missions"
-            name="missionsText"
-            label="Misi Lembaga (tulis satu poin di setiap baris)"
-            rows={4}
-            defaultValue={profile?.missionJson.join("\n") ?? ""}
-            required
-          />
+
+          <div className="space-y-1.5">
+            <p className="text-xs font-semibold text-slate-700">Visi Lembaga</p>
+            <input type="hidden" name="vision" value={visionJson} />
+            <RichTextEditor
+              draftKey="ltmnu-org-vision-draft"
+              initialJson={visionJson}
+              placeholder="Tuliskan visi resmi lembaga..."
+              minHeightClass="min-h-28"
+              onChangeJson={setVisionJson}
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <p className="text-xs font-semibold text-slate-700">Misi Lembaga</p>
+            <input type="hidden" name="missionsText" value={missionsJson} />
+            <RichTextEditor
+              draftKey="ltmnu-org-missions-draft"
+              initialJson={missionsJson}
+              placeholder="Tuliskan misi resmi lembaga..."
+              minHeightClass="min-h-40"
+              onChangeJson={setMissionsJson}
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <p className="text-xs font-semibold text-slate-700">
+              8 Tujuan Strategis
+            </p>
+            <input
+              type="hidden"
+              name="strategicGoalsText"
+              value={strategicGoalsJson}
+            />
+            <RichTextEditor
+              draftKey="ltmnu-org-strategic-goals-draft"
+              initialJson={strategicGoalsJson}
+              placeholder="Tuliskan 8 tujuan strategis lembaga..."
+              minHeightClass="min-h-40"
+              onChangeJson={setStrategicGoalsJson}
+            />
+          </div>
         </div>
 
         {/* Sekretariat & Kontak */}

@@ -1,9 +1,10 @@
 "use client";
 
-import { Building2, ChevronDown, LogIn, Menu, X } from "lucide-react";
+import { ChevronDown, LogIn, Menu, X } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/shared-ui/components/Button";
+import { LtmnuLogo } from "@/shared-ui/components/Icons";
 
 interface PublicNavbarProps {
   readonly siteName: string;
@@ -13,17 +14,14 @@ const PROGRAM_SUBLINKS = [
   {
     label: "Program Prioritas & Agenda",
     href: "/program/kegiatan",
-    desc: "Capaian program strategis & jadwal 13 kecamatan",
   },
   {
     label: "Crowdfunding Kemakmuran",
     href: "/program/crowdfunding",
-    desc: "Penggalangan dana sarana ibadah & marbot",
   },
   {
     label: "Transparansi Keuangan",
     href: "/program/keuangan",
-    desc: "Buku kas terbuka & bukti struk terverifikasi",
   },
 ] as const;
 
@@ -50,8 +48,8 @@ export function PublicNavbar({ siteName }: PublicNavbarProps) {
           onClick={() => navigateTo("/")}
           className="h-auto gap-3 px-0 text-left hover:bg-transparent"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-900 text-amber-300">
-            <Building2 size={20} aria-hidden="true" />
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white p-0.5 shadow-2xs">
+            <LtmnuLogo size={28} title="Logo PC LTMNU Kota Tangerang" />
           </span>
           <span className="min-w-0">
             <span className="block truncate text-sm font-bold tracking-tight text-slate-950">
@@ -114,7 +112,7 @@ export function PublicNavbar({ siteName }: PublicNavbarProps) {
             </Button>
 
             {programMenuOpen ? (
-              <div className="absolute left-0 mt-2 w-80 rounded-2xl border border-slate-200 bg-white p-2 shadow-lg">
+              <div className="absolute left-0 mt-2 w-64 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-lg">
                 {PROGRAM_SUBLINKS.map((sub) => (
                   <Button
                     key={sub.href}
@@ -122,16 +120,13 @@ export function PublicNavbar({ siteName }: PublicNavbarProps) {
                     variant="ghost"
                     fullWidth
                     onClick={() => navigateTo(sub.href)}
-                    className={`h-auto flex-col items-start px-3.5 py-2.5 text-left ${
+                    className={`justify-start px-3.5 py-2.5 text-left text-sm font-medium ${
                       pathname === sub.href
-                        ? "bg-emerald-50 text-emerald-900"
+                        ? "bg-emerald-50 font-semibold text-emerald-900"
                         : "text-slate-800 hover:bg-slate-50"
                     }`}
                   >
-                    <span className="text-sm font-semibold">{sub.label}</span>
-                    <span className="text-xs font-normal text-slate-500">
-                      {sub.desc}
-                    </span>
+                    {sub.label}
                   </Button>
                 ))}
               </div>

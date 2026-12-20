@@ -58,8 +58,13 @@ export async function upsertPriorityProgramAction(
 
   try {
     const { upsertPriorityProgramUseCase } = getCmsContainer();
+    const resolvedAlt =
+      parsed.data.coverImageUrl && !parsed.data.coverImageAlt
+        ? parsed.data.title
+        : parsed.data.coverImageAlt;
     await upsertPriorityProgramUseCase.execute({
       ...parsed.data,
+      coverImageAlt: resolvedAlt,
       actorId: actor.id,
       actorRole: actor.role,
     });
@@ -69,6 +74,7 @@ export async function upsertPriorityProgramAction(
     if (error instanceof AuthError || error instanceof ProgramValidationError) {
       return { ok: false, message: error.message };
     }
+    console.error("[upsertPriorityProgramAction]", error);
     return { ok: false, message: "Gagal menyimpan Program Prioritas." };
   }
 }
@@ -107,6 +113,12 @@ export async function upsertActivityScheduleAction(
     location: String(formData.get("location") ?? ""),
     startDate: String(formData.get("startDate") ?? ""),
     timeLabel: String(formData.get("timeLabel") ?? ""),
+    coverImageUrl: emptyToUndefined(
+      String(formData.get("coverImageUrl") ?? ""),
+    ),
+    coverImageAlt: emptyToUndefined(
+      String(formData.get("coverImageAlt") ?? ""),
+    ),
     isActive: formData.get("isActive") !== "false",
   });
 
@@ -136,6 +148,11 @@ export async function upsertActivityScheduleAction(
         location: parsed.data.location,
         startDate: parsedDate,
         timeLabel: parsed.data.timeLabel,
+        coverImageUrl: parsed.data.coverImageUrl ?? null,
+        coverImageAlt:
+          parsed.data.coverImageUrl && !parsed.data.coverImageAlt
+            ? parsed.data.title
+            : (parsed.data.coverImageAlt ?? null),
         isActive: parsed.data.isActive,
       },
       actorId: actor.id,
@@ -144,6 +161,9 @@ export async function upsertActivityScheduleAction(
     revalidateTag(CACHE_TAGS.ACTIVITY_SCHEDULES, "max");
     return { ok: true, message: "Agenda Kegiatan berhasil disimpan." };
   } catch (error: unknown) {
+    if (!(error instanceof AuthError)) {
+      console.error("[upsertActivityScheduleAction]", error);
+    }
     return {
       ok: false,
       message:

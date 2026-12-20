@@ -11,6 +11,8 @@ export interface ActivityScheduleRecord {
   readonly startDate: Date;
   readonly endDate: Date | null;
   readonly timeLabel: string;
+  readonly coverImageUrl: string | null;
+  readonly coverImageAlt: string | null;
   readonly isActive: boolean;
   readonly updatedAt: Date;
 }
@@ -26,6 +28,8 @@ export interface UpsertActivityScheduleData {
   readonly startDate: Date;
   readonly endDate?: Date | null;
   readonly timeLabel: string;
+  readonly coverImageUrl?: string | null;
+  readonly coverImageAlt?: string | null;
   readonly isActive: boolean;
 }
 

@@ -20,6 +20,8 @@ describe("ListActivitySchedulesUseCase", () => {
         startDate: new Date("2026-03-01T00:00:00.000Z"),
         endDate: null,
         timeLabel: "Ba'da Maghrib — Ust. Ahmad",
+        coverImageUrl: null,
+        coverImageAlt: null,
         isActive: true,
         updatedAt: new Date("2026-03-01T00:00:00.000Z"),
       },

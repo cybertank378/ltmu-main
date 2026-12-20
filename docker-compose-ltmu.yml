@@ -1,3 +1,5 @@
+name: ltmnu-portal
+
 services:
   app:
     build:
@@ -33,14 +35,16 @@ services:
       - "traefik.enable=true"
       - "traefik.docker.network=saas-network"
 
-      # 1. Router utama untuk www.ltmnukotatangerang.com
+      # 1. Router utama untuk www.ltmnukotatangerang.com (priority tertinggi)
       - "traefik.http.routers.ltmnu-www.rule=Host(`www.ltmnukotatangerang.com`)"
+      - "traefik.http.routers.ltmnu-www.priority=100"
       - "traefik.http.routers.ltmnu-www.entrypoints=web"
       - "traefik.http.routers.ltmnu-www.service=ltmnu-portal"
       - "traefik.http.services.ltmnu-portal.loadbalancer.server.port=4000"
 
       # 2. Redirect permanen (301) ltmnukotatangerang.com -> https://www.ltmnukotatangerang.com
       - "traefik.http.routers.ltmnu-apex.rule=Host(`ltmnukotatangerang.com`)"
+      - "traefik.http.routers.ltmnu-apex.priority=100"
       - "traefik.http.routers.ltmnu-apex.entrypoints=web"
       - "traefik.http.routers.ltmnu-apex.middlewares=ltmnu-to-www"
       - "traefik.http.routers.ltmnu-apex.service=ltmnu-portal"
@@ -48,15 +52,36 @@ services:
       - "traefik.http.middlewares.ltmnu-to-www.redirectregex.replacement=https://www.ltmnukotatangerang.com/$${1}"
       - "traefik.http.middlewares.ltmnu-to-www.redirectregex.permanent=true"
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4000/api/health || exit 1"]
+      test: [ "CMD-SHELL", "wget -qO- http://127.0.0.1:4000/api/health || exit 1" ]
       interval: 15s
       timeout: 5s
       retries: 3
       start_period: 25s
 
+  tailscale:
+    image: tailscale/tailscale:latest
+    container_name: ltmnu-tailscale
+    hostname: ltmnu-tailscale
+    restart: unless-stopped
+    environment:
+      - TS_AUTHKEY=${TS_AUTHKEY:-}
+      - TS_HOSTNAME=${TS_HOSTNAME:-ltmnu-portal}
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=false
+      - TS_EXTRA_ARGS=--ssh
+    volumes:
+      - tailscale_state:/var/lib/tailscale
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - net_admin
+      - sys_module
+    networks:
+      - saas-network
+
 volumes:
   ltmnu_uploads:
   ltmnu_private_storage:
+  tailscale_state:
 
 networks:
   saas-network:

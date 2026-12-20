@@ -66,6 +66,8 @@ export class PrismaActivityScheduleRepository
           startDate: data.startDate,
           endDate: data.endDate ?? null,
           timeLabel: data.timeLabel,
+          coverImageUrl: data.coverImageUrl ?? null,
+          coverImageAlt: data.coverImageAlt ?? null,
           isActive: data.isActive,
         },
       });
@@ -86,6 +88,8 @@ export class PrismaActivityScheduleRepository
         startDate: data.startDate,
         endDate: data.endDate ?? null,
         timeLabel: data.timeLabel,
+        coverImageUrl: data.coverImageUrl ?? null,
+        coverImageAlt: data.coverImageAlt ?? null,
         isActive: data.isActive,
       },
     });

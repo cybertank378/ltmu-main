@@ -7,6 +7,7 @@ import {
   getPublicDashboardSummary,
   listPublicDirectory,
 } from "@/modules/publications/application/services/PublicPortalService";
+import { TakmirPublicPortalAdapter } from "@/modules/publications/infrastructure/http/TakmirPublicPortalAdapter";
 
 const directoryQuerySchema = z.object({
   page: z.coerce.number().int().positive().optional(),
@@ -25,15 +26,35 @@ const exportQuerySchema = z.object({
 });
 
 export class PublicPortalQueryService {
-  public getDashboardSummary() {
+  private readonly takmirAdapter: TakmirPublicPortalAdapter;
+
+  public constructor(
+    takmirAdapter: TakmirPublicPortalAdapter = new TakmirPublicPortalAdapter(),
+  ) {
+    this.takmirAdapter = takmirAdapter;
+  }
+
+  public async getDashboardSummary() {
+    const remote = await this.takmirAdapter.getDashboardSummary();
+    if (remote) {
+      return remote;
+    }
     return getPublicDashboardSummary();
   }
 
-  public listDirectory(filter: z.infer<typeof directoryQuerySchema>) {
+  public async listDirectory(filter: z.infer<typeof directoryQuerySchema>) {
+    const remote = await this.takmirAdapter.listDirectory(filter);
+    if (remote) {
+      return remote;
+    }
     return listPublicDirectory(filter);
   }
 
-  public exportDirectoryCsv(filter: z.infer<typeof exportQuerySchema>) {
+  public async exportDirectoryCsv(filter: z.infer<typeof exportQuerySchema>) {
+    const remote = await this.takmirAdapter.exportDirectoryCsv(filter);
+    if (remote) {
+      return remote;
+    }
     return exportPublicDirectoryCsv(filter);
   }
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import { CalendarDays, Clock, MapPin } from "lucide-react";
-import { useMemo, useState } from "react";
+import Image from "next/image";
+import { useState } from "react";
 import { KOTA_TANGERANG_DISTRICTS } from "@/core/constants/tangerang-districts";
 import type {
   ActivityFrequency,
@@ -23,17 +24,15 @@ export function AgendaFilterTabs({ schedules }: AgendaFilterTabsProps) {
   const [frequency, setFrequency] = useState<ActivityFrequency>("DAILY");
   const [district, setDistrict] = useState("ALL");
 
-  const filtered = useMemo(() => {
-    return schedules.filter((item) => {
-      if (item.frequency !== frequency) {
-        return false;
-      }
-      if (district !== "ALL" && item.districtName !== district) {
-        return false;
-      }
-      return true;
-    });
-  }, [schedules, frequency, district]);
+  const filtered = schedules.filter((item) => {
+    if (item.frequency !== frequency) {
+      return false;
+    }
+    if (district !== "ALL" && item.districtName !== district) {
+      return false;
+    }
+    return true;
+  });
 
   return (
     <div className="space-y-6">
@@ -76,38 +75,66 @@ export function AgendaFilterTabs({ schedules }: AgendaFilterTabsProps) {
           {filtered.map((item) => (
             <article
               key={item.id}
-              className="rounded-2xl border border-slate-200 bg-white p-5"
+              className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="rounded-md bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
-                  Kec. {item.districtName}
-                </span>
-                <span className="inline-flex items-center gap-1 text-xs text-slate-500">
-                  <CalendarDays size={13} />
-                  {new Intl.DateTimeFormat("id-ID", {
-                    day: "2-digit",
-                    month: "short",
-                    year: "numeric",
-                  }).format(new Date(item.startDate))}
-                </span>
-              </div>
-              <h3 className="mt-3 text-base font-bold text-slate-950">
-                {item.title}
-              </h3>
-              {item.description ? (
-                <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                  {item.description}
-                </p>
-              ) : null}
-              <div className="mt-4 space-y-1 border-t border-slate-100 pt-3 text-xs text-slate-600">
-                <p className="flex items-center gap-1.5">
-                  <MapPin size={13} className="text-emerald-700" />
-                  <span>{item.location}</span>
-                </p>
-                <p className="flex items-center gap-1.5 font-medium text-emerald-800">
-                  <Clock size={13} />
-                  <span>{item.timeLabel}</span>
-                </p>
+              {item.coverImageUrl ? (
+                <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-slate-100 bg-emerald-950/5">
+                  <Image
+                    src={item.coverImageUrl}
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="scale-110 object-cover opacity-40 blur-lg"
+                  />
+                  <Image
+                    src={item.coverImageUrl}
+                    alt={item.coverImageAlt ?? item.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-contain"
+                  />
+                </div>
+              ) : (
+                <div className="flex aspect-[16/6] w-full items-center justify-center border-b border-slate-100 bg-gradient-to-br from-amber-50 to-slate-100 text-amber-700/60">
+                  <CalendarDays size={28} aria-hidden="true" />
+                </div>
+              )}
+
+              <div className="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-md bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+                      Kec. {item.districtName}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-xs text-slate-500">
+                      <CalendarDays size={13} />
+                      {new Intl.DateTimeFormat("id-ID", {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric",
+                      }).format(new Date(item.startDate))}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-base font-bold text-slate-950">
+                    {item.title}
+                  </h3>
+                  {item.description ? (
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                      {item.description}
+                    </p>
+                  ) : null}
+                </div>
+                <div className="mt-4 space-y-1 border-t border-slate-100 pt-3 text-xs text-slate-600">
+                  <p className="flex items-center gap-1.5">
+                    <MapPin size={13} className="text-emerald-700" />
+                    <span>{item.location}</span>
+                  </p>
+                  <p className="flex items-center gap-1.5 font-medium text-emerald-800">
+                    <Clock size={13} />
+                    <span>{item.timeLabel}</span>
+                  </p>
+                </div>
               </div>
             </article>
           ))}

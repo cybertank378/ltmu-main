@@ -222,7 +222,7 @@ export function RichTextRenderer({
   }
 
   return (
-    <div className={`space-y-4 ${className}`.trim()}>
+    <div className={`min-w-0 space-y-4 break-words ${className}`.trim()}>
       {doc.content.map((node, index) => renderBlockNode(node, `rt-${index}`))}
     </div>
   );

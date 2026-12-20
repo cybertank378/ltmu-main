@@ -32,6 +32,7 @@ export class PrismaOrganizationProfileRepository
     return {
       ...row,
       missionJson: parseMissionList(row.missionJson),
+      strategicGoalsJson: parseMissionList(row.strategicGoalsJson),
     };
   }
 
@@ -45,6 +46,8 @@ export class PrismaOrganizationProfileRepository
         tagline: data.tagline ?? null,
         vision: data.vision,
         missionJson: data.missionJson as unknown as Prisma.InputJsonValue,
+        strategicGoalsJson: (data.strategicGoalsJson ??
+          []) as unknown as Prisma.InputJsonValue,
         skNumber: data.skNumber,
         secretariatAddress: data.secretariatAddress,
         mapsExternalUrl: data.mapsExternalUrl ?? null,
@@ -58,6 +61,8 @@ export class PrismaOrganizationProfileRepository
         tagline: data.tagline ?? null,
         vision: data.vision,
         missionJson: data.missionJson as unknown as Prisma.InputJsonValue,
+        strategicGoalsJson: (data.strategicGoalsJson ??
+          []) as unknown as Prisma.InputJsonValue,
         skNumber: data.skNumber,
         secretariatAddress: data.secretariatAddress,
         mapsExternalUrl: data.mapsExternalUrl ?? null,
@@ -70,6 +75,7 @@ export class PrismaOrganizationProfileRepository
     return {
       ...row,
       missionJson: parseMissionList(row.missionJson),
+      strategicGoalsJson: parseMissionList(row.strategicGoalsJson),
     };
   }
 }

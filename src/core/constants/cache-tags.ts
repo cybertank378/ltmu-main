@@ -12,6 +12,7 @@ export const CACHE_TAGS = {
   GALLERY_ITEMS: "gallery-items",
   CONTACT_INBOX: "contact-inbox",
   SITE_SETTINGS: "site-settings",
+  TAKMIR_DIGITAL: "takmir-digital",
 } as const;
 
 export type CacheTag = (typeof CACHE_TAGS)[keyof typeof CACHE_TAGS];

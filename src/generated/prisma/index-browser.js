@@ -500,6 +500,7 @@ exports.Prisma.OrganizationProfileScalarFieldEnum = {
   tagline: 'tagline',
   vision: 'vision',
   missionJson: 'missionJson',
+  strategicGoalsJson: 'strategicGoalsJson',
   skNumber: 'skNumber',
   skIssuedAt: 'skIssuedAt',
   secretariatAddress: 'secretariatAddress',
@@ -565,6 +566,8 @@ exports.Prisma.ActivityScheduleScalarFieldEnum = {
   startDate: 'startDate',
   endDate: 'endDate',
   timeLabel: 'timeLabel',
+  coverImageUrl: 'coverImageUrl',
+  coverImageAlt: 'coverImageAlt',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -670,6 +673,22 @@ exports.Prisma.SiteSettingScalarFieldEnum = {
   gtmContainerId: 'gtmContainerId',
   seoDefaultTitle: 'seoDefaultTitle',
   seoDefaultDesc: 'seoDefaultDesc',
+  updatedById: 'updatedById',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.TakmirDigitalSectionScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  tagline: 'tagline',
+  description: 'description',
+  badgeTitle: 'badgeTitle',
+  badgeSubtitle: 'badgeSubtitle',
+  ctaLabel: 'ctaLabel',
+  ctaHref: 'ctaHref',
+  imageUrl: 'imageUrl',
+  imageAlt: 'imageAlt',
+  isPublished: 'isPublished',
   updatedById: 'updatedById',
   updatedAt: 'updatedAt'
 };
@@ -932,7 +951,8 @@ exports.Prisma.ModelName = {
   Post: 'Post',
   GalleryItem: 'GalleryItem',
   ContactSubmission: 'ContactSubmission',
-  SiteSetting: 'SiteSetting'
+  SiteSetting: 'SiteSetting',
+  TakmirDigitalSection: 'TakmirDigitalSection'
 };
 
 /**

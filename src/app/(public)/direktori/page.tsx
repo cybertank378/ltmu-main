@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { PublicDirectoryExplorer } from "@/sections/directory/organisms/PublicDirectoryExplorer";
-import { Breadcrumb } from "@/sections/landing/molecules/Breadcrumb";
+import { DirectorySection } from "@/sections/directory/pages/DirectorySection";
 
 export const metadata: Metadata = {
   title: "Direktori Masjid & Mushola | LTMNU Kota Tangerang",
@@ -9,19 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function DirektoriPublikPage() {
-  return (
-    <main className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
-      <div className="space-y-3">
-        <Breadcrumb items={[{ label: "Direktori Masjid" }]} />
-        <h1 className="font-serif text-3xl font-bold tracking-tight text-slate-950">
-          Direktori Masjid &amp; Mushola Kota Tangerang
-        </h1>
-        <p className="max-w-2xl text-sm text-slate-600">
-          Jelajahi data pemetaan masjid dan mushola binaan PC LTMNU Kota
-          Tangerang serta unduh laporan direktori dalam format CSV.
-        </p>
-      </div>
-      <PublicDirectoryExplorer />
-    </main>
-  );
+  return <DirectorySection />;
 }
