@@ -17,6 +17,7 @@ export const orgProfileFormSchema = z.object({
   tagline: z.string().trim().max(240).optional(),
   vision: z.string().trim().min(10, "Visi minimal 10 karakter."),
   missionsText: z.string().trim().min(5, "Minimal satu poin misi wajib diisi."),
+  strategicGoalsText: z.string().trim().optional(),
   skNumber: z.string().trim().min(3, "Nomor SK wajib diisi.").max(160),
   secretariatAddress: z
     .string()
@@ -84,4 +85,36 @@ export const orgTimelineFormSchema = z.object({
     .max(600, "Penjelasan singkat maksimal 600 karakter."),
   sortOrder: z.coerce.number().int().min(0).max(999).default(0),
   isActive: z.boolean().default(true),
+});
+
+export const takmirDigitalFormSchema = z.object({
+  title: z.string().trim().min(2, "Judul wajib diisi.").max(120),
+  tagline: z.string().trim().min(5, "Subjudul / tagline wajib diisi.").max(200),
+  description: z
+    .string()
+    .trim()
+    .min(20, "Deskripsi minimal 20 karakter.")
+    .max(1500, "Deskripsi maksimal 1500 karakter."),
+  badgeTitle: z.string().trim().min(2, "Label utama wajib diisi.").max(80),
+  badgeSubtitle: z
+    .string()
+    .trim()
+    .min(2, "Label keterangan wajib diisi.")
+    .max(120),
+  ctaLabel: z.string().trim().min(2, "Teks tombol wajib diisi.").max(60),
+  ctaHref: z
+    .string()
+    .trim()
+    .min(1, "Link tombol wajib diisi.")
+    .max(300)
+    .refine(
+      (val) =>
+        val.startsWith("https://") ||
+        val.startsWith("http://") ||
+        val.startsWith("/"),
+      "Link tombol harus berupa path internal (/) atau URL https://.",
+    ),
+  imageUrl: z.string().trim().max(500).optional(),
+  imageAlt: z.string().trim().max(200).optional(),
+  isPublished: z.boolean().default(true),
 });

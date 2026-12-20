@@ -1,7 +1,8 @@
 import { getCmsContainer } from "@/core/di/container";
-import { GoodsHibahClaimsPanel } from "@/sections/crowdfunding/organisms/GoodsHibahClaimsPanel";
-import { CrowdfundingManager } from "@/sections/donation/organisms/CrowdfundingManager";
+import { DonationSection } from "@/sections/donation/pages/DonationSection";
 import { requireAdminSession } from "@/security/adminSession";
+
+export const instant = false;
 
 export default async function DashboardCrowdfundingPage() {
   const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
@@ -12,28 +13,15 @@ export default async function DashboardCrowdfundingPage() {
     crowdfundingRepository.listDonations({ limit: 50 }),
   ]);
 
+  const canManage =
+    actor.role === "SUPER_ADMIN" || actor.role === "ADMIN_LTMNU";
+
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="font-serif text-2xl font-bold tracking-tight text-slate-950">
-          Manajemen Crowdfunding &amp; Verifikasi Donasi
-        </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Kelola kampanye kemakmuran masjid dan verifikasi donasi masuk secara
-          atomik ke Buku Kas.
-        </p>
-      </div>
-      <CrowdfundingManager
-        campaigns={campaigns}
-        donations={donations}
-        canVerifyDonations={
-          actor.role === "SUPER_ADMIN" || actor.role === "ADMIN_LTMNU"
-        }
-        canManageCampaigns={
-          actor.role === "SUPER_ADMIN" || actor.role === "ADMIN_LTMNU"
-        }
-      />
-      <GoodsHibahClaimsPanel />
-    </div>
+    <DonationSection
+      campaigns={campaigns}
+      donations={donations}
+      canVerifyDonations={canManage}
+      canManageCampaigns={canManage}
+    />
   );
 }

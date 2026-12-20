@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   LogOut,
   Milestone,
+  MonitorSmartphone,
   Settings,
   Sparkles,
   Wallet,
@@ -20,6 +21,7 @@ import type { ComponentType } from "react";
 import type { UserRole } from "@/modules/auth/domain/entities/UserEntity";
 import { logoutAction } from "@/modules/auth/presentation/actions/AuthActions";
 import { Button } from "@/shared-ui/components/Button";
+import { LtmnuLogo } from "@/shared-ui/components/Icons";
 
 interface AdminSidebarProps {
   readonly userEmail: string;
@@ -62,6 +64,12 @@ const ADMIN_NAV_ITEMS: readonly NavItem[] = [
     label: "Sejarah & Timeline",
     href: "/dashboard/timeline",
     icon: Milestone,
+    roles: ["SUPER_ADMIN", "ADMIN_LTMNU"],
+  },
+  {
+    label: "TakmirDigital",
+    href: "/dashboard/takmir-digital",
+    icon: MonitorSmartphone,
     roles: ["SUPER_ADMIN", "ADMIN_LTMNU"],
   },
   {
@@ -124,8 +132,8 @@ export function AdminSidebar({ userEmail, userRole }: AdminSidebarProps) {
   return (
     <aside className="flex w-full flex-col border-b border-slate-200 bg-ltmnu-950 text-emerald-50 lg:min-h-screen lg:w-64 lg:shrink-0 lg:border-r lg:border-b-0">
       <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-amber-300">
-          <Building2 size={18} aria-hidden="true" />
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-0.5 shadow-xs">
+          <LtmnuLogo size={26} title="Logo CMS LTMNU Kota Tangerang" />
         </div>
         <div className="min-w-0">
           <p className="truncate text-sm font-bold text-white">CMS LTMNU</p>

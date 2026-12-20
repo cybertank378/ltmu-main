@@ -10,6 +10,7 @@ import {
   orgProfileFormSchema,
   orgTimelineFormSchema,
   siteSettingFormSchema,
+  takmirDigitalFormSchema,
 } from "@/modules/cms/infrastructure/validators/cmsCore.validator";
 import { requireAdminSession } from "@/security/adminSession";
 
@@ -107,6 +108,7 @@ export async function updateOrganizationProfileAction(
     tagline: String(formData.get("tagline") ?? ""),
     vision: String(formData.get("vision") ?? ""),
     missionsText: String(formData.get("missionsText") ?? ""),
+    strategicGoalsText: String(formData.get("strategicGoalsText") ?? ""),
     skNumber: String(formData.get("skNumber") ?? ""),
     secretariatAddress: String(formData.get("secretariatAddress") ?? ""),
     mapsExternalUrl: String(formData.get("mapsExternalUrl") ?? ""),
@@ -123,10 +125,23 @@ export async function updateOrganizationProfileAction(
     };
   }
 
-  const missionJson = parsed.data.missionsText
-    .split("\n")
-    .map((line) => line.trim())
-    .filter((line) => line.length > 0);
+  const trimmedMissions = parsed.data.missionsText.trim();
+  const missionJson = trimmedMissions.startsWith("{")
+    ? [trimmedMissions]
+    : parsed.data.missionsText
+        .split("\n")
+        .map((line) => line.trim())
+        .filter((line) => line.length > 0);
+
+  const rawGoals = (parsed.data.strategicGoalsText ?? "").trim();
+  const strategicGoalsJson = rawGoals
+    ? rawGoals.startsWith("{")
+      ? [rawGoals]
+      : rawGoals
+          .split("\n")
+          .map((line) => line.trim())
+          .filter((line) => line.length > 0)
+    : [];
 
   try {
     const { updateOrgProfileUseCase } = getCmsContainer();
@@ -136,6 +151,7 @@ export async function updateOrganizationProfileAction(
         tagline: emptyToNull(parsed.data.tagline),
         vision: parsed.data.vision,
         missionJson,
+        strategicGoalsJson,
         skNumber: parsed.data.skNumber,
         secretariatAddress: parsed.data.secretariatAddress,
         mapsExternalUrl: emptyToNull(parsed.data.mapsExternalUrl),
@@ -401,6 +417,72 @@ export async function rollbackAuditAction(
       ok: false,
       message:
         error instanceof Error ? error.message : "Gagal melakukan rollback.",
+    };
+  }
+}
+
+export async function updateTakmirDigitalSectionAction(
+  _prevState: CmsActionState,
+  formData: FormData,
+): Promise<CmsActionState> {
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
+
+  const parsed = takmirDigitalFormSchema.safeParse({
+    title: String(formData.get("title") ?? ""),
+    tagline: String(formData.get("tagline") ?? ""),
+    description: String(formData.get("description") ?? ""),
+    badgeTitle: String(formData.get("badgeTitle") ?? ""),
+    badgeSubtitle: String(formData.get("badgeSubtitle") ?? ""),
+    ctaLabel: String(formData.get("ctaLabel") ?? ""),
+    ctaHref: String(formData.get("ctaHref") ?? ""),
+    imageUrl: String(formData.get("imageUrl") ?? ""),
+    imageAlt: String(formData.get("imageAlt") ?? ""),
+    isPublished: formData.get("isPublished") !== "false",
+  });
+
+  if (!parsed.success) {
+    return {
+      ok: false,
+      message:
+        parsed.error.issues[0]?.message ?? "Data TakmirDigital tidak valid.",
+    };
+  }
+
+  try {
+    const { updateTakmirDigitalSectionUseCase } = getCmsContainer();
+    await updateTakmirDigitalSectionUseCase.execute({
+      data: {
+        title: parsed.data.title,
+        tagline: parsed.data.tagline,
+        description: parsed.data.description,
+        badgeTitle: parsed.data.badgeTitle,
+        badgeSubtitle: parsed.data.badgeSubtitle,
+        ctaLabel: parsed.data.ctaLabel,
+        ctaHref: parsed.data.ctaHref,
+        imageUrl: emptyToNull(parsed.data.imageUrl),
+        imageAlt: emptyToNull(parsed.data.imageAlt),
+        isPublished: parsed.data.isPublished,
+      },
+      actorId: actor.id,
+      actorRole: actor.role,
+    });
+    revalidateTag(CACHE_TAGS.TAKMIR_DIGITAL, "max");
+    revalidatePath("/dashboard/takmir-digital");
+    revalidatePath("/");
+    return {
+      ok: true,
+      message: parsed.data.isPublished
+        ? "Section TakmirDigital disimpan dan ditampilkan di Serambi."
+        : "Section TakmirDigital disimpan sebagai draft (disembunyikan).",
+    };
+  } catch (error: unknown) {
+    console.error("Failed to update TakmirDigital section:", error);
+    return {
+      ok: false,
+      message:
+        error instanceof AuthError
+          ? error.message
+          : "Gagal menyimpan section TakmirDigital.",
     };
   }
 }
