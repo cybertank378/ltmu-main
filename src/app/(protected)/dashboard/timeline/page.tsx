@@ -1,0 +1,11 @@
+import { getCmsContainer } from "@/core/di/container";
+import { OrgTimelineSection } from "@/sections/organization/pages/OrgTimelineSection";
+import { requireAdminSession } from "@/security/adminSession";
+
+export default async function DashboardTimelinePage() {
+  await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  const { organizationTimelineRepository } = getCmsContainer();
+  const items = await organizationTimelineRepository.listAll();
+
+  return <OrgTimelineSection items={items} />;
+}
