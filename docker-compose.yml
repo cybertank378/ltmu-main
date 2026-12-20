@@ -1,0 +1,57 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ltmnu-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER wajib diisi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD wajib diisi}
+      POSTGRES_DB: ${POSTGRES_DB:-db_ltmnu_portal}
+    volumes:
+      - ltmnu_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB:-db_ltmnu_portal}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - db_internal
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ltmnu-portal-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+    ports:
+      - "127.0.0.1:4000:3000"
+    volumes:
+      - ltmnu_uploads:/app/public/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - db_internal
+      - app_net
+
+volumes:
+  ltmnu_pg_data:
+  ltmnu_uploads:
+
+networks:
+  db_internal:
+    internal: true
+  app_net:
+    driver: bridge

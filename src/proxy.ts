@@ -1,0 +1,167 @@
+import { type NextRequest, NextResponse } from "next/server";
+import { env } from "@/core/config/env";
+import type { UserRole } from "@/modules/auth/domain/entities/UserEntity";
+import { JoseTokenService } from "@/modules/auth/infrastructure/security/JoseTokenService";
+import {
+  extractTenantSubdomain,
+  parseSafeHostname,
+} from "@/modules/tenant/application/services/TenantResolver";
+import { isValidTenantSubdomainSlug } from "@/sections/dashboard/premiumBridge";
+
+const AUTH_COOKIE_NAME = env.AUTH_COOKIE_NAME;
+const tokenService = new JoseTokenService(env.JWT_SECRET, "8h");
+
+function buildContentSecurityPolicy(nonce: string): string {
+  const isProd = process.env.NODE_ENV === "production";
+  return [
+    "default-src 'self'",
+    isProd
+      ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`
+      : "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.r2.dev",
+    "font-src 'self' data:",
+    isProd
+      ? "connect-src 'self' https://*.tile.openstreetmap.org"
+      : "connect-src 'self' https://*.tile.openstreetmap.org ws: wss:",
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ].join("; ");
+}
+
+function applySecurityHeaders(
+  response: NextResponse,
+  cspHeader: string,
+): NextResponse {
+  response.headers.set("Content-Security-Policy", cspHeader);
+  response.headers.set(
+    "Strict-Transport-Security",
+    "max-age=63072000; includeSubDomains; preload",
+  );
+  response.headers.set("X-Content-Type-Options", "nosniff");
+  response.headers.set("X-Frame-Options", "DENY");
+  response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  response.headers.set(
+    "Permissions-Policy",
+    "camera=(), microphone=(), geolocation=()",
+  );
+  return response;
+}
+
+function isProtectedDashboardPath(pathname: string): boolean {
+  return pathname === "/dashboard" || pathname.startsWith("/dashboard/");
+}
+
+function isRoleAllowedForProtectedPath(
+  pathname: string,
+  role: UserRole,
+): boolean {
+  if (
+    pathname === "/dashboard/keuangan" ||
+    pathname.startsWith("/dashboard/keuangan/")
+  ) {
+    return role === "SUPER_ADMIN" || role === "BENDAHARA";
+  }
+
+  if (
+    pathname === "/dashboard/settings" ||
+    pathname.startsWith("/dashboard/settings/") ||
+    pathname === "/dashboard/audit-log" ||
+    pathname.startsWith("/dashboard/audit-log/")
+  ) {
+    return role === "SUPER_ADMIN";
+  }
+
+  return true;
+}
+
+export async function proxy(request: NextRequest): Promise<NextResponse> {
+  const { pathname } = request.nextUrl;
+  const nonce = btoa(crypto.randomUUID());
+  const cspHeader = buildContentSecurityPolicy(nonce);
+
+  const rawHost = request.headers.get("host");
+  const safeHost = rawHost ? parseSafeHostname(rawHost) : null;
+  if (rawHost && !safeHost) {
+    return applySecurityHeaders(
+      NextResponse.json(
+        {
+          success: false,
+          error: {
+            code: "INVALID_HOST_HEADER",
+            message: "Header Host tidak valid.",
+          },
+        },
+        { status: 400 },
+      ),
+      cspHeader,
+    );
+  }
+
+  const tenantSubdomain = safeHost ? extractTenantSubdomain(safeHost) : null;
+  if (
+    tenantSubdomain !== null &&
+    !isValidTenantSubdomainSlug(tenantSubdomain)
+  ) {
+    const unavailableUrl = new URL("/tenant-unavailable", request.url);
+    return applySecurityHeaders(
+      NextResponse.rewrite(unavailableUrl),
+      cspHeader,
+    );
+  }
+
+  if (isProtectedDashboardPath(pathname)) {
+    const authToken = request.cookies.get(AUTH_COOKIE_NAME)?.value;
+    if (!authToken || authToken.trim().length === 0) {
+      const loginUrl = new URL("/login", request.url);
+      return applySecurityHeaders(NextResponse.redirect(loginUrl), cspHeader);
+    }
+
+    const requiresStrictRoleCheck =
+      pathname === "/dashboard/keuangan" ||
+      pathname.startsWith("/dashboard/keuangan/") ||
+      pathname === "/dashboard/settings" ||
+      pathname.startsWith("/dashboard/settings/") ||
+      pathname === "/dashboard/audit-log" ||
+      pathname.startsWith("/dashboard/audit-log/");
+
+    if (requiresStrictRoleCheck) {
+      const sessionPayload = await tokenService.verify(authToken);
+      if (!sessionPayload) {
+        const loginUrl = new URL("/login", request.url);
+        return applySecurityHeaders(NextResponse.redirect(loginUrl), cspHeader);
+      }
+
+      if (!isRoleAllowedForProtectedPath(pathname, sessionPayload.role)) {
+        const forbiddenUrl = new URL("/dashboard?error=forbidden", request.url);
+        return applySecurityHeaders(
+          NextResponse.redirect(forbiddenUrl),
+          cspHeader,
+        );
+      }
+    }
+  }
+
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-nonce", nonce);
+  requestHeaders.set("Content-Security-Policy", cspHeader);
+  if (tenantSubdomain) {
+    requestHeaders.set("x-tenant-slug", tenantSubdomain);
+  }
+
+  return applySecurityHeaders(
+    NextResponse.next({
+      request: {
+        headers: requestHeaders,
+      },
+    }),
+    cspHeader,
+  );
+}
+
+export const config = {
+  matcher: [
+    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+  ],
+};

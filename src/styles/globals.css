@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ltmnu-950: oklch(0.24 0.065 162);
+  --color-ltmnu-900: oklch(0.31 0.08 162);
+  --color-ltmnu-800: oklch(0.41 0.095 160);
+  --color-ltmnu-700: oklch(0.49 0.105 158);
+  --color-ltmnu-100: oklch(0.95 0.025 158);
+  --color-ltmnu-50: oklch(0.98 0.012 158);
+
+  --color-surface: oklch(0.985 0.004 106);
+  --color-surface-elevated: oklch(1 0 0);
+  --color-border-subtle: oklch(0.9 0.006 250);
+  --color-ink: oklch(0.21 0.018 255);
+  --color-ink-muted: oklch(0.46 0.016 255);
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  overflow-x: clip;
+}
