@@ -9,7 +9,7 @@ export interface DeleteHeroSlideInput {
   readonly actorRole: UserRole;
 }
 
-const ALLOWED_ROLES: readonly UserRole[] = ["SUPER_ADMIN", "EDITOR"];
+const ALLOWED_ROLES: readonly UserRole[] = ["SUPER_ADMIN", "ADMIN_LTMNU"];
 
 export class DeleteHeroSlideUseCase {
   private readonly heroSlideRepository: HeroSlideRepository;

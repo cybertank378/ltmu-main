@@ -5,7 +5,7 @@ describe("ContentAuthorizationPolicy", () => {
   it("should allow SUPER_ADMIN and EDITOR full CRUD and restore permissions", () => {
     // Arrange
     const policy = new ContentAuthorizationPolicy();
-    const editor = { userId: "editor-1", role: "EDITOR" };
+    const editor = { userId: "editor-1", role: "ADMIN_LTMNU" };
 
     // Act & Assert
     expect(policy.canCreate(editor)).toBe(true);
@@ -15,17 +15,16 @@ describe("ContentAuthorizationPolicy", () => {
     expect(policy.canRestore(editor)).toBe(true);
   });
 
-  it("should restrict AUTHOR to updating only owned content without publish/delete/restore", () => {
+  it("should deny non-official roles all write/publish/delete/restore permissions", () => {
     // Arrange
     const policy = new ContentAuthorizationPolicy();
-    const author = { userId: "author-1", role: "AUTHOR" };
+    const guest = { userId: "guest-1", role: "PUBLIC" };
 
     // Act & Assert
-    expect(policy.canCreate(author)).toBe(true);
-    expect(policy.canPublish(author)).toBe(false);
-    expect(policy.canUpdate(author, "author-1")).toBe(true);
-    expect(policy.canUpdate(author, "author-2")).toBe(false);
-    expect(policy.canDelete(author)).toBe(false);
-    expect(policy.canRestore(author)).toBe(false);
+    expect(policy.canCreate(guest)).toBe(false);
+    expect(policy.canPublish(guest)).toBe(false);
+    expect(policy.canUpdate(guest, "guest-1")).toBe(false);
+    expect(policy.canDelete(guest)).toBe(false);
+    expect(policy.canRestore(guest)).toBe(false);
   });
 });

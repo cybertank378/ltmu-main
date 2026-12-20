@@ -68,7 +68,7 @@ describe("ConfirmHandoverUseCase", () => {
     };
     const actor: AuthenticatedActor = {
       userId: "usr-a",
-      role: "PengurusMasjid",
+      role: "AdminLtmnu",
       masjidId: "masjid-a",
     };
     const useCase = new ConfirmHandoverUseCase(repository, auditLogger);

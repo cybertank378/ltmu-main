@@ -13,7 +13,7 @@ export interface VerifyDonationInput {
   readonly actorRole: UserRole;
 }
 
-const ALLOWED_ROLES: readonly UserRole[] = ["SUPER_ADMIN", "BENDAHARA"];
+const ALLOWED_ROLES: readonly UserRole[] = ["SUPER_ADMIN", "ADMIN_LTMNU"];
 
 export class VerifyDonationUseCase {
   private readonly crowdfundingRepository: CrowdfundingRepository;
@@ -32,7 +32,7 @@ export class VerifyDonationUseCase {
   ): Promise<VerifiedDonationAtomicResult> {
     if (!ALLOWED_ROLES.includes(input.actorRole)) {
       throw new UnauthorizedRoleError(
-        "Hanya SUPER_ADMIN atau BENDAHARA yang dapat memverifikasi donasi.",
+        "Hanya SUPER_ADMIN atau ADMIN_LTMNU yang dapat memverifikasi donasi.",
       );
     }
 

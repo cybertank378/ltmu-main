@@ -59,62 +59,62 @@ describe("proxy", () => {
     );
   });
 
-  it("should forbid EDITOR from accessing /dashboard/keuangan", async () => {
+  it("should allow ADMIN_LTMNU to access /dashboard/keuangan but forbid /dashboard/settings", async () => {
     // Arrange
-    const editorToken = await tokenService.sign({
-      sub: "editor-1",
-      email: "editor@ltmnukotatangerang.com",
-      role: "EDITOR",
-    });
-    const request = new NextRequest(
-      "https://ltmnukotatangerang.com/dashboard/keuangan",
-      {
-        headers: {
-          cookie: `takmir_session=${editorToken}`,
-        },
-      },
-    );
-
-    // Act
-    const response = await proxy(request);
-
-    // Assert
-    expect(response.status).toBe(307);
-    expect(response.headers.get("location")).toBe(
-      "https://ltmnukotatangerang.com/dashboard?error=forbidden",
-    );
-  });
-
-  it("should allow BENDAHARA to access /dashboard/keuangan but forbid /dashboard/audit-log", async () => {
-    // Arrange
-    const bendaharaToken = await tokenService.sign({
-      sub: "bendahara-1",
-      email: "bendahara@ltmnukotatangerang.com",
-      role: "BENDAHARA",
+    const adminToken = await tokenService.sign({
+      sub: "admin-1",
+      email: "admin@ltmnukotatangerang.com",
+      role: "ADMIN_LTMNU",
     });
     const financeRequest = new NextRequest(
       "https://ltmnukotatangerang.com/dashboard/keuangan",
       {
         headers: {
-          cookie: `takmir_session=${bendaharaToken}`,
+          cookie: `takmir_session=${adminToken}`,
         },
       },
     );
-    const auditRequest = new NextRequest(
-      "https://ltmnukotatangerang.com/dashboard/audit-log",
+    const settingsRequest = new NextRequest(
+      "https://ltmnukotatangerang.com/dashboard/settings",
       {
         headers: {
-          cookie: `takmir_session=${bendaharaToken}`,
+          cookie: `takmir_session=${adminToken}`,
         },
       },
     );
 
     // Act
     const financeResponse = await proxy(financeRequest);
-    const auditResponse = await proxy(auditRequest);
+    const settingsResponse = await proxy(settingsRequest);
 
     // Assert
     expect(financeResponse.status).toBe(200);
+    expect(settingsResponse.status).toBe(307);
+    expect(settingsResponse.headers.get("location")).toBe(
+      "https://ltmnukotatangerang.com/dashboard?error=forbidden",
+    );
+  });
+
+  it("should forbid ADMIN_LTMNU from accessing /dashboard/audit-log", async () => {
+    // Arrange
+    const adminToken = await tokenService.sign({
+      sub: "admin-2",
+      email: "admin@ltmnukotatangerang.com",
+      role: "ADMIN_LTMNU",
+    });
+    const auditRequest = new NextRequest(
+      "https://ltmnukotatangerang.com/dashboard/audit-log",
+      {
+        headers: {
+          cookie: `takmir_session=${adminToken}`,
+        },
+      },
+    );
+
+    // Act
+    const auditResponse = await proxy(auditRequest);
+
+    // Assert
     expect(auditResponse.status).toBe(307);
     expect(auditResponse.headers.get("location")).toBe(
       "https://ltmnukotatangerang.com/dashboard?error=forbidden",

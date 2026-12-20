@@ -5,11 +5,11 @@ import { JoseTokenService } from "@/modules/auth/infrastructure/security/JoseTok
 const TEST_SECRET =
   "790742c9363235563ec9a127b4f4f89fb6de5270cd4e20794f34dd23d806f613";
 
-describe("JoseTokenService (SSO compatibility)", () => {
-  it("should verify Takmir Digital JWT without email claim and normalize ADMIN_LTMNU to EDITOR", async () => {
+describe("JoseTokenService (2-role SSO compatibility)", () => {
+  it("should verify Takmir Digital JWT without email claim for ADMIN_LTMNU and SUPER_ADMIN", async () => {
     // Arrange
     const service = new JoseTokenService(TEST_SECRET, "8h");
-    const takmirToken = await new SignJWT({
+    const adminToken = await new SignJWT({
       role: "ADMIN_LTMNU",
       mosqueId: null,
       sessionVersion: 2,
@@ -20,18 +20,35 @@ describe("JoseTokenService (SSO compatibility)", () => {
       .setExpirationTime("1h")
       .sign(new TextEncoder().encode(TEST_SECRET));
 
+    const superToken = await new SignJWT({
+      role: "SUPER_ADMIN",
+      mosqueId: null,
+      sessionVersion: 1,
+    })
+      .setProtectedHeader({ alg: "HS256" })
+      .setSubject("usr-super-01")
+      .setIssuedAt()
+      .setExpirationTime("1h")
+      .sign(new TextEncoder().encode(TEST_SECRET));
+
     // Act
-    const verified = await service.verify(takmirToken);
+    const verifiedAdmin = await service.verify(adminToken);
+    const verifiedSuper = await service.verify(superToken);
 
     // Assert
-    expect(verified).toEqual({
+    expect(verifiedAdmin).toEqual({
       sub: "usr-takmir-001",
       email: "",
-      role: "EDITOR",
+      role: "ADMIN_LTMNU",
+    });
+    expect(verifiedSuper).toEqual({
+      sub: "usr-super-01",
+      email: "",
+      role: "SUPER_ADMIN",
     });
   });
 
-  it("should normalize PENGURUS_MASJID to AUTHOR and keep SUPER_ADMIN intact", async () => {
+  it("should reject unsupported non-official roles such as PENGURUS_MASJID", async () => {
     // Arrange
     const service = new JoseTokenService(TEST_SECRET, "8h");
     const pengurusToken = await new SignJWT({
@@ -45,23 +62,10 @@ describe("JoseTokenService (SSO compatibility)", () => {
       .setExpirationTime("1h")
       .sign(new TextEncoder().encode(TEST_SECRET));
 
-    const superAdminToken = await new SignJWT({
-      role: "SUPER_ADMIN",
-      mosqueId: null,
-      sessionVersion: 1,
-    })
-      .setProtectedHeader({ alg: "HS256" })
-      .setSubject("usr-super-01")
-      .setIssuedAt()
-      .setExpirationTime("1h")
-      .sign(new TextEncoder().encode(TEST_SECRET));
-
     // Act
-    const pengurusVerified = await service.verify(pengurusToken);
-    const superVerified = await service.verify(superAdminToken);
+    const verified = await service.verify(pengurusToken);
 
     // Assert
-    expect(pengurusVerified?.role).toBe("AUTHOR");
-    expect(superVerified?.role).toBe("SUPER_ADMIN");
+    expect(verified).toBeNull();
   });
 });

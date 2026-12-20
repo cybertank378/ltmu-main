@@ -1,5 +1,5 @@
 import type { NextResponse } from "next/server";
-import { env } from "@/core/env";
+import { env } from "@/core/config/env";
 import type { AuthSessionDTO } from "@/modules/auth/domain/dto/AuthDTO";
 
 export interface SsoCookieConfig {

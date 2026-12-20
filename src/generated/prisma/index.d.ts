@@ -418,9 +418,7 @@ export type CmsLeadStatus = (typeof CmsLeadStatus)[keyof typeof CmsLeadStatus]
 
 export const UserRole: {
   SUPER_ADMIN: 'SUPER_ADMIN',
-  EDITOR: 'EDITOR',
-  BENDAHARA: 'BENDAHARA',
-  AUTHOR: 'AUTHOR'
+  ADMIN_LTMNU: 'ADMIN_LTMNU'
 };
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]

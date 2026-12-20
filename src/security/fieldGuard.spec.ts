@@ -2,46 +2,42 @@ import { describe, expect, it } from "vitest";
 import { canAccessRoute, filterFieldsByRole } from "@/security/fieldGuard";
 
 describe("fieldGuard", () => {
-  it("should strip disallowed mass-assignment fields for PengurusMasjid", () => {
+  it("should strip disallowed mass-assignment fields for AdminLtmnu", () => {
     // Arrange
-    const rawPayload = {
-      type: "GOODS_OFFER",
-      title: "Hibah 15 Roll Sajadah",
-      description: "Kondisi sangat baik",
-      status: "PUBLISHED",
-      isPremium: true,
-      role: "SuperAdmin",
+    const payload = {
+      type: "GOODS",
+      title: "Hibah Karpet",
+      description: "Karpet masjid layak pakai",
+      targetAmount: 0,
+      status: "OPEN",
+      isVerified: true,
+      masjidId: "hacked-masjid-id",
     };
 
     // Act
-    const sanitized = filterFieldsByRole(
-      "PengurusMasjid",
-      "campaign",
-      rawPayload,
-    );
+    const sanitized = filterFieldsByRole("AdminLtmnu", "campaign", payload);
 
     // Assert
     expect(sanitized).toEqual({
-      type: "GOODS_OFFER",
-      title: "Hibah 15 Roll Sajadah",
-      description: "Kondisi sangat baik",
+      type: "GOODS",
+      title: "Hibah Karpet",
+      description: "Karpet masjid layak pakai",
+      targetAmount: 0,
+      status: "OPEN",
     });
-    expect(sanitized).not.toHaveProperty("status");
-    expect(sanitized).not.toHaveProperty("isPremium");
-    expect(sanitized).not.toHaveProperty("role");
+    expect(sanitized).not.toHaveProperty("isVerified");
+    expect(sanitized).not.toHaveProperty("masjidId");
   });
 
-  it("should enforce dashboard route access per role", () => {
-    // Arrange
-    const financePath = "/dashboard/finance/ledger";
-    const auditPath = "/dashboard/audit";
-
-    // Act
-    const bendaharaCanFinance = canAccessRoute("BendaharaMasjid", financePath);
-    const bendaharaCanAudit = canAccessRoute("BendaharaMasjid", auditPath);
+  it("should enforce dashboard route access per official role (SuperAdmin & AdminLtmnu)", () => {
+    // Arrange & Act
+    const adminFinance = canAccessRoute("AdminLtmnu", "/dashboard/keuangan");
+    const adminAudit = canAccessRoute("AdminLtmnu", "/dashboard/audit-log");
+    const superAudit = canAccessRoute("SuperAdmin", "/dashboard/audit-log");
 
     // Assert
-    expect(bendaharaCanFinance).toBe(true);
-    expect(bendaharaCanAudit).toBe(false);
+    expect(adminFinance).toBe(true);
+    expect(adminAudit).toBe(false);
+    expect(superAudit).toBe(true);
   });
 });

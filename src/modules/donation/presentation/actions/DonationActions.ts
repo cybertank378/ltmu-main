@@ -104,7 +104,7 @@ export async function saveCampaignAction(
   _prevState: CrowdfundingActionState,
   formData: FormData,
 ): Promise<CrowdfundingActionState> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
 
   const parsed = campaignFormSchema.safeParse({
     id: emptyToUndefined(String(formData.get("id") ?? "")),
@@ -160,7 +160,7 @@ export async function verifyDonationAction(
   _prevState: CrowdfundingActionState,
   formData: FormData,
 ): Promise<CrowdfundingActionState> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "BENDAHARA"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
   const donationId = String(formData.get("donationId") ?? "").trim();
   if (!donationId) {
     return { ok: false, message: "ID donasi tidak valid." };
@@ -193,7 +193,7 @@ export async function rejectDonationAction(
   _prevState: CrowdfundingActionState,
   formData: FormData,
 ): Promise<CrowdfundingActionState> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "BENDAHARA"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
   const donationId = String(formData.get("donationId") ?? "").trim();
   if (!donationId) {
     return { ok: false, message: "ID donasi tidak valid." };

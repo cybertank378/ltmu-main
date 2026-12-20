@@ -25,6 +25,9 @@ export function ContentView() {
   const [items, setItems] = useState<readonly ContentResponseDTO[]>([]);
   const [total, setTotal] = useState(0);
   const [search, setSearch] = useState("");
+  const [trashFilter, setTrashFilter] = useState<"active" | "trash" | "all">(
+    "all",
+  );
   const [mode, setMode] = useState<"list" | "create" | "edit" | "detail">(
     "list",
   );
@@ -53,6 +56,12 @@ export function ContentView() {
   const draftCount = items.filter(
     (item) => item.status === "DRAFT" && !item.deletedAt,
   ).length;
+  const trashedCount = items.filter((item) => Boolean(item.deletedAt)).length;
+  const visibleItems = items.filter((item) => {
+    if (trashFilter === "active") return !item.deletedAt;
+    if (trashFilter === "trash") return Boolean(item.deletedAt);
+    return true;
+  });
 
   return (
     <div className="space-y-6">
@@ -142,8 +151,35 @@ export function ContentView() {
             </div>
           </div>
 
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              type="button"
+              size="sm"
+              variant={trashFilter === "all" ? "primary" : "outline"}
+              onClick={() => setTrashFilter("all")}
+            >
+              Semua ({items.length})
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant={trashFilter === "active" ? "primary" : "outline"}
+              onClick={() => setTrashFilter("active")}
+            >
+              Aktif ({items.length - trashedCount})
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant={trashFilter === "trash" ? "primary" : "outline"}
+              onClick={() => setTrashFilter("trash")}
+            >
+              Sampah ({trashedCount})
+            </Button>
+          </div>
+
           <ContentTableView
-            items={items}
+            items={visibleItems}
             onSelectDetail={(item) => {
               setSelected(item);
               setMode("detail");

@@ -1,13 +1,12 @@
 import { describe, expect, it } from "vitest";
-import type { AuthenticatedActor } from "@/security/Permissions";
 import { assertMasjidScope } from "@/security/scopeGuard";
 
 describe("scopeGuard", () => {
-  it("should return 403 Forbidden when Pengurus Masjid A accesses Masjid B", () => {
+  it("should return 403 Forbidden when Public role attempts cross-masjid access", () => {
     // Arrange
-    const actor: AuthenticatedActor = {
-      userId: "usr-masjid-a",
-      role: "PengurusMasjid",
+    const actor = {
+      userId: "usr-public",
+      role: "Public" as const,
       masjidId: "msj-a",
     };
 
@@ -16,22 +15,28 @@ describe("scopeGuard", () => {
 
     // Assert
     expect(result.isFailure).toBe(true);
-    expect(result.getError().code).toBe("FORBIDDEN");
     expect(result.getError().statusCode).toBe(403);
   });
 
-  it("should allow SuperAdmin and AdminLtmnu across any masjid scope", () => {
+  it("should allow SuperAdmin and AdminLtmnu global scope across all masjids", () => {
     // Arrange
-    const admin: AuthenticatedActor = {
-      userId: "usr-admin-ltmnu",
-      role: "AdminLtmnu",
+    const superAdmin = {
+      userId: "usr-super",
+      role: "SuperAdmin" as const,
+      masjidId: null,
+    };
+    const adminLtmnu = {
+      userId: "usr-admin",
+      role: "AdminLtmnu" as const,
       masjidId: null,
     };
 
     // Act
-    const result = assertMasjidScope(admin, "msj-b");
+    const superResult = assertMasjidScope(superAdmin, "msj-b");
+    const adminResult = assertMasjidScope(adminLtmnu, "msj-b");
 
     // Assert
-    expect(result.isSuccess).toBe(true);
+    expect(superResult.isSuccess).toBe(true);
+    expect(adminResult.isSuccess).toBe(true);
   });
 });

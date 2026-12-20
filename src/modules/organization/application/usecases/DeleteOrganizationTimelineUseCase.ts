@@ -3,7 +3,10 @@ import type { RecordAuditLogUseCase } from "@/modules/audit/application/usecases
 import type { UserRole } from "@/modules/auth/domain/entities/UserEntity";
 import type { OrganizationTimelineRepository } from "@/modules/organization/domain/interfaces/OrganizationTimelineInterfaces";
 
-const ALLOWED_ROLES: ReadonlySet<UserRole> = new Set(["SUPER_ADMIN", "EDITOR"]);
+const ALLOWED_ROLES: ReadonlySet<UserRole> = new Set([
+  "SUPER_ADMIN",
+  "ADMIN_LTMNU",
+]);
 
 export interface DeleteOrganizationTimelineInput {
   readonly id: string;

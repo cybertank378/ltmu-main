@@ -541,7 +541,7 @@ export class AuthProxyService {
   }
 
   public async devLogin(
-    role: "PENGURUS_MASJID" | "ADMIN_LTMNU" | "SUPER_ADMIN",
+    role: "ADMIN_LTMNU" | "SUPER_ADMIN",
   ): Promise<Result<AuthSessionDTO, ResultError>> {
     try {
       const response = await this.upstreamClient.post("/auth/dev-login", {

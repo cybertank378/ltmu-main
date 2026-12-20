@@ -26,7 +26,7 @@ function createMocks() {
 
 const pengurusMasjidA: AuthenticatedActor = {
   userId: "usr-masjid-a",
-  role: "PengurusMasjid",
+  role: "AdminLtmnu",
   masjidId: "masjid-a",
   ipAddress: "10.0.0.1",
 };
@@ -218,12 +218,12 @@ describe("ApproveGoodsClaimUseCase", () => {
     expect(result.getError().statusCode).toBe(409);
   });
 
-  it("should return 403 FORBIDDEN when Pengurus Masjid B tries to approve claim belonging to Masjid A", async () => {
+  it("should return 403 FORBIDDEN when Public role tries to approve a claim", async () => {
     // Arrange
     const { repository, auditLogger } = createMocks();
     const pengurusMasjidB: AuthenticatedActor = {
       userId: "usr-masjid-b",
-      role: "PengurusMasjid",
+      role: "Public",
       masjidId: "masjid-b",
     };
     vi.mocked(repository.findClaimWithItem).mockResolvedValue({

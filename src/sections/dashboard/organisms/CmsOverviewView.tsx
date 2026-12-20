@@ -38,7 +38,7 @@ function formatRupiahCompact(amount: number): string {
 export function CmsOverviewView({ data }: CmsOverviewViewProps) {
   const router = useRouter();
   const canManageFinance =
-    data.actorRole === "SUPER_ADMIN" || data.actorRole === "BENDAHARA";
+    data.actorRole === "SUPER_ADMIN" || data.actorRole === "ADMIN_LTMNU";
   const canViewAudit = data.actorRole === "SUPER_ADMIN";
 
   return (

@@ -54,7 +54,7 @@ describe("UploadMediaUseCase", () => {
 
     // Act
     const result = await useCase.execute({
-      actor: { userId: "usr-ed", cmsRole: "EDITOR" },
+      actor: { userId: "usr-ed", cmsRole: "ADMIN_LTMNU" },
       payload: {
         fileName: "Masjid Hero.png",
         mimeType: "image/png",
@@ -79,7 +79,7 @@ describe("UploadMediaUseCase", () => {
 
     // Act
     const result = await useCase.execute({
-      actor: { userId: "usr-ed", cmsRole: "EDITOR" },
+      actor: { userId: "usr-ed", cmsRole: "ADMIN_LTMNU" },
       payload: {
         fileName: "malicious.svg",
         mimeType: "image/svg+xml",
@@ -100,7 +100,7 @@ describe("UploadMediaUseCase", () => {
 
     // Act
     const result = await useCase.execute({
-      actor: { userId: "usr-ed", cmsRole: "EDITOR" },
+      actor: { userId: "usr-ed", cmsRole: "ADMIN_LTMNU" },
       payload: {
         fileName: "huge-photo.jpg",
         mimeType: "image/jpeg",

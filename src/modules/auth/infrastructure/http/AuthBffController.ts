@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { BaseController } from "@/core/base/BaseController";
-import { env } from "@/core/env";
+import { env } from "@/core/config/env";
 import type { AuthProxyService } from "@/modules/auth/application/services/AuthProxyService";
 import {
   attachSsoCookies,
@@ -318,9 +318,12 @@ export class AuthBffController extends BaseController {
   }
 
   public async devLogin(request: NextRequest): Promise<NextResponse> {
-    if (env.NODE_ENV !== "development") {
-      return this.notFound(
-        "Endpoint dev-login hanya tersedia di mode development.",
+    if (
+      process.env.NODE_ENV === "production" ||
+      env.NODE_ENV !== "development"
+    ) {
+      return this.forbidden(
+        "Endpoint dev-login dinonaktifkan pada lingkungan produksi.",
       );
     }
 
@@ -338,13 +341,9 @@ export class AuthBffController extends BaseController {
         ? (rawBody as { role: string }).role
         : "";
 
-    if (
-      role !== "PENGURUS_MASJID" &&
-      role !== "ADMIN_LTMNU" &&
-      role !== "SUPER_ADMIN"
-    ) {
+    if (role !== "ADMIN_LTMNU" && role !== "SUPER_ADMIN") {
       return this.unprocessableEntity(
-        "Role dev-login harus PENGURUS_MASJID, ADMIN_LTMNU, atau SUPER_ADMIN.",
+        "Role dev-login harus ADMIN_LTMNU atau SUPER_ADMIN.",
       );
     }
 

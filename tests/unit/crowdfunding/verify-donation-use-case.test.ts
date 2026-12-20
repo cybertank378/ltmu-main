@@ -75,7 +75,7 @@ describe("VerifyDonationUseCase", () => {
     const result = await useCase.execute({
       donationId: "don-100",
       actorId: "bendahara-1",
-      actorRole: "BENDAHARA",
+      actorRole: "ADMIN_LTMNU",
     });
 
     // Assert
@@ -89,7 +89,7 @@ describe("VerifyDonationUseCase", () => {
     expect(auditRepo.create).toHaveBeenCalledWith(
       expect.objectContaining({
         actorId: "bendahara-1",
-        actorRole: "BENDAHARA",
+        actorRole: "ADMIN_LTMNU",
         entityType: "Donation",
         entityId: "don-100",
         action: "VERIFY",
@@ -122,7 +122,7 @@ describe("VerifyDonationUseCase", () => {
     expect(repo.verifyDonationAtomically).not.toHaveBeenCalled();
   });
 
-  it("should reject verification attempts from EDITOR or AUTHOR roles", async () => {
+  it("should reject verification attempts from non-official roles", async () => {
     // Arrange
     const { repo, auditRepo } = createMocks();
     const useCase = new VerifyDonationUseCase(
@@ -134,16 +134,8 @@ describe("VerifyDonationUseCase", () => {
     await expect(
       useCase.execute({
         donationId: "don-100",
-        actorId: "editor-1",
-        actorRole: "EDITOR",
-      }),
-    ).rejects.toThrow(UnauthorizedRoleError);
-
-    await expect(
-      useCase.execute({
-        donationId: "don-100",
-        actorId: "author-1",
-        actorRole: "AUTHOR",
+        actorId: "guest-1",
+        actorRole: "PUBLIC" as unknown as "ADMIN_LTMNU",
       }),
     ).rejects.toThrow(UnauthorizedRoleError);
 

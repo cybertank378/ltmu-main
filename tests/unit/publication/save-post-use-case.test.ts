@@ -43,7 +43,7 @@ const sampleContent = {
 };
 
 describe("SavePostUseCase", () => {
-  it("should forbid AUTHOR from publishing directly (only DRAFT allowed)", async () => {
+  it("should reject non-official role from saving or publishing posts", async () => {
     // Arrange
     const { repo, auditRepo } = createMocks();
     const useCase = new SavePostUseCase(
@@ -59,57 +59,14 @@ describe("SavePostUseCase", () => {
         excerpt: "Ringkasan khutbah Jumat tentang ukhuwah islamiyah.",
         contentJson: sampleContent,
         status: "PUBLISHED",
-        actorId: "author-1",
-        actorRole: "AUTHOR",
+        actorId: "guest-1",
+        actorRole: "PUBLIC" as unknown as "ADMIN_LTMNU",
       }),
     ).rejects.toThrow(UnauthorizedRoleError);
     expect(repo.upsertPost).not.toHaveBeenCalled();
   });
 
-  it("should forbid AUTHOR from editing another author's post", async () => {
-    // Arrange
-    const { repo, auditRepo } = createMocks();
-    vi.mocked(repo.findPostById).mockResolvedValue({
-      id: "post-other",
-      type: "NEWS",
-      title: "Artikel Penulis Lain",
-      slug: "artikel-penulis-lain",
-      excerpt: "Ringkasan",
-      contentJson: sampleContent,
-      coverImageUrl: null,
-      coverImageAlt: null,
-      status: "DRAFT",
-      publishedAt: null,
-      authorId: "author-2",
-      metaTitle: null,
-      metaDescription: null,
-      ogImageUrl: null,
-      canonicalUrl: null,
-      createdAt: new Date("2026-01-01T00:00:00.000Z"),
-      updatedAt: new Date("2026-01-01T00:00:00.000Z"),
-    });
-    const useCase = new SavePostUseCase(
-      repo,
-      new RecordAuditLogUseCase(auditRepo),
-    );
-
-    // Act & Assert
-    await expect(
-      useCase.execute({
-        id: "post-other",
-        type: "NEWS",
-        title: "Percobaan Edit",
-        excerpt: "Ringkasan edit",
-        contentJson: sampleContent,
-        status: "DRAFT",
-        actorId: "author-1",
-        actorRole: "AUTHOR",
-      }),
-    ).rejects.toThrow(UnauthorizedRoleError);
-    expect(repo.upsertPost).not.toHaveBeenCalled();
-  });
-
-  it("should allow EDITOR to publish post and record CREATE audit log", async () => {
+  it("should allow ADMIN_LTMNU to publish post and record CREATE audit log", async () => {
     // Arrange
     const { repo, auditRepo } = createMocks();
     const savedPost: PostRecord = {
@@ -145,7 +102,7 @@ describe("SavePostUseCase", () => {
       contentJson: sampleContent,
       status: "PUBLISHED",
       actorId: "editor-1",
-      actorRole: "EDITOR",
+      actorRole: "ADMIN_LTMNU",
     });
 
     // Assert
@@ -153,7 +110,7 @@ describe("SavePostUseCase", () => {
     expect(auditRepo.create).toHaveBeenCalledWith(
       expect.objectContaining({
         actorId: "editor-1",
-        actorRole: "EDITOR",
+        actorRole: "ADMIN_LTMNU",
         entityType: "Post",
         entityId: "post-1",
         action: "CREATE",

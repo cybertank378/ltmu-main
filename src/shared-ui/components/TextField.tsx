@@ -154,7 +154,9 @@ function TextField({
             onClick={() => setShowPassword((prev) => !prev)}
             className="absolute right-3 text-gray-400 hover:text-gray-600 cursor-pointer"
             tabIndex={-1}
-            aria-label={showPassword ? "Sembunyikan kata sandi" : "Lihat kata sandi"}
+            aria-label={
+              showPassword ? "Sembunyikan kata sandi" : "Lihat kata sandi"
+            }
           >
             <ToggleIcon size={18} />
           </button>

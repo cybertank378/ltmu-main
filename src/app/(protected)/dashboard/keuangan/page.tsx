@@ -1,9 +1,10 @@
 import { getCmsContainer } from "@/core/di/container";
 import { FinanceManager } from "@/sections/cashbook/organisms/FinanceManager";
+import { MultiWalletFinancePanel } from "@/sections/cashbook/organisms/MultiWalletFinancePanel";
 import { requireAdminSession } from "@/security/adminSession";
 
 export default async function DashboardKeuanganPage() {
-  await requireAdminSession(["SUPER_ADMIN", "BENDAHARA"]);
+  await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
   const { getFinancialSummaryUseCase } = getCmsContainer();
   const data = await getFinancialSummaryUseCase.execute(100);
 
@@ -19,6 +20,7 @@ export default async function DashboardKeuanganPage() {
         </p>
       </div>
       <FinanceManager summary={data.summary} transactions={data.transactions} />
+      <MultiWalletFinancePanel />
     </div>
   );
 }

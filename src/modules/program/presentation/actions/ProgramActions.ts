@@ -27,7 +27,7 @@ export async function upsertPriorityProgramAction(
   _prevState: ProgramActionState,
   formData: FormData,
 ): Promise<ProgramActionState> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
 
   const parsed = priorityProgramFormSchema.safeParse({
     id: emptyToUndefined(String(formData.get("id") ?? "")),
@@ -76,7 +76,7 @@ export async function upsertPriorityProgramAction(
 export async function deletePriorityProgramAction(
   formData: FormData,
 ): Promise<void> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
   const id = String(formData.get("id") ?? "").trim();
   if (!id) {
     return;
@@ -95,7 +95,7 @@ export async function upsertActivityScheduleAction(
   _prevState: ProgramActionState,
   formData: FormData,
 ): Promise<ProgramActionState> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
 
   const parsed = activityScheduleFormSchema.safeParse({
     id: emptyToUndefined(String(formData.get("id") ?? "")),
@@ -157,7 +157,7 @@ export async function upsertActivityScheduleAction(
 export async function deleteActivityScheduleAction(
   formData: FormData,
 ): Promise<void> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
   const id = String(formData.get("id") ?? "").trim();
   if (!id) {
     return;

@@ -29,7 +29,7 @@ export async function upsertHeroSlideAction(
   _prevState: CmsActionState,
   formData: FormData,
 ): Promise<CmsActionState> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
 
   const parsed = heroSlideFormSchema.safeParse({
     id: emptyToNull(String(formData.get("id") ?? "")) ?? undefined,
@@ -80,7 +80,7 @@ export async function upsertHeroSlideAction(
 }
 
 export async function deleteHeroSlideAction(formData: FormData): Promise<void> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
   const id = String(formData.get("id") ?? "").trim();
   if (!id) {
     return;
@@ -100,7 +100,7 @@ export async function updateOrganizationProfileAction(
   _prevState: CmsActionState,
   formData: FormData,
 ): Promise<CmsActionState> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
 
   const parsed = orgProfileFormSchema.safeParse({
     name: String(formData.get("name") ?? ""),
@@ -164,7 +164,7 @@ export async function upsertBoardMemberAction(
   _prevState: CmsActionState,
   formData: FormData,
 ): Promise<CmsActionState> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
 
   const parsed = boardMemberFormSchema.safeParse({
     id: emptyToNull(String(formData.get("id") ?? "")) ?? undefined,
@@ -214,7 +214,7 @@ export async function upsertBoardMemberAction(
 export async function deleteBoardMemberAction(
   formData: FormData,
 ): Promise<void> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
   const id = String(formData.get("id") ?? "").trim();
   if (!id) {
     return;
@@ -234,7 +234,7 @@ export async function upsertOrganizationTimelineAction(
   _prevState: CmsActionState,
   formData: FormData,
 ): Promise<CmsActionState> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
 
   const parsed = orgTimelineFormSchema.safeParse({
     id: emptyToNull(String(formData.get("id") ?? "")) ?? undefined,
@@ -282,7 +282,7 @@ export async function upsertOrganizationTimelineAction(
 export async function deleteOrganizationTimelineAction(
   formData: FormData,
 ): Promise<void> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
   const id = String(formData.get("id") ?? "").trim();
   if (!id) {
     return;

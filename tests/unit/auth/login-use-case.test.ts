@@ -107,7 +107,7 @@ describe("LoginUseCase", () => {
       name: "Bendahara LTMNU",
       email: "bendahara@ltmnukotatangerang.com",
       passwordHash: "$argon2id$hashed-secret",
-      role: "BENDAHARA",
+      role: "ADMIN_LTMNU",
       isActive: true,
       lastLoginAt: null,
     });
@@ -137,7 +137,7 @@ describe("LoginUseCase", () => {
       name: "Suspended Author",
       email: "author@ltmnukotatangerang.com",
       passwordHash: "$argon2id$hashed-secret",
-      role: "AUTHOR",
+      role: "ADMIN_LTMNU",
       isActive: false,
       lastLoginAt: null,
     });

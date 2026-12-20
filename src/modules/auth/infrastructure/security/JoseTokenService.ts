@@ -8,14 +8,8 @@ import type {
 const ROLE_NORMALIZATION_MAP: Readonly<Record<string, UserRole>> = {
   SUPER_ADMIN: "SUPER_ADMIN",
   SuperAdmin: "SUPER_ADMIN",
-  EDITOR: "EDITOR",
-  ADMIN_LTMNU: "EDITOR",
-  AdminLtmnu: "EDITOR",
-  BENDAHARA: "BENDAHARA",
-  BendaharaMasjid: "BENDAHARA",
-  AUTHOR: "AUTHOR",
-  PENGURUS_MASJID: "AUTHOR",
-  PengurusMasjid: "AUTHOR",
+  ADMIN_LTMNU: "ADMIN_LTMNU",
+  AdminLtmnu: "ADMIN_LTMNU",
 };
 
 export function normalizeCmsRole(value: unknown): UserRole | null {

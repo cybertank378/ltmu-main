@@ -13,7 +13,7 @@ export interface UpsertHeroSlideInput {
   readonly actorRole: UserRole;
 }
 
-const ALLOWED_ROLES: readonly UserRole[] = ["SUPER_ADMIN", "EDITOR"];
+const ALLOWED_ROLES: readonly UserRole[] = ["SUPER_ADMIN", "ADMIN_LTMNU"];
 
 export class UpsertHeroSlideUseCase {
   private readonly heroSlideRepository: HeroSlideRepository;

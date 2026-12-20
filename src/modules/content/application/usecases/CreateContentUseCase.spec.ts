@@ -47,7 +47,7 @@ describe("CreateContentUseCase", () => {
         title: "Profil Lembaga LTMNU",
         status: "PUBLISHED",
       },
-      { userId: "editor-1", role: "EDITOR" },
+      { userId: "editor-1", role: "ADMIN_LTMNU" },
     );
 
     // Assert
@@ -59,7 +59,7 @@ describe("CreateContentUseCase", () => {
     );
   });
 
-  it("should reject AUTHOR attempting to publish directly", async () => {
+  it("should reject unauthorized non-official role attempting to publish", async () => {
     // Arrange
     const repo = createMockRepo();
     const useCase = new CreateContentUseCase(repo);
@@ -72,7 +72,7 @@ describe("CreateContentUseCase", () => {
         title: "Berita Baru",
         status: "PUBLISHED",
       },
-      { userId: "author-1", role: "AUTHOR" },
+      { userId: "guest-1", role: "PUBLIC" },
     );
 
     // Assert

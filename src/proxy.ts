@@ -13,21 +13,28 @@ const tokenService = new JoseTokenService(env.JWT_SECRET, "8h");
 
 function buildContentSecurityPolicy(nonce: string): string {
   const isProd = process.env.NODE_ENV === "production";
-  return [
+  const directives = [
     "default-src 'self'",
     isProd
-      ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`
-      : "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://www.googletagmanager.com https://www.google-analytics.com`
+      : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com",
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.r2.dev",
+    "img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.r2.dev https://*.amazonaws.com https://www.google-analytics.com",
     "font-src 'self' data:",
     isProd
-      ? "connect-src 'self' https://*.tile.openstreetmap.org"
-      : "connect-src 'self' https://*.tile.openstreetmap.org ws: wss:",
+      ? "connect-src 'self' https://*.tile.openstreetmap.org https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://*.r2.dev https://*.amazonaws.com"
+      : "connect-src 'self' https://*.tile.openstreetmap.org https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://*.r2.dev https://*.amazonaws.com ws: wss:",
+    "frame-src 'self' https://www.google.com https://maps.google.com",
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",
-  ].join("; ");
+  ];
+
+  if (isProd) {
+    directives.push("upgrade-insecure-requests");
+  }
+
+  return directives.join("; ");
 }
 
 function applySecurityHeaders(
@@ -58,13 +65,6 @@ function isRoleAllowedForProtectedPath(
   role: UserRole,
 ): boolean {
   if (
-    pathname === "/dashboard/keuangan" ||
-    pathname.startsWith("/dashboard/keuangan/")
-  ) {
-    return role === "SUPER_ADMIN" || role === "BENDAHARA";
-  }
-
-  if (
     pathname === "/dashboard/settings" ||
     pathname.startsWith("/dashboard/settings/") ||
     pathname === "/dashboard/audit-log" ||
@@ -73,7 +73,7 @@ function isRoleAllowedForProtectedPath(
     return role === "SUPER_ADMIN";
   }
 
-  return true;
+  return role === "SUPER_ADMIN" || role === "ADMIN_LTMNU";
 }
 
 export async function proxy(request: NextRequest): Promise<NextResponse> {
@@ -119,8 +119,6 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     }
 
     const requiresStrictRoleCheck =
-      pathname === "/dashboard/keuangan" ||
-      pathname.startsWith("/dashboard/keuangan/") ||
       pathname === "/dashboard/settings" ||
       pathname.startsWith("/dashboard/settings/") ||
       pathname === "/dashboard/audit-log" ||

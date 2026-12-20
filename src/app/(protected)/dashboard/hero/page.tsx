@@ -3,7 +3,7 @@ import { HeroSliderSection } from "@/sections/hero/pages/HeroSliderSection";
 import { requireAdminSession } from "@/security/adminSession";
 
 export default async function DashboardHeroPage() {
-  await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
   const { heroSlideRepository } = getCmsContainer();
   const slides = await heroSlideRepository.listAll();
 

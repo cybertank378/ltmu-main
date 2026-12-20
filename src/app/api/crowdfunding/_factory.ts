@@ -1,4 +1,4 @@
-import { env } from "@/core/env";
+import { env } from "@/core/config/env";
 import { CrowdfundingService } from "@/modules/crowdfunding/application/services/CrowdfundingService";
 import { ApproveGoodsClaimUseCase } from "@/modules/crowdfunding/application/usecases/ApproveGoodsClaimUseCase";
 import { ConfirmHandoverUseCase } from "@/modules/crowdfunding/application/usecases/ConfirmHandoverUseCase";
