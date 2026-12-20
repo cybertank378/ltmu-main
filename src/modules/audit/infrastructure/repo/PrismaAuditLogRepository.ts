@@ -38,9 +38,19 @@ export class PrismaAuditLogRepository implements AuditLogRepository {
   }
 
   public async create(input: CreateAuditLogInput): Promise<AuditLogRecord> {
+    // Autentikasi SSO berasal dari Takmir Digital, sehingga actorId belum tentu ada
+    // pada tabel lokal User. Simpan selalu di actorUserId (tanpa FK), dan isi
+    // actorId (FK ke User) hanya bila ID tersebut terdaftar secara lokal.
+    const localActor = input.actorId
+      ? await this.prisma.user.findUnique({
+          where: { id: input.actorId },
+          select: { id: true },
+        })
+      : null;
+
     const row = await this.prisma.auditLog.create({
       data: {
-        actorId: input.actorId,
+        actorId: localActor ? input.actorId : null,
         actorUserId: input.actorId,
         actorRole: input.actorRole,
         entityType: input.entityType,

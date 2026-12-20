@@ -1,3 +1,4 @@
+import { ContentRestorePanel } from "@/sections/content/molecules/ContentRestorePanel";
 import { ContentView } from "@/sections/content/organisms/ContentView";
 
 export function ContentSection() {
@@ -13,6 +14,7 @@ export function ContentSection() {
         </p>
       </div>
       <ContentView />
+      <ContentRestorePanel />
     </div>
   );
 }

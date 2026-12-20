@@ -4,6 +4,7 @@ export interface OrganizationProfileRecord {
   readonly tagline: string | null;
   readonly vision: string;
   readonly missionJson: readonly string[];
+  readonly strategicGoalsJson: readonly string[];
   readonly skNumber: string;
   readonly skIssuedAt: Date | null;
   readonly secretariatAddress: string;
@@ -19,6 +20,7 @@ export interface UpdateOrganizationProfileData {
   readonly tagline?: string | null;
   readonly vision: string;
   readonly missionJson: readonly string[];
+  readonly strategicGoalsJson?: readonly string[];
   readonly skNumber: string;
   readonly secretariatAddress: string;
   readonly mapsExternalUrl?: string | null;

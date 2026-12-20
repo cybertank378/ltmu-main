@@ -683,6 +683,7 @@ model OrganizationProfile {
   tagline            String?
   vision             String    @db.Text
   missionJson        Json
+  strategicGoalsJson Json?
   skNumber           String
   skIssuedAt         DateTime?
   secretariatAddress String    @db.Text
@@ -758,11 +759,13 @@ model ActivitySchedule {
   frequency    ScheduleFrequency @default(DAILY)
   districtName String
   location     String
-  startDate    DateTime
-  endDate      DateTime?
-  timeLabel    String
-  isActive     Boolean           @default(true)
-  createdAt    DateTime          @default(now())
+  startDate     DateTime
+  endDate       DateTime?
+  timeLabel     String
+  coverImageUrl String?
+  coverImageAlt String?
+  isActive      Boolean           @default(true)
+  createdAt     DateTime          @default(now())
   updatedAt    DateTime          @updatedAt
 
   program PriorityProgram? @relation(fields: [programId], references: [id], onDelete: SetNull)
@@ -901,4 +904,20 @@ model SiteSetting {
   updatedAt        DateTime @updatedAt
 
   updatedBy User? @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+}
+
+model TakmirDigitalSection {
+  id            String   @id @default("default")
+  title         String   @default("TakmirDigital")
+  tagline       String   @default("Satu Platform, Terintegrasi untuk Kemajuan Masjid.")
+  description   String   @db.Text
+  badgeTitle    String   @default("TakmirDigital")
+  badgeSubtitle String   @default("Platform Digital Pendataan Masjid")
+  ctaLabel      String   @default("ISI DATA MASJID")
+  ctaHref       String   @default("https://takmirdigital.ltmnukotatangerang.com")
+  imageUrl      String?
+  imageAlt      String?
+  isPublished   Boolean  @default(true)
+  updatedById   String?
+  updatedAt     DateTime @updatedAt
 }

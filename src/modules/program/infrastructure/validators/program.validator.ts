@@ -44,5 +44,7 @@ export const activityScheduleFormSchema = z.object({
     .trim()
     .min(3, "Waktu kegiatan wajib diisi (mis. 08:00 - 11:00 WIB).")
     .max(80),
+  coverImageUrl: z.string().trim().optional(),
+  coverImageAlt: z.string().trim().max(160).optional(),
   isActive: z.boolean().default(true),
 });

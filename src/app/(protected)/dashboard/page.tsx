@@ -60,6 +60,8 @@ function truncateLabel(text: string, maxLength = 18): string {
   return `${text.slice(0, maxLength - 1)}…`;
 }
 
+export const instant = false;
+
 export default async function ProtectedDashboardPage() {
   const actor = await requireAdminSession();
   const {

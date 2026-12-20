@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Network, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
+import { Network, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   buildOrgChartMermaid,
@@ -41,7 +41,6 @@ export function OrgStructureMermaidCard({
   const reactId = useId();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [zoom, setZoom] = useState(1);
-  const [renderedSvgText, setRenderedSvgText] = useState<string | null>(null);
   const [renderError, setRenderError] = useState<string | null>(null);
   const [isRendering, setIsRendering] = useState(true);
 
@@ -73,9 +72,11 @@ export function OrgStructureMermaidCard({
           },
           flowchart: {
             htmlLabels: true,
+            useMaxWidth: true,
             curve: "basis",
-            nodeSpacing: 36,
-            rankSpacing: 52,
+            nodeSpacing: 40,
+            rankSpacing: 56,
+            padding: 16,
           },
         });
 
@@ -95,12 +96,13 @@ export function OrgStructureMermaidCard({
         }
 
         sanitizeSvgElement(svgElement);
-        svgElement.style.maxWidth = "100%";
+        svgElement.removeAttribute("height");
+        svgElement.style.width = "100%";
+        svgElement.style.maxWidth = "1040px";
         svgElement.style.height = "auto";
 
         const imported = document.importNode(svgElement, true);
         containerRef.current.replaceChildren(imported);
-        setRenderedSvgText(svg);
       } catch {
         if (!isCancelled) {
           setRenderError(
@@ -120,21 +122,6 @@ export function OrgStructureMermaidCard({
       isCancelled = true;
     };
   }, [definition, reactId]);
-
-  function handleDownloadSvg() {
-    if (!renderedSvgText) {
-      return;
-    }
-    const blob = new Blob([renderedSvgText], {
-      type: "image/svg+xml;charset=utf-8",
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "struktur-organisasi-ltmnu.svg";
-    link.click();
-    URL.revokeObjectURL(url);
-  }
 
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
@@ -186,17 +173,6 @@ export function OrgStructureMermaidCard({
           >
             Perbesar
           </Button>
-          {renderedSvgText ? (
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              leftIcon={Download}
-              onClick={handleDownloadSvg}
-            >
-              Unduh Bagan
-            </Button>
-          ) : null}
         </div>
       </div>
 
@@ -225,13 +201,16 @@ export function OrgStructureMermaidCard({
         ) : null}
 
         <div
-          className="flex min-h-[220px] items-center justify-center transition-transform duration-150"
+          className="flex min-h-[260px] w-full items-center justify-center transition-transform duration-150"
           style={{
             transform: `scale(${zoom})`,
             transformOrigin: "top center",
           }}
         >
-          <div ref={containerRef} className="flex justify-center" />
+          <div
+            ref={containerRef}
+            className="flex w-full max-w-5xl justify-center"
+          />
         </div>
       </div>
 

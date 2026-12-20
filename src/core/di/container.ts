@@ -53,7 +53,9 @@ import { UpsertPriorityProgramUseCase } from "@/modules/program/application/usec
 import { PrismaActivityScheduleRepository } from "@/modules/program/infrastructure/repo/PrismaActivityScheduleRepository";
 import { PrismaPriorityProgramRepository } from "@/modules/program/infrastructure/repo/PrismaPriorityProgramRepository";
 import { UpdateSiteSettingUseCase } from "@/modules/settings/application/usecases/UpdateSiteSettingUseCase";
+import { UpdateTakmirDigitalSectionUseCase } from "@/modules/settings/application/usecases/UpdateTakmirDigitalSectionUseCase";
 import { PrismaSiteSettingRepository } from "@/modules/settings/infrastructure/repo/PrismaSiteSettingRepository";
+import { PrismaTakmirDigitalSectionRepository } from "@/modules/settings/infrastructure/repo/PrismaTakmirDigitalSectionRepository";
 
 export interface AuthContainer {
   readonly userRepository: PrismaUserRepository;
@@ -72,6 +74,7 @@ export interface CmsContainer {
   readonly organizationTimelineRepository: PrismaOrganizationTimelineRepository;
   readonly boardMemberRepository: PrismaBoardMemberRepository;
   readonly siteSettingRepository: PrismaSiteSettingRepository;
+  readonly takmirDigitalSectionRepository: PrismaTakmirDigitalSectionRepository;
   readonly priorityProgramRepository: PrismaPriorityProgramRepository;
   readonly activityScheduleRepository: PrismaActivityScheduleRepository;
   readonly crowdfundingRepository: PrismaCrowdfundingRepository;
@@ -88,6 +91,7 @@ export interface CmsContainer {
   readonly upsertOrganizationTimelineUseCase: UpsertOrganizationTimelineUseCase;
   readonly deleteOrganizationTimelineUseCase: DeleteOrganizationTimelineUseCase;
   readonly updateSiteSettingUseCase: UpdateSiteSettingUseCase;
+  readonly updateTakmirDigitalSectionUseCase: UpdateTakmirDigitalSectionUseCase;
   readonly upsertPriorityProgramUseCase: UpsertPriorityProgramUseCase;
   readonly deletePriorityProgramUseCase: DeletePriorityProgramUseCase;
   readonly listPriorityProgramsUseCase: ListPriorityProgramsUseCase;
@@ -187,6 +191,8 @@ export function getCmsContainer(): CmsContainer {
     new PrismaOrganizationTimelineRepository();
   const boardMemberRepository = new PrismaBoardMemberRepository();
   const siteSettingRepository = new PrismaSiteSettingRepository();
+  const takmirDigitalSectionRepository =
+    new PrismaTakmirDigitalSectionRepository();
   const priorityProgramRepository = new PrismaPriorityProgramRepository();
   const activityScheduleRepository = new PrismaActivityScheduleRepository();
   const crowdfundingRepository = new PrismaCrowdfundingRepository();
@@ -206,6 +212,7 @@ export function getCmsContainer(): CmsContainer {
     organizationTimelineRepository,
     boardMemberRepository,
     siteSettingRepository,
+    takmirDigitalSectionRepository,
     priorityProgramRepository,
     activityScheduleRepository,
     crowdfundingRepository,
@@ -244,6 +251,10 @@ export function getCmsContainer(): CmsContainer {
     ),
     updateSiteSettingUseCase: new UpdateSiteSettingUseCase(
       siteSettingRepository,
+      recordAuditLogUseCase,
+    ),
+    updateTakmirDigitalSectionUseCase: new UpdateTakmirDigitalSectionUseCase(
+      takmirDigitalSectionRepository,
       recordAuditLogUseCase,
     ),
     upsertPriorityProgramUseCase: new UpsertPriorityProgramUseCase(

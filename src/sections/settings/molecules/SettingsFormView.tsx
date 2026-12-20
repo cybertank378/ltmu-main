@@ -1,28 +1,26 @@
 "use client";
 
 import { Save } from "lucide-react";
-import { useActionState } from "react";
-import {
-  type CmsActionState,
-  updateSiteSettingAction,
-} from "@/modules/cms/presentation/actions/CmsCoreActions";
 import type { SiteSettingRecord } from "@/modules/settings/domain/interfaces/SiteSettingInterfaces";
 import { Button } from "@/shared-ui/components/Button";
 import TextAreaField from "@/shared-ui/components/TextAreaField";
 import TextField from "@/shared-ui/components/TextField";
 
-const INITIAL_STATE: CmsActionState = { ok: false, message: null };
-
-interface SiteSettingManagerProps {
+interface SettingsFormViewProps {
   readonly setting: SiteSettingRecord | null;
+  readonly isPending: boolean;
+  readonly stateMessage: string | null;
+  readonly stateOk: boolean;
+  readonly formAction: (formData: FormData) => void;
 }
 
-export function SiteSettingManager({ setting }: SiteSettingManagerProps) {
-  const [state, formAction, isPending] = useActionState(
-    updateSiteSettingAction,
-    INITIAL_STATE,
-  );
-
+export function SettingsFormView({
+  setting,
+  isPending,
+  stateMessage,
+  stateOk,
+  formAction,
+}: SettingsFormViewProps) {
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-6">
       <h2 className="text-base font-bold text-slate-950">
@@ -128,15 +126,15 @@ export function SiteSettingManager({ setting }: SiteSettingManagerProps) {
           />
         </div>
 
-        {state.message ? (
+        {stateMessage ? (
           <output
             className={`md:col-span-2 block rounded-lg px-3 py-2 text-xs font-medium ${
-              state.ok
+              stateOk
                 ? "bg-emerald-50 text-emerald-900"
                 : "bg-red-50 text-red-700"
             }`}
           >
-            {state.message}
+            {stateMessage}
           </output>
         ) : null}
 

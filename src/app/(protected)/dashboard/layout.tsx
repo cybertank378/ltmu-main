@@ -1,5 +1,6 @@
 import { type ReactNode, Suspense } from "react";
 import { AdminSidebar } from "@/sections/dashboard/organisms/AdminSidebar";
+import { AdminTopbar } from "@/sections/dashboard/organisms/AdminTopbar";
 import { requireAdminSession } from "@/security/adminSession";
 
 interface DashboardLayoutProps {
@@ -13,29 +14,14 @@ async function AuthenticatedDashboardShell({ children }: DashboardLayoutProps) {
     <div className="flex min-h-screen flex-col bg-[#f6f8f5] text-slate-900 lg:flex-row">
       <AdminSidebar userEmail={actor.email} userRole={actor.role} />
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-ltmnu-800">
-              Panel Pengelola Konten &amp; Transparansi
-            </p>
-            <p className="text-sm font-bold text-slate-950">
-              PC LTMNU Kota Tangerang
-            </p>
-          </div>
-          <div className="text-right">
-            <p className="text-xs font-semibold text-slate-900">
-              {actor.email}
-            </p>
-            <p className="text-[11px] font-medium text-slate-500">
-              Role: {actor.role}
-            </p>
-          </div>
-        </header>
+        <AdminTopbar userEmail={actor.email} userRole={actor.role} />
         <main className="flex-1 p-6">{children}</main>
       </div>
     </div>
   );
 }
+
+export const instant = false;
 
 export default function ProtectedDashboardLayout({
   children,

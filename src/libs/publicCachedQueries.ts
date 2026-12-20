@@ -17,6 +17,7 @@ import type { OrganizationTimelineRecord } from "@/modules/organization/domain/i
 import type { ActivityScheduleRecord } from "@/modules/program/domain/interfaces/ActivityScheduleInterfaces";
 import type { PriorityProgramRecord } from "@/modules/program/domain/interfaces/PriorityProgramInterfaces";
 import type { SiteSettingRecord } from "@/modules/settings/domain/interfaces/SiteSettingInterfaces";
+import type { TakmirDigitalSectionRecord } from "@/modules/settings/domain/interfaces/TakmirDigitalSectionInterfaces";
 
 export interface ExecutiveSummaryMetrics {
   readonly activeCampaigns: number;
@@ -124,6 +125,19 @@ export async function getCachedSiteSettings(): Promise<SiteSettingRecord | null>
   try {
     const { siteSettingRepository } = getCmsContainer();
     return await siteSettingRepository.getDefault();
+  } catch {
+    return null;
+  }
+}
+
+export async function getCachedTakmirDigitalSection(): Promise<TakmirDigitalSectionRecord | null> {
+  "use cache";
+  cacheTag(CACHE_TAGS.TAKMIR_DIGITAL);
+  cacheLife("minutes");
+
+  try {
+    const { takmirDigitalSectionRepository } = getCmsContainer();
+    return await takmirDigitalSectionRepository.getDefault();
   } catch {
     return null;
   }

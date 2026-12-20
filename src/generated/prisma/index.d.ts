@@ -203,6 +203,11 @@ export type ContactSubmission = $Result.DefaultSelection<Prisma.$ContactSubmissi
  * 
  */
 export type SiteSetting = $Result.DefaultSelection<Prisma.$SiteSettingPayload>
+/**
+ * Model TakmirDigitalSection
+ * 
+ */
+export type TakmirDigitalSection = $Result.DefaultSelection<Prisma.$TakmirDigitalSectionPayload>
 
 /**
  * Enums
@@ -1117,6 +1122,16 @@ export class PrismaClient<
     * ```
     */
   get siteSetting(): Prisma.SiteSettingDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.takmirDigitalSection`: Exposes CRUD operations for the **TakmirDigitalSection** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TakmirDigitalSections
+    * const takmirDigitalSections = await prisma.takmirDigitalSection.findMany()
+    * ```
+    */
+  get takmirDigitalSection(): Prisma.TakmirDigitalSectionDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1601,7 +1616,8 @@ export namespace Prisma {
     Post: 'Post',
     GalleryItem: 'GalleryItem',
     ContactSubmission: 'ContactSubmission',
-    SiteSetting: 'SiteSetting'
+    SiteSetting: 'SiteSetting',
+    TakmirDigitalSection: 'TakmirDigitalSection'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1617,7 +1633,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "tenantSubscription" | "financeLedger" | "ziswafRecord" | "qurbanParticipant" | "masjidAsset" | "officerSchedule" | "facilityBooking" | "cmsPage" | "cmsSection" | "cmsMedia" | "cmsContentRevision" | "cmsLead" | "cmsSiteSetting" | "campaign" | "campaignItem" | "goodsClaim" | "donation" | "privateDocument" | "auditLog" | "article" | "district" | "village" | "facilityMaster" | "indicatorMaster" | "masjidDirectory" | "user" | "heroSlide" | "organizationProfile" | "boardMember" | "organizationTimeline" | "priorityProgram" | "activitySchedule" | "crowdfundingCampaign" | "financialTransaction" | "post" | "galleryItem" | "contactSubmission" | "siteSetting"
+      modelProps: "tenantSubscription" | "financeLedger" | "ziswafRecord" | "qurbanParticipant" | "masjidAsset" | "officerSchedule" | "facilityBooking" | "cmsPage" | "cmsSection" | "cmsMedia" | "cmsContentRevision" | "cmsLead" | "cmsSiteSetting" | "campaign" | "campaignItem" | "goodsClaim" | "donation" | "privateDocument" | "auditLog" | "article" | "district" | "village" | "facilityMaster" | "indicatorMaster" | "masjidDirectory" | "user" | "heroSlide" | "organizationProfile" | "boardMember" | "organizationTimeline" | "priorityProgram" | "activitySchedule" | "crowdfundingCampaign" | "financialTransaction" | "post" | "galleryItem" | "contactSubmission" | "siteSetting" | "takmirDigitalSection"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4433,6 +4449,80 @@ export namespace Prisma {
           }
         }
       }
+      TakmirDigitalSection: {
+        payload: Prisma.$TakmirDigitalSectionPayload<ExtArgs>
+        fields: Prisma.TakmirDigitalSectionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TakmirDigitalSectionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TakmirDigitalSectionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TakmirDigitalSectionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TakmirDigitalSectionPayload>
+          }
+          findFirst: {
+            args: Prisma.TakmirDigitalSectionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TakmirDigitalSectionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TakmirDigitalSectionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TakmirDigitalSectionPayload>
+          }
+          findMany: {
+            args: Prisma.TakmirDigitalSectionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TakmirDigitalSectionPayload>[]
+          }
+          create: {
+            args: Prisma.TakmirDigitalSectionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TakmirDigitalSectionPayload>
+          }
+          createMany: {
+            args: Prisma.TakmirDigitalSectionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TakmirDigitalSectionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TakmirDigitalSectionPayload>[]
+          }
+          delete: {
+            args: Prisma.TakmirDigitalSectionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TakmirDigitalSectionPayload>
+          }
+          update: {
+            args: Prisma.TakmirDigitalSectionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TakmirDigitalSectionPayload>
+          }
+          deleteMany: {
+            args: Prisma.TakmirDigitalSectionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TakmirDigitalSectionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TakmirDigitalSectionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TakmirDigitalSectionPayload>[]
+          }
+          upsert: {
+            args: Prisma.TakmirDigitalSectionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TakmirDigitalSectionPayload>
+          }
+          aggregate: {
+            args: Prisma.TakmirDigitalSectionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTakmirDigitalSection>
+          }
+          groupBy: {
+            args: Prisma.TakmirDigitalSectionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TakmirDigitalSectionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TakmirDigitalSectionCountArgs<ExtArgs>
+            result: $Utils.Optional<TakmirDigitalSectionCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4594,6 +4684,7 @@ export namespace Prisma {
     galleryItem?: GalleryItemOmit
     contactSubmission?: ContactSubmissionOmit
     siteSetting?: SiteSettingOmit
+    takmirDigitalSection?: TakmirDigitalSectionOmit
   }
 
   /* Types for Logging */
@@ -35822,6 +35913,7 @@ export namespace Prisma {
     tagline: number
     vision: number
     missionJson: number
+    strategicGoalsJson: number
     skNumber: number
     skIssuedAt: number
     secretariatAddress: number
@@ -35873,6 +35965,7 @@ export namespace Prisma {
     tagline?: true
     vision?: true
     missionJson?: true
+    strategicGoalsJson?: true
     skNumber?: true
     skIssuedAt?: true
     secretariatAddress?: true
@@ -35963,6 +36056,7 @@ export namespace Prisma {
     tagline: string | null
     vision: string
     missionJson: JsonValue
+    strategicGoalsJson: JsonValue | null
     skNumber: string
     skIssuedAt: Date | null
     secretariatAddress: string
@@ -35997,6 +36091,7 @@ export namespace Prisma {
     tagline?: boolean
     vision?: boolean
     missionJson?: boolean
+    strategicGoalsJson?: boolean
     skNumber?: boolean
     skIssuedAt?: boolean
     secretariatAddress?: boolean
@@ -36016,6 +36111,7 @@ export namespace Prisma {
     tagline?: boolean
     vision?: boolean
     missionJson?: boolean
+    strategicGoalsJson?: boolean
     skNumber?: boolean
     skIssuedAt?: boolean
     secretariatAddress?: boolean
@@ -36033,6 +36129,7 @@ export namespace Prisma {
     tagline?: boolean
     vision?: boolean
     missionJson?: boolean
+    strategicGoalsJson?: boolean
     skNumber?: boolean
     skIssuedAt?: boolean
     secretariatAddress?: boolean
@@ -36050,6 +36147,7 @@ export namespace Prisma {
     tagline?: boolean
     vision?: boolean
     missionJson?: boolean
+    strategicGoalsJson?: boolean
     skNumber?: boolean
     skIssuedAt?: boolean
     secretariatAddress?: boolean
@@ -36061,7 +36159,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type OrganizationProfileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "tagline" | "vision" | "missionJson" | "skNumber" | "skIssuedAt" | "secretariatAddress" | "mapsEmbedUrl" | "mapsExternalUrl" | "email" | "phone" | "whatsappNumber" | "updatedAt", ExtArgs["result"]["organizationProfile"]>
+  export type OrganizationProfileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "tagline" | "vision" | "missionJson" | "strategicGoalsJson" | "skNumber" | "skIssuedAt" | "secretariatAddress" | "mapsEmbedUrl" | "mapsExternalUrl" | "email" | "phone" | "whatsappNumber" | "updatedAt", ExtArgs["result"]["organizationProfile"]>
   export type OrganizationProfileInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     boardMembers?: boolean | OrganizationProfile$boardMembersArgs<ExtArgs>
     _count?: boolean | OrganizationProfileCountOutputTypeDefaultArgs<ExtArgs>
@@ -36080,6 +36178,7 @@ export namespace Prisma {
       tagline: string | null
       vision: string
       missionJson: Prisma.JsonValue
+      strategicGoalsJson: Prisma.JsonValue | null
       skNumber: string
       skIssuedAt: Date | null
       secretariatAddress: string
@@ -36518,6 +36617,7 @@ export namespace Prisma {
     readonly tagline: FieldRef<"OrganizationProfile", 'String'>
     readonly vision: FieldRef<"OrganizationProfile", 'String'>
     readonly missionJson: FieldRef<"OrganizationProfile", 'Json'>
+    readonly strategicGoalsJson: FieldRef<"OrganizationProfile", 'Json'>
     readonly skNumber: FieldRef<"OrganizationProfile", 'String'>
     readonly skIssuedAt: FieldRef<"OrganizationProfile", 'DateTime'>
     readonly secretariatAddress: FieldRef<"OrganizationProfile", 'String'>
@@ -40470,6 +40570,8 @@ export namespace Prisma {
     startDate: Date | null
     endDate: Date | null
     timeLabel: string | null
+    coverImageUrl: string | null
+    coverImageAlt: string | null
     isActive: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -40486,6 +40588,8 @@ export namespace Prisma {
     startDate: Date | null
     endDate: Date | null
     timeLabel: string | null
+    coverImageUrl: string | null
+    coverImageAlt: string | null
     isActive: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -40502,6 +40606,8 @@ export namespace Prisma {
     startDate: number
     endDate: number
     timeLabel: number
+    coverImageUrl: number
+    coverImageAlt: number
     isActive: number
     createdAt: number
     updatedAt: number
@@ -40520,6 +40626,8 @@ export namespace Prisma {
     startDate?: true
     endDate?: true
     timeLabel?: true
+    coverImageUrl?: true
+    coverImageAlt?: true
     isActive?: true
     createdAt?: true
     updatedAt?: true
@@ -40536,6 +40644,8 @@ export namespace Prisma {
     startDate?: true
     endDate?: true
     timeLabel?: true
+    coverImageUrl?: true
+    coverImageAlt?: true
     isActive?: true
     createdAt?: true
     updatedAt?: true
@@ -40552,6 +40662,8 @@ export namespace Prisma {
     startDate?: true
     endDate?: true
     timeLabel?: true
+    coverImageUrl?: true
+    coverImageAlt?: true
     isActive?: true
     createdAt?: true
     updatedAt?: true
@@ -40641,6 +40753,8 @@ export namespace Prisma {
     startDate: Date
     endDate: Date | null
     timeLabel: string
+    coverImageUrl: string | null
+    coverImageAlt: string | null
     isActive: boolean
     createdAt: Date
     updatedAt: Date
@@ -40674,6 +40788,8 @@ export namespace Prisma {
     startDate?: boolean
     endDate?: boolean
     timeLabel?: boolean
+    coverImageUrl?: boolean
+    coverImageAlt?: boolean
     isActive?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -40691,6 +40807,8 @@ export namespace Prisma {
     startDate?: boolean
     endDate?: boolean
     timeLabel?: boolean
+    coverImageUrl?: boolean
+    coverImageAlt?: boolean
     isActive?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -40708,6 +40826,8 @@ export namespace Prisma {
     startDate?: boolean
     endDate?: boolean
     timeLabel?: boolean
+    coverImageUrl?: boolean
+    coverImageAlt?: boolean
     isActive?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -40725,12 +40845,14 @@ export namespace Prisma {
     startDate?: boolean
     endDate?: boolean
     timeLabel?: boolean
+    coverImageUrl?: boolean
+    coverImageAlt?: boolean
     isActive?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ActivityScheduleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "programId" | "title" | "description" | "frequency" | "districtName" | "location" | "startDate" | "endDate" | "timeLabel" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["activitySchedule"]>
+  export type ActivityScheduleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "programId" | "title" | "description" | "frequency" | "districtName" | "location" | "startDate" | "endDate" | "timeLabel" | "coverImageUrl" | "coverImageAlt" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["activitySchedule"]>
   export type ActivityScheduleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     program?: boolean | ActivitySchedule$programArgs<ExtArgs>
   }
@@ -40757,6 +40879,8 @@ export namespace Prisma {
       startDate: Date
       endDate: Date | null
       timeLabel: string
+      coverImageUrl: string | null
+      coverImageAlt: string | null
       isActive: boolean
       createdAt: Date
       updatedAt: Date
@@ -41194,6 +41318,8 @@ export namespace Prisma {
     readonly startDate: FieldRef<"ActivitySchedule", 'DateTime'>
     readonly endDate: FieldRef<"ActivitySchedule", 'DateTime'>
     readonly timeLabel: FieldRef<"ActivitySchedule", 'String'>
+    readonly coverImageUrl: FieldRef<"ActivitySchedule", 'String'>
+    readonly coverImageAlt: FieldRef<"ActivitySchedule", 'String'>
     readonly isActive: FieldRef<"ActivitySchedule", 'Boolean'>
     readonly createdAt: FieldRef<"ActivitySchedule", 'DateTime'>
     readonly updatedAt: FieldRef<"ActivitySchedule", 'DateTime'>
@@ -48909,6 +49035,1110 @@ export namespace Prisma {
 
 
   /**
+   * Model TakmirDigitalSection
+   */
+
+  export type AggregateTakmirDigitalSection = {
+    _count: TakmirDigitalSectionCountAggregateOutputType | null
+    _min: TakmirDigitalSectionMinAggregateOutputType | null
+    _max: TakmirDigitalSectionMaxAggregateOutputType | null
+  }
+
+  export type TakmirDigitalSectionMinAggregateOutputType = {
+    id: string | null
+    title: string | null
+    tagline: string | null
+    description: string | null
+    badgeTitle: string | null
+    badgeSubtitle: string | null
+    ctaLabel: string | null
+    ctaHref: string | null
+    imageUrl: string | null
+    imageAlt: string | null
+    isPublished: boolean | null
+    updatedById: string | null
+    updatedAt: Date | null
+  }
+
+  export type TakmirDigitalSectionMaxAggregateOutputType = {
+    id: string | null
+    title: string | null
+    tagline: string | null
+    description: string | null
+    badgeTitle: string | null
+    badgeSubtitle: string | null
+    ctaLabel: string | null
+    ctaHref: string | null
+    imageUrl: string | null
+    imageAlt: string | null
+    isPublished: boolean | null
+    updatedById: string | null
+    updatedAt: Date | null
+  }
+
+  export type TakmirDigitalSectionCountAggregateOutputType = {
+    id: number
+    title: number
+    tagline: number
+    description: number
+    badgeTitle: number
+    badgeSubtitle: number
+    ctaLabel: number
+    ctaHref: number
+    imageUrl: number
+    imageAlt: number
+    isPublished: number
+    updatedById: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type TakmirDigitalSectionMinAggregateInputType = {
+    id?: true
+    title?: true
+    tagline?: true
+    description?: true
+    badgeTitle?: true
+    badgeSubtitle?: true
+    ctaLabel?: true
+    ctaHref?: true
+    imageUrl?: true
+    imageAlt?: true
+    isPublished?: true
+    updatedById?: true
+    updatedAt?: true
+  }
+
+  export type TakmirDigitalSectionMaxAggregateInputType = {
+    id?: true
+    title?: true
+    tagline?: true
+    description?: true
+    badgeTitle?: true
+    badgeSubtitle?: true
+    ctaLabel?: true
+    ctaHref?: true
+    imageUrl?: true
+    imageAlt?: true
+    isPublished?: true
+    updatedById?: true
+    updatedAt?: true
+  }
+
+  export type TakmirDigitalSectionCountAggregateInputType = {
+    id?: true
+    title?: true
+    tagline?: true
+    description?: true
+    badgeTitle?: true
+    badgeSubtitle?: true
+    ctaLabel?: true
+    ctaHref?: true
+    imageUrl?: true
+    imageAlt?: true
+    isPublished?: true
+    updatedById?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type TakmirDigitalSectionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TakmirDigitalSection to aggregate.
+     */
+    where?: TakmirDigitalSectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TakmirDigitalSections to fetch.
+     */
+    orderBy?: TakmirDigitalSectionOrderByWithRelationInput | TakmirDigitalSectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TakmirDigitalSectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TakmirDigitalSections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TakmirDigitalSections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TakmirDigitalSections
+    **/
+    _count?: true | TakmirDigitalSectionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TakmirDigitalSectionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TakmirDigitalSectionMaxAggregateInputType
+  }
+
+  export type GetTakmirDigitalSectionAggregateType<T extends TakmirDigitalSectionAggregateArgs> = {
+        [P in keyof T & keyof AggregateTakmirDigitalSection]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTakmirDigitalSection[P]>
+      : GetScalarType<T[P], AggregateTakmirDigitalSection[P]>
+  }
+
+
+
+
+  export type TakmirDigitalSectionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TakmirDigitalSectionWhereInput
+    orderBy?: TakmirDigitalSectionOrderByWithAggregationInput | TakmirDigitalSectionOrderByWithAggregationInput[]
+    by: TakmirDigitalSectionScalarFieldEnum[] | TakmirDigitalSectionScalarFieldEnum
+    having?: TakmirDigitalSectionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TakmirDigitalSectionCountAggregateInputType | true
+    _min?: TakmirDigitalSectionMinAggregateInputType
+    _max?: TakmirDigitalSectionMaxAggregateInputType
+  }
+
+  export type TakmirDigitalSectionGroupByOutputType = {
+    id: string
+    title: string
+    tagline: string
+    description: string
+    badgeTitle: string
+    badgeSubtitle: string
+    ctaLabel: string
+    ctaHref: string
+    imageUrl: string | null
+    imageAlt: string | null
+    isPublished: boolean
+    updatedById: string | null
+    updatedAt: Date
+    _count: TakmirDigitalSectionCountAggregateOutputType | null
+    _min: TakmirDigitalSectionMinAggregateOutputType | null
+    _max: TakmirDigitalSectionMaxAggregateOutputType | null
+  }
+
+  type GetTakmirDigitalSectionGroupByPayload<T extends TakmirDigitalSectionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TakmirDigitalSectionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TakmirDigitalSectionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TakmirDigitalSectionGroupByOutputType[P]>
+            : GetScalarType<T[P], TakmirDigitalSectionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TakmirDigitalSectionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    tagline?: boolean
+    description?: boolean
+    badgeTitle?: boolean
+    badgeSubtitle?: boolean
+    ctaLabel?: boolean
+    ctaHref?: boolean
+    imageUrl?: boolean
+    imageAlt?: boolean
+    isPublished?: boolean
+    updatedById?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["takmirDigitalSection"]>
+
+  export type TakmirDigitalSectionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    tagline?: boolean
+    description?: boolean
+    badgeTitle?: boolean
+    badgeSubtitle?: boolean
+    ctaLabel?: boolean
+    ctaHref?: boolean
+    imageUrl?: boolean
+    imageAlt?: boolean
+    isPublished?: boolean
+    updatedById?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["takmirDigitalSection"]>
+
+  export type TakmirDigitalSectionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    tagline?: boolean
+    description?: boolean
+    badgeTitle?: boolean
+    badgeSubtitle?: boolean
+    ctaLabel?: boolean
+    ctaHref?: boolean
+    imageUrl?: boolean
+    imageAlt?: boolean
+    isPublished?: boolean
+    updatedById?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["takmirDigitalSection"]>
+
+  export type TakmirDigitalSectionSelectScalar = {
+    id?: boolean
+    title?: boolean
+    tagline?: boolean
+    description?: boolean
+    badgeTitle?: boolean
+    badgeSubtitle?: boolean
+    ctaLabel?: boolean
+    ctaHref?: boolean
+    imageUrl?: boolean
+    imageAlt?: boolean
+    isPublished?: boolean
+    updatedById?: boolean
+    updatedAt?: boolean
+  }
+
+  export type TakmirDigitalSectionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "tagline" | "description" | "badgeTitle" | "badgeSubtitle" | "ctaLabel" | "ctaHref" | "imageUrl" | "imageAlt" | "isPublished" | "updatedById" | "updatedAt", ExtArgs["result"]["takmirDigitalSection"]>
+
+  export type $TakmirDigitalSectionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TakmirDigitalSection"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      title: string
+      tagline: string
+      description: string
+      badgeTitle: string
+      badgeSubtitle: string
+      ctaLabel: string
+      ctaHref: string
+      imageUrl: string | null
+      imageAlt: string | null
+      isPublished: boolean
+      updatedById: string | null
+      updatedAt: Date
+    }, ExtArgs["result"]["takmirDigitalSection"]>
+    composites: {}
+  }
+
+  type TakmirDigitalSectionGetPayload<S extends boolean | null | undefined | TakmirDigitalSectionDefaultArgs> = $Result.GetResult<Prisma.$TakmirDigitalSectionPayload, S>
+
+  type TakmirDigitalSectionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TakmirDigitalSectionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TakmirDigitalSectionCountAggregateInputType | true
+    }
+
+  export interface TakmirDigitalSectionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TakmirDigitalSection'], meta: { name: 'TakmirDigitalSection' } }
+    /**
+     * Find zero or one TakmirDigitalSection that matches the filter.
+     * @param {TakmirDigitalSectionFindUniqueArgs} args - Arguments to find a TakmirDigitalSection
+     * @example
+     * // Get one TakmirDigitalSection
+     * const takmirDigitalSection = await prisma.takmirDigitalSection.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TakmirDigitalSectionFindUniqueArgs>(args: SelectSubset<T, TakmirDigitalSectionFindUniqueArgs<ExtArgs>>): Prisma__TakmirDigitalSectionClient<$Result.GetResult<Prisma.$TakmirDigitalSectionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TakmirDigitalSection that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TakmirDigitalSectionFindUniqueOrThrowArgs} args - Arguments to find a TakmirDigitalSection
+     * @example
+     * // Get one TakmirDigitalSection
+     * const takmirDigitalSection = await prisma.takmirDigitalSection.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TakmirDigitalSectionFindUniqueOrThrowArgs>(args: SelectSubset<T, TakmirDigitalSectionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TakmirDigitalSectionClient<$Result.GetResult<Prisma.$TakmirDigitalSectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TakmirDigitalSection that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TakmirDigitalSectionFindFirstArgs} args - Arguments to find a TakmirDigitalSection
+     * @example
+     * // Get one TakmirDigitalSection
+     * const takmirDigitalSection = await prisma.takmirDigitalSection.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TakmirDigitalSectionFindFirstArgs>(args?: SelectSubset<T, TakmirDigitalSectionFindFirstArgs<ExtArgs>>): Prisma__TakmirDigitalSectionClient<$Result.GetResult<Prisma.$TakmirDigitalSectionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TakmirDigitalSection that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TakmirDigitalSectionFindFirstOrThrowArgs} args - Arguments to find a TakmirDigitalSection
+     * @example
+     * // Get one TakmirDigitalSection
+     * const takmirDigitalSection = await prisma.takmirDigitalSection.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TakmirDigitalSectionFindFirstOrThrowArgs>(args?: SelectSubset<T, TakmirDigitalSectionFindFirstOrThrowArgs<ExtArgs>>): Prisma__TakmirDigitalSectionClient<$Result.GetResult<Prisma.$TakmirDigitalSectionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TakmirDigitalSections that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TakmirDigitalSectionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TakmirDigitalSections
+     * const takmirDigitalSections = await prisma.takmirDigitalSection.findMany()
+     * 
+     * // Get first 10 TakmirDigitalSections
+     * const takmirDigitalSections = await prisma.takmirDigitalSection.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const takmirDigitalSectionWithIdOnly = await prisma.takmirDigitalSection.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TakmirDigitalSectionFindManyArgs>(args?: SelectSubset<T, TakmirDigitalSectionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TakmirDigitalSectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TakmirDigitalSection.
+     * @param {TakmirDigitalSectionCreateArgs} args - Arguments to create a TakmirDigitalSection.
+     * @example
+     * // Create one TakmirDigitalSection
+     * const TakmirDigitalSection = await prisma.takmirDigitalSection.create({
+     *   data: {
+     *     // ... data to create a TakmirDigitalSection
+     *   }
+     * })
+     * 
+     */
+    create<T extends TakmirDigitalSectionCreateArgs>(args: SelectSubset<T, TakmirDigitalSectionCreateArgs<ExtArgs>>): Prisma__TakmirDigitalSectionClient<$Result.GetResult<Prisma.$TakmirDigitalSectionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TakmirDigitalSections.
+     * @param {TakmirDigitalSectionCreateManyArgs} args - Arguments to create many TakmirDigitalSections.
+     * @example
+     * // Create many TakmirDigitalSections
+     * const takmirDigitalSection = await prisma.takmirDigitalSection.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TakmirDigitalSectionCreateManyArgs>(args?: SelectSubset<T, TakmirDigitalSectionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TakmirDigitalSections and returns the data saved in the database.
+     * @param {TakmirDigitalSectionCreateManyAndReturnArgs} args - Arguments to create many TakmirDigitalSections.
+     * @example
+     * // Create many TakmirDigitalSections
+     * const takmirDigitalSection = await prisma.takmirDigitalSection.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TakmirDigitalSections and only return the `id`
+     * const takmirDigitalSectionWithIdOnly = await prisma.takmirDigitalSection.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TakmirDigitalSectionCreateManyAndReturnArgs>(args?: SelectSubset<T, TakmirDigitalSectionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TakmirDigitalSectionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TakmirDigitalSection.
+     * @param {TakmirDigitalSectionDeleteArgs} args - Arguments to delete one TakmirDigitalSection.
+     * @example
+     * // Delete one TakmirDigitalSection
+     * const TakmirDigitalSection = await prisma.takmirDigitalSection.delete({
+     *   where: {
+     *     // ... filter to delete one TakmirDigitalSection
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TakmirDigitalSectionDeleteArgs>(args: SelectSubset<T, TakmirDigitalSectionDeleteArgs<ExtArgs>>): Prisma__TakmirDigitalSectionClient<$Result.GetResult<Prisma.$TakmirDigitalSectionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TakmirDigitalSection.
+     * @param {TakmirDigitalSectionUpdateArgs} args - Arguments to update one TakmirDigitalSection.
+     * @example
+     * // Update one TakmirDigitalSection
+     * const takmirDigitalSection = await prisma.takmirDigitalSection.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TakmirDigitalSectionUpdateArgs>(args: SelectSubset<T, TakmirDigitalSectionUpdateArgs<ExtArgs>>): Prisma__TakmirDigitalSectionClient<$Result.GetResult<Prisma.$TakmirDigitalSectionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TakmirDigitalSections.
+     * @param {TakmirDigitalSectionDeleteManyArgs} args - Arguments to filter TakmirDigitalSections to delete.
+     * @example
+     * // Delete a few TakmirDigitalSections
+     * const { count } = await prisma.takmirDigitalSection.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TakmirDigitalSectionDeleteManyArgs>(args?: SelectSubset<T, TakmirDigitalSectionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TakmirDigitalSections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TakmirDigitalSectionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TakmirDigitalSections
+     * const takmirDigitalSection = await prisma.takmirDigitalSection.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TakmirDigitalSectionUpdateManyArgs>(args: SelectSubset<T, TakmirDigitalSectionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TakmirDigitalSections and returns the data updated in the database.
+     * @param {TakmirDigitalSectionUpdateManyAndReturnArgs} args - Arguments to update many TakmirDigitalSections.
+     * @example
+     * // Update many TakmirDigitalSections
+     * const takmirDigitalSection = await prisma.takmirDigitalSection.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TakmirDigitalSections and only return the `id`
+     * const takmirDigitalSectionWithIdOnly = await prisma.takmirDigitalSection.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TakmirDigitalSectionUpdateManyAndReturnArgs>(args: SelectSubset<T, TakmirDigitalSectionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TakmirDigitalSectionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TakmirDigitalSection.
+     * @param {TakmirDigitalSectionUpsertArgs} args - Arguments to update or create a TakmirDigitalSection.
+     * @example
+     * // Update or create a TakmirDigitalSection
+     * const takmirDigitalSection = await prisma.takmirDigitalSection.upsert({
+     *   create: {
+     *     // ... data to create a TakmirDigitalSection
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TakmirDigitalSection we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TakmirDigitalSectionUpsertArgs>(args: SelectSubset<T, TakmirDigitalSectionUpsertArgs<ExtArgs>>): Prisma__TakmirDigitalSectionClient<$Result.GetResult<Prisma.$TakmirDigitalSectionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TakmirDigitalSections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TakmirDigitalSectionCountArgs} args - Arguments to filter TakmirDigitalSections to count.
+     * @example
+     * // Count the number of TakmirDigitalSections
+     * const count = await prisma.takmirDigitalSection.count({
+     *   where: {
+     *     // ... the filter for the TakmirDigitalSections we want to count
+     *   }
+     * })
+    **/
+    count<T extends TakmirDigitalSectionCountArgs>(
+      args?: Subset<T, TakmirDigitalSectionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TakmirDigitalSectionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TakmirDigitalSection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TakmirDigitalSectionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TakmirDigitalSectionAggregateArgs>(args: Subset<T, TakmirDigitalSectionAggregateArgs>): Prisma.PrismaPromise<GetTakmirDigitalSectionAggregateType<T>>
+
+    /**
+     * Group by TakmirDigitalSection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TakmirDigitalSectionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TakmirDigitalSectionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TakmirDigitalSectionGroupByArgs['orderBy'] }
+        : { orderBy?: TakmirDigitalSectionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TakmirDigitalSectionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTakmirDigitalSectionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TakmirDigitalSection model
+   */
+  readonly fields: TakmirDigitalSectionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TakmirDigitalSection.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TakmirDigitalSectionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TakmirDigitalSection model
+   */
+  interface TakmirDigitalSectionFieldRefs {
+    readonly id: FieldRef<"TakmirDigitalSection", 'String'>
+    readonly title: FieldRef<"TakmirDigitalSection", 'String'>
+    readonly tagline: FieldRef<"TakmirDigitalSection", 'String'>
+    readonly description: FieldRef<"TakmirDigitalSection", 'String'>
+    readonly badgeTitle: FieldRef<"TakmirDigitalSection", 'String'>
+    readonly badgeSubtitle: FieldRef<"TakmirDigitalSection", 'String'>
+    readonly ctaLabel: FieldRef<"TakmirDigitalSection", 'String'>
+    readonly ctaHref: FieldRef<"TakmirDigitalSection", 'String'>
+    readonly imageUrl: FieldRef<"TakmirDigitalSection", 'String'>
+    readonly imageAlt: FieldRef<"TakmirDigitalSection", 'String'>
+    readonly isPublished: FieldRef<"TakmirDigitalSection", 'Boolean'>
+    readonly updatedById: FieldRef<"TakmirDigitalSection", 'String'>
+    readonly updatedAt: FieldRef<"TakmirDigitalSection", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TakmirDigitalSection findUnique
+   */
+  export type TakmirDigitalSectionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TakmirDigitalSection
+     */
+    select?: TakmirDigitalSectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TakmirDigitalSection
+     */
+    omit?: TakmirDigitalSectionOmit<ExtArgs> | null
+    /**
+     * Filter, which TakmirDigitalSection to fetch.
+     */
+    where: TakmirDigitalSectionWhereUniqueInput
+  }
+
+  /**
+   * TakmirDigitalSection findUniqueOrThrow
+   */
+  export type TakmirDigitalSectionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TakmirDigitalSection
+     */
+    select?: TakmirDigitalSectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TakmirDigitalSection
+     */
+    omit?: TakmirDigitalSectionOmit<ExtArgs> | null
+    /**
+     * Filter, which TakmirDigitalSection to fetch.
+     */
+    where: TakmirDigitalSectionWhereUniqueInput
+  }
+
+  /**
+   * TakmirDigitalSection findFirst
+   */
+  export type TakmirDigitalSectionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TakmirDigitalSection
+     */
+    select?: TakmirDigitalSectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TakmirDigitalSection
+     */
+    omit?: TakmirDigitalSectionOmit<ExtArgs> | null
+    /**
+     * Filter, which TakmirDigitalSection to fetch.
+     */
+    where?: TakmirDigitalSectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TakmirDigitalSections to fetch.
+     */
+    orderBy?: TakmirDigitalSectionOrderByWithRelationInput | TakmirDigitalSectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TakmirDigitalSections.
+     */
+    cursor?: TakmirDigitalSectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TakmirDigitalSections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TakmirDigitalSections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TakmirDigitalSections.
+     */
+    distinct?: TakmirDigitalSectionScalarFieldEnum | TakmirDigitalSectionScalarFieldEnum[]
+  }
+
+  /**
+   * TakmirDigitalSection findFirstOrThrow
+   */
+  export type TakmirDigitalSectionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TakmirDigitalSection
+     */
+    select?: TakmirDigitalSectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TakmirDigitalSection
+     */
+    omit?: TakmirDigitalSectionOmit<ExtArgs> | null
+    /**
+     * Filter, which TakmirDigitalSection to fetch.
+     */
+    where?: TakmirDigitalSectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TakmirDigitalSections to fetch.
+     */
+    orderBy?: TakmirDigitalSectionOrderByWithRelationInput | TakmirDigitalSectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TakmirDigitalSections.
+     */
+    cursor?: TakmirDigitalSectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TakmirDigitalSections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TakmirDigitalSections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TakmirDigitalSections.
+     */
+    distinct?: TakmirDigitalSectionScalarFieldEnum | TakmirDigitalSectionScalarFieldEnum[]
+  }
+
+  /**
+   * TakmirDigitalSection findMany
+   */
+  export type TakmirDigitalSectionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TakmirDigitalSection
+     */
+    select?: TakmirDigitalSectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TakmirDigitalSection
+     */
+    omit?: TakmirDigitalSectionOmit<ExtArgs> | null
+    /**
+     * Filter, which TakmirDigitalSections to fetch.
+     */
+    where?: TakmirDigitalSectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TakmirDigitalSections to fetch.
+     */
+    orderBy?: TakmirDigitalSectionOrderByWithRelationInput | TakmirDigitalSectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TakmirDigitalSections.
+     */
+    cursor?: TakmirDigitalSectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TakmirDigitalSections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TakmirDigitalSections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TakmirDigitalSections.
+     */
+    distinct?: TakmirDigitalSectionScalarFieldEnum | TakmirDigitalSectionScalarFieldEnum[]
+  }
+
+  /**
+   * TakmirDigitalSection create
+   */
+  export type TakmirDigitalSectionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TakmirDigitalSection
+     */
+    select?: TakmirDigitalSectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TakmirDigitalSection
+     */
+    omit?: TakmirDigitalSectionOmit<ExtArgs> | null
+    /**
+     * The data needed to create a TakmirDigitalSection.
+     */
+    data: XOR<TakmirDigitalSectionCreateInput, TakmirDigitalSectionUncheckedCreateInput>
+  }
+
+  /**
+   * TakmirDigitalSection createMany
+   */
+  export type TakmirDigitalSectionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TakmirDigitalSections.
+     */
+    data: TakmirDigitalSectionCreateManyInput | TakmirDigitalSectionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TakmirDigitalSection createManyAndReturn
+   */
+  export type TakmirDigitalSectionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TakmirDigitalSection
+     */
+    select?: TakmirDigitalSectionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TakmirDigitalSection
+     */
+    omit?: TakmirDigitalSectionOmit<ExtArgs> | null
+    /**
+     * The data used to create many TakmirDigitalSections.
+     */
+    data: TakmirDigitalSectionCreateManyInput | TakmirDigitalSectionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TakmirDigitalSection update
+   */
+  export type TakmirDigitalSectionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TakmirDigitalSection
+     */
+    select?: TakmirDigitalSectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TakmirDigitalSection
+     */
+    omit?: TakmirDigitalSectionOmit<ExtArgs> | null
+    /**
+     * The data needed to update a TakmirDigitalSection.
+     */
+    data: XOR<TakmirDigitalSectionUpdateInput, TakmirDigitalSectionUncheckedUpdateInput>
+    /**
+     * Choose, which TakmirDigitalSection to update.
+     */
+    where: TakmirDigitalSectionWhereUniqueInput
+  }
+
+  /**
+   * TakmirDigitalSection updateMany
+   */
+  export type TakmirDigitalSectionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TakmirDigitalSections.
+     */
+    data: XOR<TakmirDigitalSectionUpdateManyMutationInput, TakmirDigitalSectionUncheckedUpdateManyInput>
+    /**
+     * Filter which TakmirDigitalSections to update
+     */
+    where?: TakmirDigitalSectionWhereInput
+    /**
+     * Limit how many TakmirDigitalSections to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TakmirDigitalSection updateManyAndReturn
+   */
+  export type TakmirDigitalSectionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TakmirDigitalSection
+     */
+    select?: TakmirDigitalSectionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TakmirDigitalSection
+     */
+    omit?: TakmirDigitalSectionOmit<ExtArgs> | null
+    /**
+     * The data used to update TakmirDigitalSections.
+     */
+    data: XOR<TakmirDigitalSectionUpdateManyMutationInput, TakmirDigitalSectionUncheckedUpdateManyInput>
+    /**
+     * Filter which TakmirDigitalSections to update
+     */
+    where?: TakmirDigitalSectionWhereInput
+    /**
+     * Limit how many TakmirDigitalSections to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TakmirDigitalSection upsert
+   */
+  export type TakmirDigitalSectionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TakmirDigitalSection
+     */
+    select?: TakmirDigitalSectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TakmirDigitalSection
+     */
+    omit?: TakmirDigitalSectionOmit<ExtArgs> | null
+    /**
+     * The filter to search for the TakmirDigitalSection to update in case it exists.
+     */
+    where: TakmirDigitalSectionWhereUniqueInput
+    /**
+     * In case the TakmirDigitalSection found by the `where` argument doesn't exist, create a new TakmirDigitalSection with this data.
+     */
+    create: XOR<TakmirDigitalSectionCreateInput, TakmirDigitalSectionUncheckedCreateInput>
+    /**
+     * In case the TakmirDigitalSection was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TakmirDigitalSectionUpdateInput, TakmirDigitalSectionUncheckedUpdateInput>
+  }
+
+  /**
+   * TakmirDigitalSection delete
+   */
+  export type TakmirDigitalSectionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TakmirDigitalSection
+     */
+    select?: TakmirDigitalSectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TakmirDigitalSection
+     */
+    omit?: TakmirDigitalSectionOmit<ExtArgs> | null
+    /**
+     * Filter which TakmirDigitalSection to delete.
+     */
+    where: TakmirDigitalSectionWhereUniqueInput
+  }
+
+  /**
+   * TakmirDigitalSection deleteMany
+   */
+  export type TakmirDigitalSectionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TakmirDigitalSections to delete
+     */
+    where?: TakmirDigitalSectionWhereInput
+    /**
+     * Limit how many TakmirDigitalSections to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TakmirDigitalSection without action
+   */
+  export type TakmirDigitalSectionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TakmirDigitalSection
+     */
+    select?: TakmirDigitalSectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TakmirDigitalSection
+     */
+    omit?: TakmirDigitalSectionOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -49383,6 +50613,7 @@ export namespace Prisma {
     tagline: 'tagline',
     vision: 'vision',
     missionJson: 'missionJson',
+    strategicGoalsJson: 'strategicGoalsJson',
     skNumber: 'skNumber',
     skIssuedAt: 'skIssuedAt',
     secretariatAddress: 'secretariatAddress',
@@ -49460,6 +50691,8 @@ export namespace Prisma {
     startDate: 'startDate',
     endDate: 'endDate',
     timeLabel: 'timeLabel',
+    coverImageUrl: 'coverImageUrl',
+    coverImageAlt: 'coverImageAlt',
     isActive: 'isActive',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
@@ -49588,6 +50821,25 @@ export namespace Prisma {
   };
 
   export type SiteSettingScalarFieldEnum = (typeof SiteSettingScalarFieldEnum)[keyof typeof SiteSettingScalarFieldEnum]
+
+
+  export const TakmirDigitalSectionScalarFieldEnum: {
+    id: 'id',
+    title: 'title',
+    tagline: 'tagline',
+    description: 'description',
+    badgeTitle: 'badgeTitle',
+    badgeSubtitle: 'badgeSubtitle',
+    ctaLabel: 'ctaLabel',
+    ctaHref: 'ctaHref',
+    imageUrl: 'imageUrl',
+    imageAlt: 'imageAlt',
+    isPublished: 'isPublished',
+    updatedById: 'updatedById',
+    updatedAt: 'updatedAt'
+  };
+
+  export type TakmirDigitalSectionScalarFieldEnum = (typeof TakmirDigitalSectionScalarFieldEnum)[keyof typeof TakmirDigitalSectionScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -52483,6 +53735,7 @@ export namespace Prisma {
     tagline?: StringNullableFilter<"OrganizationProfile"> | string | null
     vision?: StringFilter<"OrganizationProfile"> | string
     missionJson?: JsonFilter<"OrganizationProfile">
+    strategicGoalsJson?: JsonNullableFilter<"OrganizationProfile">
     skNumber?: StringFilter<"OrganizationProfile"> | string
     skIssuedAt?: DateTimeNullableFilter<"OrganizationProfile"> | Date | string | null
     secretariatAddress?: StringFilter<"OrganizationProfile"> | string
@@ -52501,6 +53754,7 @@ export namespace Prisma {
     tagline?: SortOrderInput | SortOrder
     vision?: SortOrder
     missionJson?: SortOrder
+    strategicGoalsJson?: SortOrderInput | SortOrder
     skNumber?: SortOrder
     skIssuedAt?: SortOrderInput | SortOrder
     secretariatAddress?: SortOrder
@@ -52522,6 +53776,7 @@ export namespace Prisma {
     tagline?: StringNullableFilter<"OrganizationProfile"> | string | null
     vision?: StringFilter<"OrganizationProfile"> | string
     missionJson?: JsonFilter<"OrganizationProfile">
+    strategicGoalsJson?: JsonNullableFilter<"OrganizationProfile">
     skNumber?: StringFilter<"OrganizationProfile"> | string
     skIssuedAt?: DateTimeNullableFilter<"OrganizationProfile"> | Date | string | null
     secretariatAddress?: StringFilter<"OrganizationProfile"> | string
@@ -52540,6 +53795,7 @@ export namespace Prisma {
     tagline?: SortOrderInput | SortOrder
     vision?: SortOrder
     missionJson?: SortOrder
+    strategicGoalsJson?: SortOrderInput | SortOrder
     skNumber?: SortOrder
     skIssuedAt?: SortOrderInput | SortOrder
     secretariatAddress?: SortOrder
@@ -52563,6 +53819,7 @@ export namespace Prisma {
     tagline?: StringNullableWithAggregatesFilter<"OrganizationProfile"> | string | null
     vision?: StringWithAggregatesFilter<"OrganizationProfile"> | string
     missionJson?: JsonWithAggregatesFilter<"OrganizationProfile">
+    strategicGoalsJson?: JsonNullableWithAggregatesFilter<"OrganizationProfile">
     skNumber?: StringWithAggregatesFilter<"OrganizationProfile"> | string
     skIssuedAt?: DateTimeNullableWithAggregatesFilter<"OrganizationProfile"> | Date | string | null
     secretariatAddress?: StringWithAggregatesFilter<"OrganizationProfile"> | string
@@ -52851,6 +54108,8 @@ export namespace Prisma {
     startDate?: DateTimeFilter<"ActivitySchedule"> | Date | string
     endDate?: DateTimeNullableFilter<"ActivitySchedule"> | Date | string | null
     timeLabel?: StringFilter<"ActivitySchedule"> | string
+    coverImageUrl?: StringNullableFilter<"ActivitySchedule"> | string | null
+    coverImageAlt?: StringNullableFilter<"ActivitySchedule"> | string | null
     isActive?: BoolFilter<"ActivitySchedule"> | boolean
     createdAt?: DateTimeFilter<"ActivitySchedule"> | Date | string
     updatedAt?: DateTimeFilter<"ActivitySchedule"> | Date | string
@@ -52868,6 +54127,8 @@ export namespace Prisma {
     startDate?: SortOrder
     endDate?: SortOrderInput | SortOrder
     timeLabel?: SortOrder
+    coverImageUrl?: SortOrderInput | SortOrder
+    coverImageAlt?: SortOrderInput | SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -52888,6 +54149,8 @@ export namespace Prisma {
     startDate?: DateTimeFilter<"ActivitySchedule"> | Date | string
     endDate?: DateTimeNullableFilter<"ActivitySchedule"> | Date | string | null
     timeLabel?: StringFilter<"ActivitySchedule"> | string
+    coverImageUrl?: StringNullableFilter<"ActivitySchedule"> | string | null
+    coverImageAlt?: StringNullableFilter<"ActivitySchedule"> | string | null
     isActive?: BoolFilter<"ActivitySchedule"> | boolean
     createdAt?: DateTimeFilter<"ActivitySchedule"> | Date | string
     updatedAt?: DateTimeFilter<"ActivitySchedule"> | Date | string
@@ -52905,6 +54168,8 @@ export namespace Prisma {
     startDate?: SortOrder
     endDate?: SortOrderInput | SortOrder
     timeLabel?: SortOrder
+    coverImageUrl?: SortOrderInput | SortOrder
+    coverImageAlt?: SortOrderInput | SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -52927,6 +54192,8 @@ export namespace Prisma {
     startDate?: DateTimeWithAggregatesFilter<"ActivitySchedule"> | Date | string
     endDate?: DateTimeNullableWithAggregatesFilter<"ActivitySchedule"> | Date | string | null
     timeLabel?: StringWithAggregatesFilter<"ActivitySchedule"> | string
+    coverImageUrl?: StringNullableWithAggregatesFilter<"ActivitySchedule"> | string | null
+    coverImageAlt?: StringNullableWithAggregatesFilter<"ActivitySchedule"> | string | null
     isActive?: BoolWithAggregatesFilter<"ActivitySchedule"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"ActivitySchedule"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"ActivitySchedule"> | Date | string
@@ -53549,6 +54816,98 @@ export namespace Prisma {
     seoDefaultDesc?: StringNullableWithAggregatesFilter<"SiteSetting"> | string | null
     updatedById?: StringNullableWithAggregatesFilter<"SiteSetting"> | string | null
     updatedAt?: DateTimeWithAggregatesFilter<"SiteSetting"> | Date | string
+  }
+
+  export type TakmirDigitalSectionWhereInput = {
+    AND?: TakmirDigitalSectionWhereInput | TakmirDigitalSectionWhereInput[]
+    OR?: TakmirDigitalSectionWhereInput[]
+    NOT?: TakmirDigitalSectionWhereInput | TakmirDigitalSectionWhereInput[]
+    id?: StringFilter<"TakmirDigitalSection"> | string
+    title?: StringFilter<"TakmirDigitalSection"> | string
+    tagline?: StringFilter<"TakmirDigitalSection"> | string
+    description?: StringFilter<"TakmirDigitalSection"> | string
+    badgeTitle?: StringFilter<"TakmirDigitalSection"> | string
+    badgeSubtitle?: StringFilter<"TakmirDigitalSection"> | string
+    ctaLabel?: StringFilter<"TakmirDigitalSection"> | string
+    ctaHref?: StringFilter<"TakmirDigitalSection"> | string
+    imageUrl?: StringNullableFilter<"TakmirDigitalSection"> | string | null
+    imageAlt?: StringNullableFilter<"TakmirDigitalSection"> | string | null
+    isPublished?: BoolFilter<"TakmirDigitalSection"> | boolean
+    updatedById?: StringNullableFilter<"TakmirDigitalSection"> | string | null
+    updatedAt?: DateTimeFilter<"TakmirDigitalSection"> | Date | string
+  }
+
+  export type TakmirDigitalSectionOrderByWithRelationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    tagline?: SortOrder
+    description?: SortOrder
+    badgeTitle?: SortOrder
+    badgeSubtitle?: SortOrder
+    ctaLabel?: SortOrder
+    ctaHref?: SortOrder
+    imageUrl?: SortOrderInput | SortOrder
+    imageAlt?: SortOrderInput | SortOrder
+    isPublished?: SortOrder
+    updatedById?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TakmirDigitalSectionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: TakmirDigitalSectionWhereInput | TakmirDigitalSectionWhereInput[]
+    OR?: TakmirDigitalSectionWhereInput[]
+    NOT?: TakmirDigitalSectionWhereInput | TakmirDigitalSectionWhereInput[]
+    title?: StringFilter<"TakmirDigitalSection"> | string
+    tagline?: StringFilter<"TakmirDigitalSection"> | string
+    description?: StringFilter<"TakmirDigitalSection"> | string
+    badgeTitle?: StringFilter<"TakmirDigitalSection"> | string
+    badgeSubtitle?: StringFilter<"TakmirDigitalSection"> | string
+    ctaLabel?: StringFilter<"TakmirDigitalSection"> | string
+    ctaHref?: StringFilter<"TakmirDigitalSection"> | string
+    imageUrl?: StringNullableFilter<"TakmirDigitalSection"> | string | null
+    imageAlt?: StringNullableFilter<"TakmirDigitalSection"> | string | null
+    isPublished?: BoolFilter<"TakmirDigitalSection"> | boolean
+    updatedById?: StringNullableFilter<"TakmirDigitalSection"> | string | null
+    updatedAt?: DateTimeFilter<"TakmirDigitalSection"> | Date | string
+  }, "id">
+
+  export type TakmirDigitalSectionOrderByWithAggregationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    tagline?: SortOrder
+    description?: SortOrder
+    badgeTitle?: SortOrder
+    badgeSubtitle?: SortOrder
+    ctaLabel?: SortOrder
+    ctaHref?: SortOrder
+    imageUrl?: SortOrderInput | SortOrder
+    imageAlt?: SortOrderInput | SortOrder
+    isPublished?: SortOrder
+    updatedById?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    _count?: TakmirDigitalSectionCountOrderByAggregateInput
+    _max?: TakmirDigitalSectionMaxOrderByAggregateInput
+    _min?: TakmirDigitalSectionMinOrderByAggregateInput
+  }
+
+  export type TakmirDigitalSectionScalarWhereWithAggregatesInput = {
+    AND?: TakmirDigitalSectionScalarWhereWithAggregatesInput | TakmirDigitalSectionScalarWhereWithAggregatesInput[]
+    OR?: TakmirDigitalSectionScalarWhereWithAggregatesInput[]
+    NOT?: TakmirDigitalSectionScalarWhereWithAggregatesInput | TakmirDigitalSectionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TakmirDigitalSection"> | string
+    title?: StringWithAggregatesFilter<"TakmirDigitalSection"> | string
+    tagline?: StringWithAggregatesFilter<"TakmirDigitalSection"> | string
+    description?: StringWithAggregatesFilter<"TakmirDigitalSection"> | string
+    badgeTitle?: StringWithAggregatesFilter<"TakmirDigitalSection"> | string
+    badgeSubtitle?: StringWithAggregatesFilter<"TakmirDigitalSection"> | string
+    ctaLabel?: StringWithAggregatesFilter<"TakmirDigitalSection"> | string
+    ctaHref?: StringWithAggregatesFilter<"TakmirDigitalSection"> | string
+    imageUrl?: StringNullableWithAggregatesFilter<"TakmirDigitalSection"> | string | null
+    imageAlt?: StringNullableWithAggregatesFilter<"TakmirDigitalSection"> | string | null
+    isPublished?: BoolWithAggregatesFilter<"TakmirDigitalSection"> | boolean
+    updatedById?: StringNullableWithAggregatesFilter<"TakmirDigitalSection"> | string | null
+    updatedAt?: DateTimeWithAggregatesFilter<"TakmirDigitalSection"> | Date | string
   }
 
   export type TenantSubscriptionCreateInput = {
@@ -56220,6 +57579,7 @@ export namespace Prisma {
     tagline?: string | null
     vision: string
     missionJson: JsonNullValueInput | InputJsonValue
+    strategicGoalsJson?: NullableJsonNullValueInput | InputJsonValue
     skNumber: string
     skIssuedAt?: Date | string | null
     secretariatAddress: string
@@ -56238,6 +57598,7 @@ export namespace Prisma {
     tagline?: string | null
     vision: string
     missionJson: JsonNullValueInput | InputJsonValue
+    strategicGoalsJson?: NullableJsonNullValueInput | InputJsonValue
     skNumber: string
     skIssuedAt?: Date | string | null
     secretariatAddress: string
@@ -56256,6 +57617,7 @@ export namespace Prisma {
     tagline?: NullableStringFieldUpdateOperationsInput | string | null
     vision?: StringFieldUpdateOperationsInput | string
     missionJson?: JsonNullValueInput | InputJsonValue
+    strategicGoalsJson?: NullableJsonNullValueInput | InputJsonValue
     skNumber?: StringFieldUpdateOperationsInput | string
     skIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     secretariatAddress?: StringFieldUpdateOperationsInput | string
@@ -56274,6 +57636,7 @@ export namespace Prisma {
     tagline?: NullableStringFieldUpdateOperationsInput | string | null
     vision?: StringFieldUpdateOperationsInput | string
     missionJson?: JsonNullValueInput | InputJsonValue
+    strategicGoalsJson?: NullableJsonNullValueInput | InputJsonValue
     skNumber?: StringFieldUpdateOperationsInput | string
     skIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     secretariatAddress?: StringFieldUpdateOperationsInput | string
@@ -56292,6 +57655,7 @@ export namespace Prisma {
     tagline?: string | null
     vision: string
     missionJson: JsonNullValueInput | InputJsonValue
+    strategicGoalsJson?: NullableJsonNullValueInput | InputJsonValue
     skNumber: string
     skIssuedAt?: Date | string | null
     secretariatAddress: string
@@ -56309,6 +57673,7 @@ export namespace Prisma {
     tagline?: NullableStringFieldUpdateOperationsInput | string | null
     vision?: StringFieldUpdateOperationsInput | string
     missionJson?: JsonNullValueInput | InputJsonValue
+    strategicGoalsJson?: NullableJsonNullValueInput | InputJsonValue
     skNumber?: StringFieldUpdateOperationsInput | string
     skIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     secretariatAddress?: StringFieldUpdateOperationsInput | string
@@ -56326,6 +57691,7 @@ export namespace Prisma {
     tagline?: NullableStringFieldUpdateOperationsInput | string | null
     vision?: StringFieldUpdateOperationsInput | string
     missionJson?: JsonNullValueInput | InputJsonValue
+    strategicGoalsJson?: NullableJsonNullValueInput | InputJsonValue
     skNumber?: StringFieldUpdateOperationsInput | string
     skIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     secretariatAddress?: StringFieldUpdateOperationsInput | string
@@ -56651,6 +58017,8 @@ export namespace Prisma {
     startDate: Date | string
     endDate?: Date | string | null
     timeLabel: string
+    coverImageUrl?: string | null
+    coverImageAlt?: string | null
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -56668,6 +58036,8 @@ export namespace Prisma {
     startDate: Date | string
     endDate?: Date | string | null
     timeLabel: string
+    coverImageUrl?: string | null
+    coverImageAlt?: string | null
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -56683,6 +58053,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     timeLabel?: StringFieldUpdateOperationsInput | string
+    coverImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImageAlt?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -56700,6 +58072,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     timeLabel?: StringFieldUpdateOperationsInput | string
+    coverImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImageAlt?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -56716,6 +58090,8 @@ export namespace Prisma {
     startDate: Date | string
     endDate?: Date | string | null
     timeLabel: string
+    coverImageUrl?: string | null
+    coverImageAlt?: string | null
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -56731,6 +58107,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     timeLabel?: StringFieldUpdateOperationsInput | string
+    coverImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImageAlt?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -56747,6 +58125,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     timeLabel?: StringFieldUpdateOperationsInput | string
+    coverImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImageAlt?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -57479,6 +58859,118 @@ export namespace Prisma {
     gtmContainerId?: NullableStringFieldUpdateOperationsInput | string | null
     seoDefaultTitle?: NullableStringFieldUpdateOperationsInput | string | null
     seoDefaultDesc?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TakmirDigitalSectionCreateInput = {
+    id?: string
+    title?: string
+    tagline?: string
+    description: string
+    badgeTitle?: string
+    badgeSubtitle?: string
+    ctaLabel?: string
+    ctaHref?: string
+    imageUrl?: string | null
+    imageAlt?: string | null
+    isPublished?: boolean
+    updatedById?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type TakmirDigitalSectionUncheckedCreateInput = {
+    id?: string
+    title?: string
+    tagline?: string
+    description: string
+    badgeTitle?: string
+    badgeSubtitle?: string
+    ctaLabel?: string
+    ctaHref?: string
+    imageUrl?: string | null
+    imageAlt?: string | null
+    isPublished?: boolean
+    updatedById?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type TakmirDigitalSectionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    tagline?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    badgeTitle?: StringFieldUpdateOperationsInput | string
+    badgeSubtitle?: StringFieldUpdateOperationsInput | string
+    ctaLabel?: StringFieldUpdateOperationsInput | string
+    ctaHref?: StringFieldUpdateOperationsInput | string
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imageAlt?: NullableStringFieldUpdateOperationsInput | string | null
+    isPublished?: BoolFieldUpdateOperationsInput | boolean
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TakmirDigitalSectionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    tagline?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    badgeTitle?: StringFieldUpdateOperationsInput | string
+    badgeSubtitle?: StringFieldUpdateOperationsInput | string
+    ctaLabel?: StringFieldUpdateOperationsInput | string
+    ctaHref?: StringFieldUpdateOperationsInput | string
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imageAlt?: NullableStringFieldUpdateOperationsInput | string | null
+    isPublished?: BoolFieldUpdateOperationsInput | boolean
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TakmirDigitalSectionCreateManyInput = {
+    id?: string
+    title?: string
+    tagline?: string
+    description: string
+    badgeTitle?: string
+    badgeSubtitle?: string
+    ctaLabel?: string
+    ctaHref?: string
+    imageUrl?: string | null
+    imageAlt?: string | null
+    isPublished?: boolean
+    updatedById?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type TakmirDigitalSectionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    tagline?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    badgeTitle?: StringFieldUpdateOperationsInput | string
+    badgeSubtitle?: StringFieldUpdateOperationsInput | string
+    ctaLabel?: StringFieldUpdateOperationsInput | string
+    ctaHref?: StringFieldUpdateOperationsInput | string
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imageAlt?: NullableStringFieldUpdateOperationsInput | string | null
+    isPublished?: BoolFieldUpdateOperationsInput | boolean
+    updatedById?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TakmirDigitalSectionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    tagline?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    badgeTitle?: StringFieldUpdateOperationsInput | string
+    badgeSubtitle?: StringFieldUpdateOperationsInput | string
+    ctaLabel?: StringFieldUpdateOperationsInput | string
+    ctaHref?: StringFieldUpdateOperationsInput | string
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    imageAlt?: NullableStringFieldUpdateOperationsInput | string | null
+    isPublished?: BoolFieldUpdateOperationsInput | boolean
     updatedById?: NullableStringFieldUpdateOperationsInput | string | null
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -59645,6 +61137,7 @@ export namespace Prisma {
     tagline?: SortOrder
     vision?: SortOrder
     missionJson?: SortOrder
+    strategicGoalsJson?: SortOrder
     skNumber?: SortOrder
     skIssuedAt?: SortOrder
     secretariatAddress?: SortOrder
@@ -59896,6 +61389,8 @@ export namespace Prisma {
     startDate?: SortOrder
     endDate?: SortOrder
     timeLabel?: SortOrder
+    coverImageUrl?: SortOrder
+    coverImageAlt?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -59912,6 +61407,8 @@ export namespace Prisma {
     startDate?: SortOrder
     endDate?: SortOrder
     timeLabel?: SortOrder
+    coverImageUrl?: SortOrder
+    coverImageAlt?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -59928,6 +61425,8 @@ export namespace Prisma {
     startDate?: SortOrder
     endDate?: SortOrder
     timeLabel?: SortOrder
+    coverImageUrl?: SortOrder
+    coverImageAlt?: SortOrder
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -60366,6 +61865,54 @@ export namespace Prisma {
     gtmContainerId?: SortOrder
     seoDefaultTitle?: SortOrder
     seoDefaultDesc?: SortOrder
+    updatedById?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TakmirDigitalSectionCountOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    tagline?: SortOrder
+    description?: SortOrder
+    badgeTitle?: SortOrder
+    badgeSubtitle?: SortOrder
+    ctaLabel?: SortOrder
+    ctaHref?: SortOrder
+    imageUrl?: SortOrder
+    imageAlt?: SortOrder
+    isPublished?: SortOrder
+    updatedById?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TakmirDigitalSectionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    tagline?: SortOrder
+    description?: SortOrder
+    badgeTitle?: SortOrder
+    badgeSubtitle?: SortOrder
+    ctaLabel?: SortOrder
+    ctaHref?: SortOrder
+    imageUrl?: SortOrder
+    imageAlt?: SortOrder
+    isPublished?: SortOrder
+    updatedById?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type TakmirDigitalSectionMinOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    tagline?: SortOrder
+    description?: SortOrder
+    badgeTitle?: SortOrder
+    badgeSubtitle?: SortOrder
+    ctaLabel?: SortOrder
+    ctaHref?: SortOrder
+    imageUrl?: SortOrder
+    imageAlt?: SortOrder
+    isPublished?: SortOrder
     updatedById?: SortOrder
     updatedAt?: SortOrder
   }
@@ -64281,6 +65828,7 @@ export namespace Prisma {
     tagline?: string | null
     vision: string
     missionJson: JsonNullValueInput | InputJsonValue
+    strategicGoalsJson?: NullableJsonNullValueInput | InputJsonValue
     skNumber: string
     skIssuedAt?: Date | string | null
     secretariatAddress: string
@@ -64298,6 +65846,7 @@ export namespace Prisma {
     tagline?: string | null
     vision: string
     missionJson: JsonNullValueInput | InputJsonValue
+    strategicGoalsJson?: NullableJsonNullValueInput | InputJsonValue
     skNumber: string
     skIssuedAt?: Date | string | null
     secretariatAddress: string
@@ -64331,6 +65880,7 @@ export namespace Prisma {
     tagline?: NullableStringFieldUpdateOperationsInput | string | null
     vision?: StringFieldUpdateOperationsInput | string
     missionJson?: JsonNullValueInput | InputJsonValue
+    strategicGoalsJson?: NullableJsonNullValueInput | InputJsonValue
     skNumber?: StringFieldUpdateOperationsInput | string
     skIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     secretariatAddress?: StringFieldUpdateOperationsInput | string
@@ -64348,6 +65898,7 @@ export namespace Prisma {
     tagline?: NullableStringFieldUpdateOperationsInput | string | null
     vision?: StringFieldUpdateOperationsInput | string
     missionJson?: JsonNullValueInput | InputJsonValue
+    strategicGoalsJson?: NullableJsonNullValueInput | InputJsonValue
     skNumber?: StringFieldUpdateOperationsInput | string
     skIssuedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     secretariatAddress?: StringFieldUpdateOperationsInput | string
@@ -64369,6 +65920,8 @@ export namespace Prisma {
     startDate: Date | string
     endDate?: Date | string | null
     timeLabel: string
+    coverImageUrl?: string | null
+    coverImageAlt?: string | null
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -64384,6 +65937,8 @@ export namespace Prisma {
     startDate: Date | string
     endDate?: Date | string | null
     timeLabel: string
+    coverImageUrl?: string | null
+    coverImageAlt?: string | null
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -64429,6 +65984,8 @@ export namespace Prisma {
     startDate?: DateTimeFilter<"ActivitySchedule"> | Date | string
     endDate?: DateTimeNullableFilter<"ActivitySchedule"> | Date | string | null
     timeLabel?: StringFilter<"ActivitySchedule"> | string
+    coverImageUrl?: StringNullableFilter<"ActivitySchedule"> | string | null
+    coverImageAlt?: StringNullableFilter<"ActivitySchedule"> | string | null
     isActive?: BoolFilter<"ActivitySchedule"> | boolean
     createdAt?: DateTimeFilter<"ActivitySchedule"> | Date | string
     updatedAt?: DateTimeFilter<"ActivitySchedule"> | Date | string
@@ -66074,6 +67631,8 @@ export namespace Prisma {
     startDate: Date | string
     endDate?: Date | string | null
     timeLabel: string
+    coverImageUrl?: string | null
+    coverImageAlt?: string | null
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -66089,6 +67648,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     timeLabel?: StringFieldUpdateOperationsInput | string
+    coverImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImageAlt?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -66104,6 +67665,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     timeLabel?: StringFieldUpdateOperationsInput | string
+    coverImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImageAlt?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -66119,6 +67682,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     timeLabel?: StringFieldUpdateOperationsInput | string
+    coverImageUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    coverImageAlt?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string

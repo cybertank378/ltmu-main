@@ -1,6 +1,8 @@
 import { getCmsContainer } from "@/core/di/container";
-import { ProgramManager } from "@/sections/program/organisms/ProgramManager";
+import { ProgramSection } from "@/sections/program/pages/ProgramSection";
 import { requireAdminSession } from "@/security/adminSession";
+
+export const instant = false;
 
 export default async function DashboardProgramPage() {
   await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
@@ -12,18 +14,5 @@ export default async function DashboardProgramPage() {
     listActivitySchedulesUseCase.execute(),
   ]);
 
-  return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="font-serif text-2xl font-bold tracking-tight text-slate-950">
-          Kelola Program Prioritas &amp; Agenda Kegiatan
-        </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Atur capaian program strategis serta jadwal kegiatan harian dan
-          bulanan di 13 kecamatan Kota Tangerang.
-        </p>
-      </div>
-      <ProgramManager programs={programs} schedules={schedules} />
-    </div>
-  );
+  return <ProgramSection programs={programs} schedules={schedules} />;
 }

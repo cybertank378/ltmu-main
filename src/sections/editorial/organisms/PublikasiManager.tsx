@@ -14,9 +14,9 @@ import {
   savePostAction,
 } from "@/modules/editorial/presentation/actions/EditorialActions";
 import { SeoSnippetPreview } from "@/sections/editorial/molecules/SeoSnippetPreview";
-import { RichTextEditor } from "@/sections/editorial/organisms/RichTextEditor";
 import { MediaLibraryModal } from "@/sections/media/organisms/MediaLibraryModal";
 import { Button } from "@/shared-ui/components/Button";
+import { RichTextEditor } from "@/shared-ui/components/RichTextEditor";
 import SelectField from "@/shared-ui/components/SelectField";
 import TextAreaField from "@/shared-ui/components/TextAreaField";
 import TextField from "@/shared-ui/components/TextField";
