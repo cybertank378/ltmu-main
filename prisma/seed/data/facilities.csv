@@ -1,0 +1,57 @@
+code,name,category
+FAC-01,Ruang Sholat Utama,Ibadah
+FAC-02,Ruang Sholat Wanita Terpisah,Ibadah
+FAC-03,Mihrab dan Mimbar Khutbah,Ibadah
+FAC-04,Karpet dan Sajadah Roll,Ibadah
+FAC-05,Lemari Al-Quran dan Kitab,Ibadah
+FAC-06,Perlengkapan Mukena dan Sarung Jamaah,Ibadah
+FAC-07,Penanda Arah Kiblat Tersertifikasi,Ibadah
+FAC-08,Pendingin Ruangan (AC) Ruang Utama,Ibadah
+FAC-09,Kipas Angin dan Sirkulasi Udara,Ibadah
+FAC-10,Tempat Wudhu Pria,Sanitasi & Wudhu
+FAC-11,Tempat Wudhu Wanita Tertutup,Sanitasi & Wudhu
+FAC-12,Toilet Pria Terpisah,Sanitasi & Wudhu
+FAC-13,Toilet Wanita Terpisah,Sanitasi & Wudhu
+FAC-14,Toilet Ramah Disabilitas,Sanitasi & Wudhu
+FAC-15,Sumber Air Bersih PDAM/Sumur Bor,Sanitasi & Wudhu
+FAC-16,Tandon Air Cadangan,Sanitasi & Wudhu
+FAC-17,Instalasi Pengolahan Air Wudhu (Daur Ulang),Sanitasi & Wudhu
+FAC-18,Ruang Kelas TPQ/TPA,Pendidikan & Dakwah
+FAC-19,Perpustakaan Masjid,Pendidikan & Dakwah
+FAC-20,Ruang Majelis Taklim,Pendidikan & Dakwah
+FAC-21,Aula Serbaguna / Gedung Pertemuan,Pendidikan & Dakwah
+FAC-22,Papan Informasi dan Mading Dakwah,Pendidikan & Dakwah
+FAC-23,Ruang Sekretariat DKM,Manajemen & Operasional
+FAC-24,Ruang Rapat Pengurus,Manajemen & Operasional
+FAC-25,Gudang Penyimpanan Inventaris,Manajemen & Operasional
+FAC-26,Dapur Umum / Pantry Masjid,Manajemen & Operasional
+FAC-27,Ruang Marbot / Rumah Dinas Imam,Manajemen & Operasional
+FAC-28,Genset Cadangan Listrik,Manajemen & Operasional
+FAC-29,Panel Surya / Energi Terbarukan,Manajemen & Operasional
+FAC-30,Kotak Infak Permanen dan Bergerak,Sosial & Ekonomi
+FAC-31,Sekretariat UPZ / Layanan ZISWAF,Sosial & Ekonomi
+FAC-32,Koperasi / Kantin Jamaah,Sosial & Ekonomi
+FAC-33,Ruang Pemulasaraan Jenazah,Sosial & Ekonomi
+FAC-34,Keranda dan Perlengkapan Jenazah,Sosial & Ekonomi
+FAC-35,Mobil Ambulans Masjid,Sosial & Ekonomi
+FAC-36,Posko Kesehatan / Klinik Jamaah,Sosial & Ekonomi
+FAC-37,Area Penyembelihan Hewan Kurban,Sosial & Ekonomi
+FAC-38,Area Parkir Motor,Aksesibilitas & Parkir
+FAC-39,Area Parkir Mobil,Aksesibilitas & Parkir
+FAC-40,Tempat Penitipan Sandal dan Sepatu,Aksesibilitas & Parkir
+FAC-41,Jalur Ramah Kursi Roda (Ramp),Aksesibilitas & Parkir
+FAC-42,Area Bermain Ramah Anak,Aksesibilitas & Parkir
+FAC-43,Taman dan Ruang Terbuka Hijau,Aksesibilitas & Parkir
+FAC-44,Pos Keamanan / Penjaga Parkir,Keamanan & Kesehatan
+FAC-45,Kamera CCTV Pemantau,Keamanan & Kesehatan
+FAC-46,Alat Pemadam Api Ringan (APAR),Keamanan & Kesehatan
+FAC-47,Kotak P3K Standar,Keamanan & Kesehatan
+FAC-48,Jalur Evakuasi dan Titik Kumpul,Keamanan & Kesehatan
+FAC-49,Sound System Ruang Utama,Digital & Audio-Visual
+FAC-50,Pengeras Suara Luar (Menara),Digital & Audio-Visual
+FAC-51,Jam Digital Waktu Sholat,Digital & Audio-Visual
+FAC-52,Layar Display TV Informasi Masjid,Digital & Audio-Visual
+FAC-53,Proyektor / Layar Kajian,Digital & Audio-Visual
+FAC-54,Jaringan Wi-Fi Masjid,Digital & Audio-Visual
+FAC-55,Peralatan Live Streaming Kajian,Digital & Audio-Visual
+FAC-56,QRIS Infak Digital Terpasang,Digital & Audio-Visual
