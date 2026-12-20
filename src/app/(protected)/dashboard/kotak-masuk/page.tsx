@@ -3,7 +3,7 @@ import { ContactInboxManager } from "@/sections/contact/organisms/ContactInboxMa
 import { requireAdminSession } from "@/security/adminSession";
 
 export default async function DashboardKotakMasukPage() {
-  await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
   const { contactRepository } = getCmsContainer();
   const submissions = await contactRepository.list(100);
 

@@ -3,7 +3,7 @@ import { OrgProfileSection } from "@/sections/organization/pages/OrgProfileSecti
 import { requireAdminSession } from "@/security/adminSession";
 
 export default async function DashboardProfilPage() {
-  await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
   const { organizationProfileRepository, boardMemberRepository } =
     getCmsContainer();
 

@@ -49,7 +49,7 @@ describe("UpsertPriorityProgramUseCase", () => {
         sortOrder: 0,
         isPublished: true,
         actorId: "editor-1",
-        actorRole: "EDITOR",
+        actorRole: "ADMIN_LTMNU",
       }),
     ).rejects.toThrow(ProgramValidationError);
 
@@ -63,7 +63,7 @@ describe("UpsertPriorityProgramUseCase", () => {
         sortOrder: 0,
         isPublished: true,
         actorId: "editor-1",
-        actorRole: "EDITOR",
+        actorRole: "ADMIN_LTMNU",
       }),
     ).rejects.toThrow(ProgramValidationError);
 

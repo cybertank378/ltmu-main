@@ -1,4 +1,4 @@
-export type UserRole = "SUPER_ADMIN" | "EDITOR" | "BENDAHARA" | "AUTHOR";
+export type UserRole = "SUPER_ADMIN" | "ADMIN_LTMNU";
 
 export interface PublicUser {
   readonly id: string;

@@ -2,9 +2,16 @@
 
 import { useState } from "react";
 
-interface AuthApiResult {
+export interface AuthApiResult {
   readonly ok: boolean;
+  readonly message?: string;
   readonly errorMessage?: string;
+}
+
+interface JsonApiEnvelope {
+  readonly success?: boolean;
+  readonly data?: { readonly message?: string };
+  readonly error?: { readonly message?: string };
 }
 
 export function useAuthApi() {
@@ -22,10 +29,7 @@ export function useAuthApi() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ identifier: identifier.trim(), password }),
       });
-      const body = (await response.json()) as {
-        success?: boolean;
-        error?: { message?: string };
-      };
+      const body = (await response.json().catch(() => ({}))) as JsonApiEnvelope;
       if (!response.ok || !body.success) {
         return {
           ok: false,
@@ -34,7 +38,10 @@ export function useAuthApi() {
             "Username/email atau kata sandi tidak valid.",
         };
       }
-      return { ok: true };
+      return {
+        ok: true,
+        message: body.data?.message ?? "Autentikasi SSO berhasil.",
+      };
     } catch {
       return {
         ok: false,
@@ -57,5 +64,9 @@ export function useAuthApi() {
     }
   }
 
-  return { isLoading, login, logout };
+  return {
+    isLoading,
+    login,
+    logout,
+  };
 }

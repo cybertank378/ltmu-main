@@ -50,12 +50,10 @@ const ALLOWED_FIELDS_MATRIX: Readonly<
       "targetAmount",
       "status",
     ],
-    PengurusMasjid: ["type", "title", "description", "targetAmount"],
   },
   goods_claim: {
     SuperAdmin: ["qtyRequested", "notes", "status", "handoverDocumentId"],
     AdminLtmnu: ["qtyRequested", "notes", "status", "handoverDocumentId"],
-    PengurusMasjid: ["qtyRequested", "notes", "handoverDocumentId"],
   },
   finance_ledger: {
     SuperAdmin: [
@@ -67,16 +65,7 @@ const ALLOWED_FIELDS_MATRIX: Readonly<
       "proofDocId",
       "transactionDate",
     ],
-    PengurusMasjid: [
-      "walletType",
-      "type",
-      "amount",
-      "category",
-      "description",
-      "proofDocId",
-      "transactionDate",
-    ],
-    BendaharaMasjid: [
+    AdminLtmnu: [
       "walletType",
       "type",
       "amount",

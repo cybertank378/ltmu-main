@@ -853,9 +853,7 @@ exports.MosqueType = exports.$Enums.MosqueType = {
 
 exports.UserRole = exports.$Enums.UserRole = {
   SUPER_ADMIN: 'SUPER_ADMIN',
-  EDITOR: 'EDITOR',
-  BENDAHARA: 'BENDAHARA',
-  AUTHOR: 'AUTHOR'
+  ADMIN_LTMNU: 'ADMIN_LTMNU'
 };
 
 exports.ProgramStatus = exports.$Enums.ProgramStatus = {

@@ -13,7 +13,7 @@ export interface UpsertBoardMemberInput {
   readonly actorRole: UserRole;
 }
 
-const ALLOWED_ROLES: readonly UserRole[] = ["SUPER_ADMIN", "EDITOR"];
+const ALLOWED_ROLES: readonly UserRole[] = ["SUPER_ADMIN", "ADMIN_LTMNU"];
 
 export class UpsertBoardMemberUseCase {
   private readonly boardMemberRepository: BoardMemberRepository;

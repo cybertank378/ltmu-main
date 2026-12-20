@@ -1,7 +1,7 @@
 import { Result, type ResultError } from "@/core/base/Result";
 import type { UserRole } from "@/security/Permissions";
 
-export type CmsRole = "SUPER_ADMIN" | "EDITOR" | "AUTHOR";
+export type CmsRole = "SUPER_ADMIN" | "ADMIN_LTMNU";
 
 export type CmsPermission =
   | "cms:page:read"
@@ -31,16 +31,14 @@ const CMS_ROLE_PERMISSIONS: Readonly<
     "cms:lead:read",
     "cms:settings:manage",
   ],
-  EDITOR: [
+  ADMIN_LTMNU: [
     "cms:page:read",
     "cms:page:write",
     "cms:page:publish",
     "cms:page:delete",
     "cms:media:manage",
-    "cms:revision:rollback",
     "cms:lead:read",
   ],
-  AUTHOR: ["cms:page:read", "cms:page:write", "cms:media:manage"],
 };
 
 export function mapPortalRoleToCmsRole(role: UserRole): CmsRole | null {
@@ -48,9 +46,7 @@ export function mapPortalRoleToCmsRole(role: UserRole): CmsRole | null {
     case "SuperAdmin":
       return "SUPER_ADMIN";
     case "AdminLtmnu":
-      return "EDITOR";
-    case "PengurusMasjid":
-      return "AUTHOR";
+      return "ADMIN_LTMNU";
     default:
       return null;
   }

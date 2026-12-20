@@ -1,4 +1,4 @@
-import { env } from "@/core/env";
+import { env } from "@/core/config/env";
 import { FinanceService } from "@/modules/finance/application/services/FinanceService";
 import { GenerateWeeklyReportUseCase } from "@/modules/finance/application/usecases/GenerateWeeklyReportUseCase";
 import { GetWalletBalanceUseCase } from "@/modules/finance/application/usecases/GetWalletBalanceUseCase";

@@ -40,7 +40,7 @@ describe("UpsertOrganizationTimelineUseCase", () => {
         isActive: true,
       },
       actorId: "editor-1",
-      actorRole: "EDITOR",
+      actorRole: "ADMIN_LTMNU",
     });
 
     // Assert
@@ -79,8 +79,8 @@ describe("UpsertOrganizationTimelineUseCase", () => {
           sortOrder: 0,
           isActive: true,
         },
-        actorId: "author-1",
-        actorRole: "AUTHOR",
+        actorId: "guest-1",
+        actorRole: "PUBLIC" as unknown as "ADMIN_LTMNU",
       }),
     ).rejects.toThrow(UnauthorizedRoleError);
     expect(mockRepo.upsert).not.toHaveBeenCalled();

@@ -28,7 +28,7 @@ function createMocks() {
 }
 
 describe("RecordTransactionUseCase", () => {
-  it("should allow BENDAHARA to record a financial transaction and write CREATE audit log", async () => {
+  it("should allow ADMIN_LTMNU to record a financial transaction and write CREATE audit log", async () => {
     // Arrange
     const { financeRepo, auditRepo } = createMocks();
     const createdTx: FinancialTransactionRecord = {
@@ -61,7 +61,7 @@ describe("RecordTransactionUseCase", () => {
       receiptAlt: "Struk pembelian karpet",
       referenceNo: "KW-2026-009",
       actorId: "bendahara-1",
-      actorRole: "BENDAHARA",
+      actorRole: "ADMIN_LTMNU",
     });
 
     // Assert
@@ -69,7 +69,7 @@ describe("RecordTransactionUseCase", () => {
     expect(auditRepo.create).toHaveBeenCalledWith(
       expect.objectContaining({
         actorId: "bendahara-1",
-        actorRole: "BENDAHARA",
+        actorRole: "ADMIN_LTMNU",
         entityType: "FinancialTransaction",
         entityId: "tx-1",
         action: "CREATE",
@@ -78,7 +78,7 @@ describe("RecordTransactionUseCase", () => {
     expect(result.amount).toBe(3_500_000);
   });
 
-  it("should reject EDITOR attempting to record a financial transaction", async () => {
+  it("should reject non-official role attempting to record a financial transaction", async () => {
     // Arrange
     const { financeRepo, auditRepo } = createMocks();
     const useCase = new RecordTransactionUseCase(
@@ -92,10 +92,10 @@ describe("RecordTransactionUseCase", () => {
         type: "INCOME",
         category: "Infaq Operasional",
         amount: 500_000,
-        description: "Pencatatan tidak sah oleh editor",
+        description: "Pencatatan tidak sah",
         transactionDate: new Date("2026-06-05T00:00:00.000Z"),
-        actorId: "editor-1",
-        actorRole: "EDITOR",
+        actorId: "guest-1",
+        actorRole: "PUBLIC" as unknown as "ADMIN_LTMNU",
       }),
     ).rejects.toThrow(UnauthorizedRoleError);
     expect(financeRepo.create).not.toHaveBeenCalled();

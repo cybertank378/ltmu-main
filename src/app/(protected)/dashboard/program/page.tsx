@@ -3,7 +3,7 @@ import { ProgramManager } from "@/sections/program/organisms/ProgramManager";
 import { requireAdminSession } from "@/security/adminSession";
 
 export default async function DashboardProgramPage() {
-  await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
   const { listPriorityProgramsUseCase, listActivitySchedulesUseCase } =
     getCmsContainer();
 

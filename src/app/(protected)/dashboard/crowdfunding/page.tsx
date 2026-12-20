@@ -1,13 +1,10 @@
 import { getCmsContainer } from "@/core/di/container";
+import { GoodsHibahClaimsPanel } from "@/sections/crowdfunding/organisms/GoodsHibahClaimsPanel";
 import { CrowdfundingManager } from "@/sections/donation/organisms/CrowdfundingManager";
 import { requireAdminSession } from "@/security/adminSession";
 
 export default async function DashboardCrowdfundingPage() {
-  const actor = await requireAdminSession([
-    "SUPER_ADMIN",
-    "BENDAHARA",
-    "EDITOR",
-  ]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
   const { crowdfundingRepository } = getCmsContainer();
 
   const [campaigns, donations] = await Promise.all([
@@ -30,12 +27,13 @@ export default async function DashboardCrowdfundingPage() {
         campaigns={campaigns}
         donations={donations}
         canVerifyDonations={
-          actor.role === "SUPER_ADMIN" || actor.role === "BENDAHARA"
+          actor.role === "SUPER_ADMIN" || actor.role === "ADMIN_LTMNU"
         }
         canManageCampaigns={
-          actor.role === "SUPER_ADMIN" || actor.role === "EDITOR"
+          actor.role === "SUPER_ADMIN" || actor.role === "ADMIN_LTMNU"
         }
       />
+      <GoodsHibahClaimsPanel />
     </div>
   );
 }

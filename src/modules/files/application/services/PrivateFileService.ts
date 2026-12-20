@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { Result, type ResultError } from "@/core/base/Result";
-import { env } from "@/core/env";
+import { env } from "@/core/config/env";
 import type { PrivateFileRepositoryPort } from "@/modules/files/infrastructure/repo/PrivateFileRepository";
 import type { AuditLoggerPort } from "@/security/auditLogger";
 import type { AuthenticatedActor } from "@/security/Permissions";

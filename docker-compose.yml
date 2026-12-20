@@ -1,57 +1,67 @@
 services:
-  db:
-    image: postgres:16-alpine
-    container_name: ltmnu-postgres
-    restart: unless-stopped
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER wajib diisi}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD wajib diisi}
-      POSTGRES_DB: ${POSTGRES_DB:-db_ltmnu_portal}
-    volumes:
-      - ltmnu_pg_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB:-db_ltmnu_portal}"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    networks:
-      - db_internal
-
   app:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_PORTAL_URL: ${NEXT_PUBLIC_PORTAL_URL:-https://www.ltmnukotatangerang.com}
+        NEXT_PUBLIC_R2_PUBLIC_URL: ${NEXT_PUBLIC_R2_PUBLIC_URL:-}
     container_name: ltmnu-portal-app
+    hostname: ltmnu-portal
     restart: unless-stopped
-    depends_on:
-      db:
-        condition: service_healthy
-    env_file:
-      - .env
-    environment:
-      NODE_ENV: production
-      PORT: 3000
-      HOSTNAME: 0.0.0.0
     ports:
-      - "127.0.0.1:4000:3000"
+      - "127.0.0.1:4001:4000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - HOSTNAME=0.0.0.0
+      - APP_URL=${APP_URL:-https://www.ltmnukotatangerang.com}
+      - NEXT_PUBLIC_PORTAL_URL=${NEXT_PUBLIC_PORTAL_URL:-https://www.ltmnukotatangerang.com}
+      - TAKMIR_API_BASE_URL=${TAKMIR_API_BASE_URL:-http://takmir-digital:4000/api}
+      - DATABASE_URL=${DATABASE_URL}
+      - DIRECT_URL=${DIRECT_URL}
     volumes:
-      - ltmnu_uploads:/app/public/uploads
+      - ltmnu_uploads:/app/storage/uploads
+      - ltmnu_private_storage:/app/storage/private
+    networks:
+      - saas-network
+      - saas-db-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=saas-network"
+
+      # 1. Router utama untuk www.ltmnukotatangerang.com
+      - "traefik.http.routers.ltmnu-www.rule=Host(`www.ltmnukotatangerang.com`)"
+      - "traefik.http.routers.ltmnu-www.entrypoints=web"
+      - "traefik.http.routers.ltmnu-www.service=ltmnu-portal"
+      - "traefik.http.services.ltmnu-portal.loadbalancer.server.port=4000"
+
+      # 2. Redirect permanen (301) ltmnukotatangerang.com -> https://www.ltmnukotatangerang.com
+      - "traefik.http.routers.ltmnu-apex.rule=Host(`ltmnukotatangerang.com`)"
+      - "traefik.http.routers.ltmnu-apex.entrypoints=web"
+      - "traefik.http.routers.ltmnu-apex.middlewares=ltmnu-to-www"
+      - "traefik.http.routers.ltmnu-apex.service=ltmnu-portal"
+      - "traefik.http.middlewares.ltmnu-to-www.redirectregex.regex=^https?://ltmnukotatangerang\\.com/(.*)"
+      - "traefik.http.middlewares.ltmnu-to-www.redirectregex.replacement=https://www.ltmnukotatangerang.com/$${1}"
+      - "traefik.http.middlewares.ltmnu-to-www.redirectregex.permanent=true"
     healthcheck:
-      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/api/health || exit 1"]
-      interval: 30s
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4000/api/health || exit 1"]
+      interval: 15s
       timeout: 5s
       retries: 3
-      start_period: 20s
-    networks:
-      - db_internal
-      - app_net
+      start_period: 25s
 
 volumes:
-  ltmnu_pg_data:
   ltmnu_uploads:
+  ltmnu_private_storage:
 
 networks:
-  db_internal:
-    internal: true
-  app_net:
-    driver: bridge
+  saas-network:
+    name: saas-network
+    external: true
+  saas-db-network:
+    name: saas-db-network
+    external: true

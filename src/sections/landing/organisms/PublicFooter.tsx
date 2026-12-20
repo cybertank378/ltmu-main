@@ -51,6 +51,7 @@ export function PublicFooter({ setting }: PublicFooterProps) {
             {[
               { label: "Serambi", href: "/" },
               { label: "Profil Lembaga", href: "/profil" },
+              { label: "Direktori Masjid", href: "/direktori" },
               { label: "Publikasi & Galeri", href: "/publikasi" },
               { label: "Kontak & Daftar Takmir", href: "/kontak" },
             ].map((item) => (

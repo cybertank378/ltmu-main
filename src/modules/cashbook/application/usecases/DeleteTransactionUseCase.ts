@@ -9,7 +9,7 @@ export interface DeleteTransactionInput {
   readonly actorRole: UserRole;
 }
 
-const ALLOWED_ROLES: readonly UserRole[] = ["SUPER_ADMIN", "BENDAHARA"];
+const ALLOWED_ROLES: readonly UserRole[] = ["SUPER_ADMIN", "ADMIN_LTMNU"];
 
 export class DeleteTransactionUseCase {
   private readonly financeRepository: FinanceRepository;
@@ -26,7 +26,7 @@ export class DeleteTransactionUseCase {
   public async execute(input: DeleteTransactionInput): Promise<void> {
     if (!ALLOWED_ROLES.includes(input.actorRole)) {
       throw new UnauthorizedRoleError(
-        "Hanya SUPER_ADMIN atau BENDAHARA yang diizinkan menghapus transaksi kas.",
+        "Hanya SUPER_ADMIN atau ADMIN_LTMNU yang diizinkan menghapus transaksi kas.",
       );
     }
 

@@ -7,7 +7,10 @@ import type {
   UpsertOrganizationTimelineData,
 } from "@/modules/organization/domain/interfaces/OrganizationTimelineInterfaces";
 
-const ALLOWED_ROLES: ReadonlySet<UserRole> = new Set(["SUPER_ADMIN", "EDITOR"]);
+const ALLOWED_ROLES: ReadonlySet<UserRole> = new Set([
+  "SUPER_ADMIN",
+  "ADMIN_LTMNU",
+]);
 
 export interface UpsertOrganizationTimelineInput {
   readonly data: UpsertOrganizationTimelineData;

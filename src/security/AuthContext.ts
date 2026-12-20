@@ -1,6 +1,6 @@
 import { jwtVerify } from "jose";
 import type { NextRequest } from "next/server";
-import { env } from "@/core/env";
+import { env } from "@/core/config/env";
 import {
   type AuthenticatedActor,
   isValidUserRole,
@@ -11,10 +11,6 @@ import { extractClientIp } from "@/security/rateLimiter";
 const SECURITY_ROLE_ALIASES: Readonly<Record<string, UserRole>> = {
   SUPER_ADMIN: "SuperAdmin",
   ADMIN_LTMNU: "AdminLtmnu",
-  EDITOR: "AdminLtmnu",
-  BENDAHARA: "BendaharaMasjid",
-  PENGURUS_MASJID: "PengurusMasjid",
-  AUTHOR: "PengurusMasjid",
 };
 
 function normalizeSecurityRole(value: unknown): UserRole | null {

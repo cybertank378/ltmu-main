@@ -592,9 +592,7 @@ model MasjidDirectory {
 
 enum UserRole {
   SUPER_ADMIN
-  EDITOR
-  BENDAHARA
-  AUTHOR
+  ADMIN_LTMNU
 }
 
 enum ProgramStatus {
@@ -646,7 +644,7 @@ model User {
   name         String
   email        String    @unique
   passwordHash String
-  role         UserRole  @default(AUTHOR)
+  role         UserRole  @default(ADMIN_LTMNU)
   isActive     Boolean   @default(true)
   lastLoginAt  DateTime?
   createdAt    DateTime  @default(now())

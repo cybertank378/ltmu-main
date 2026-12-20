@@ -63,7 +63,7 @@ describe("RecordAuditLogUseCase & RollbackEntityUseCase", () => {
       rollbackUseCase.execute({
         auditLogId: "log-1",
         actorId: "editor-1",
-        actorRole: "EDITOR",
+        actorRole: "ADMIN_LTMNU",
       }),
     ).rejects.toThrow(UnauthorizedRoleError);
     expect(repo.findById).not.toHaveBeenCalled();
@@ -76,7 +76,7 @@ describe("RecordAuditLogUseCase & RollbackEntityUseCase", () => {
     vi.mocked(repo.findById).mockResolvedValue({
       id: "log-1",
       actorId: "editor-1",
-      actorRole: "EDITOR",
+      actorRole: "ADMIN_LTMNU",
       entityType: "HeroSlide",
       entityId: "slide-1",
       action: "UPDATE",

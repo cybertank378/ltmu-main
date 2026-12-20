@@ -30,7 +30,7 @@ describe("UpsertCmsPageUseCase", () => {
 
     // Act
     const result = await useCase.execute({
-      actor: { userId: "usr-ed", cmsRole: "EDITOR" },
+      actor: { userId: "usr-ed", cmsRole: "ADMIN_LTMNU" },
       payload: {
         slug: "home",
         locale: "en",
@@ -52,7 +52,7 @@ describe("UpsertCmsPageUseCase", () => {
     expect(auditLogger.record).toHaveBeenCalledOnce();
   });
 
-  it("should deny AUTHOR from publishing a page directly with 403 FORBIDDEN", async () => {
+  it("should reject unauthenticated null actor with 401 UNAUTHORIZED", async () => {
     // Arrange
     const repo: CmsPageRepositoryPort = {
       findBySlugAndLocale: vi.fn(),
@@ -65,7 +65,7 @@ describe("UpsertCmsPageUseCase", () => {
 
     // Act
     const result = await useCase.execute({
-      actor: { userId: "usr-au", cmsRole: "AUTHOR" },
+      actor: null,
       payload: {
         slug: "home",
         locale: "id",
@@ -77,8 +77,8 @@ describe("UpsertCmsPageUseCase", () => {
 
     // Assert
     expect(result.isFailure).toBe(true);
-    expect(result.getError().code).toBe("FORBIDDEN");
-    expect(result.getError().statusCode).toBe(403);
+    expect(result.getError().code).toBe("UNAUTHORIZED");
+    expect(result.getError().statusCode).toBe(401);
     expect(repo.upsertPageWithRevision).not.toHaveBeenCalled();
   });
 });

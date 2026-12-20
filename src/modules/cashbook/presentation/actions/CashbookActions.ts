@@ -24,7 +24,7 @@ export async function recordTransactionAction(
   _prevState: FinanceActionState,
   formData: FormData,
 ): Promise<FinanceActionState> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "BENDAHARA"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
 
   const parsed = financialTransactionFormSchema.safeParse({
     type: String(formData.get("type") ?? "INCOME"),
@@ -79,7 +79,7 @@ export async function recordTransactionAction(
 export async function deleteTransactionAction(
   formData: FormData,
 ): Promise<void> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "BENDAHARA"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
   const id = String(formData.get("id") ?? "").trim();
   if (!id) {
     return;

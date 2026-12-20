@@ -1,20 +1,16 @@
 import { getCmsContainer } from "@/core/di/container";
+import { PublicationRestorePanel } from "@/sections/editorial/molecules/PublicationRestorePanel";
 import { PublikasiManager } from "@/sections/editorial/organisms/PublikasiManager";
 import { requireAdminSession } from "@/security/adminSession";
 
 export default async function DashboardPublikasiPage() {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "EDITOR", "AUTHOR"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
   const { publicationRepository } = getCmsContainer();
 
   const [posts, galleryItems] = await Promise.all([
     publicationRepository.listPosts({ limit: 50 }),
     publicationRepository.listGalleryItems(false),
   ]);
-
-  const visiblePosts =
-    actor.role === "AUTHOR"
-      ? posts.filter((p) => p.authorId === actor.id)
-      : posts;
 
   return (
     <div className="space-y-6">
@@ -28,10 +24,13 @@ export default async function DashboardPublikasiPage() {
         </p>
       </div>
       <PublikasiManager
-        posts={visiblePosts}
+        posts={posts}
         galleryItems={galleryItems}
-        canPublish={actor.role === "SUPER_ADMIN" || actor.role === "EDITOR"}
+        canPublish={
+          actor.role === "SUPER_ADMIN" || actor.role === "ADMIN_LTMNU"
+        }
       />
+      <PublicationRestorePanel />
     </div>
   );
 }

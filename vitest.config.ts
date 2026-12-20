@@ -15,7 +15,7 @@ export default defineConfig({
       "tests/**/*.test.ts",
       "tests/**/*.spec.ts",
     ],
-    exclude: ["node_modules", ".next", "dist", "build", "src/shared-ui"],
+    exclude: ["node_modules", ".next", "dist", "build"],
     clearMocks: true,
     restoreMocks: true,
   },

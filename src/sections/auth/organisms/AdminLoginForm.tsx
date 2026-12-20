@@ -67,6 +67,19 @@ export function AdminLoginForm() {
       >
         {isPending ? "Memverifikasi Sesi..." : "Masuk Portal & CMS LTMNU"}
       </Button>
+
+      <p className="border-t border-slate-100 pt-4 text-center text-xs text-slate-500">
+        Pendaftaran akun &amp; pengaturan ulang kata sandi dilakukan melalui{" "}
+        <a
+          href="https://takmirdigital.ltmnukotatangerang.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-ltmnu-800 hover:underline"
+        >
+          Takmir Digital
+        </a>
+        .
+      </p>
     </form>
   );
 }

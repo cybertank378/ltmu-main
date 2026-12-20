@@ -1,4 +1,4 @@
-import { env } from "@/core/env";
+import { env } from "@/core/config/env";
 import { MediaService } from "@/modules/media/application/services/MediaService";
 import { UploadMediaUseCase } from "@/modules/media/application/usecases/UploadMediaUseCase";
 import type { MediaStoragePort } from "@/modules/media/domain/interfaces/MediaInterfaces";

@@ -58,7 +58,7 @@ export async function savePostAction(
   _prevState: PublicationActionState,
   formData: FormData,
 ): Promise<PublicationActionState> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "EDITOR", "AUTHOR"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
 
   const parsed = postFormSchema.safeParse({
     id: emptyToNull(String(formData.get("id") ?? "")) ?? undefined,
@@ -139,7 +139,7 @@ export async function savePostAction(
 }
 
 export async function deletePostAction(formData: FormData): Promise<void> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
   const id = String(formData.get("id") ?? "").trim();
   if (!id) {
     return;
@@ -162,7 +162,7 @@ export async function saveGalleryItemAction(
   _prevState: PublicationActionState,
   formData: FormData,
 ): Promise<PublicationActionState> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
 
   const parsed = galleryItemFormSchema.safeParse({
     id: emptyToNull(String(formData.get("id") ?? "")) ?? undefined,
@@ -224,7 +224,7 @@ export async function saveGalleryItemAction(
 export async function deleteGalleryItemAction(
   formData: FormData,
 ): Promise<void> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
   const id = String(formData.get("id") ?? "").trim();
   if (!id) {
     return;

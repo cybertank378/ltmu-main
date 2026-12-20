@@ -52,7 +52,7 @@ describe("RedeemQurbanCouponUseCase", () => {
     };
     const actor: AuthenticatedActor = {
       userId: "usr-panitia-a",
-      role: "PengurusMasjid",
+      role: "AdminLtmnu",
       masjidId: "masjid-a",
     };
     const useCase = new RedeemQurbanCouponUseCase(repository, auditLogger);
@@ -95,7 +95,7 @@ describe("RedeemQurbanCouponUseCase", () => {
     };
     const actor: AuthenticatedActor = {
       userId: "usr-panitia-a",
-      role: "PengurusMasjid",
+      role: "AdminLtmnu",
       masjidId: "masjid-a",
     };
     const useCase = new RedeemQurbanCouponUseCase(repository, auditLogger);

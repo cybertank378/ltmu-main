@@ -23,7 +23,7 @@ describe("RecordTransactionUseCase", () => {
     const { repository, auditLogger } = createMocks();
     const actor: AuthenticatedActor = {
       userId: "usr-bendahara-a",
-      role: "BendaharaMasjid",
+      role: "AdminLtmnu",
       masjidId: "masjid-a",
       ipAddress: "10.1.1.5",
     };
@@ -72,12 +72,12 @@ describe("RecordTransactionUseCase", () => {
     );
   });
 
-  it("should return 403 Forbidden when Pengurus Masjid A attempts to record transaction for Masjid B", async () => {
+  it("should return 403 Forbidden when Public role attempts to record a transaction", async () => {
     // Arrange
     const { repository, auditLogger } = createMocks();
     const actorMasjidA: AuthenticatedActor = {
       userId: "usr-a",
-      role: "PengurusMasjid",
+      role: "Public",
       masjidId: "masjid-a",
     };
     const useCase = new RecordTransactionUseCase(repository, auditLogger);

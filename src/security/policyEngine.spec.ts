@@ -1,71 +1,65 @@
 import { describe, expect, it } from "vitest";
-import type { AuthenticatedActor } from "@/security/Permissions";
 import { evaluatePolicy } from "@/security/policyEngine";
 
-describe("policyEngine", () => {
-  it("should return 403 Forbidden when Pengurus Masjid A attempts to mutate data belonging to Masjid B", () => {
+describe("policyEngine (2-role RBAC)", () => {
+  it("should allow AdminLtmnu to create publications and record finance ledger", () => {
     // Arrange
-    const pengurusMasjidA: AuthenticatedActor = {
-      userId: "usr-a",
-      role: "PengurusMasjid",
-      masjidId: "masjid-a",
+    const admin = {
+      userId: "usr-admin-1",
+      role: "AdminLtmnu" as const,
+      masjidId: null,
     };
 
     // Act
-    const result = evaluatePolicy(pengurusMasjidA, "finance:record", {
-      targetMasjidId: "masjid-b",
-    });
+    const pubResult = evaluatePolicy(admin, "publication:create");
+    const finResult = evaluatePolicy(admin, "finance:record");
 
     // Assert
-    expect(result.isFailure).toBe(true);
-    expect(result.getError().code).toBe("FORBIDDEN");
-    expect(result.getError().statusCode).toBe(403);
+    expect(pubResult.isSuccess).toBe(true);
+    expect(finResult.isSuccess).toBe(true);
   });
 
-  it("should allow Pengurus Masjid A to approve goods claim within Masjid A scope", () => {
+  it("should return 403 Forbidden when AdminLtmnu attempts SuperAdmin-only audit:read or tenant:manage", () => {
     // Arrange
-    const pengurusMasjidA: AuthenticatedActor = {
-      userId: "usr-a",
-      role: "PengurusMasjid",
-      masjidId: "masjid-a",
+    const admin = {
+      userId: "usr-admin-1",
+      role: "AdminLtmnu" as const,
+      masjidId: null,
     };
 
     // Act
-    const result = evaluatePolicy(pengurusMasjidA, "campaign:approve_claim", {
-      targetMasjidId: "masjid-a",
-    });
+    const auditResult = evaluatePolicy(admin, "audit:read");
+    const tenantResult = evaluatePolicy(admin, "tenant:manage");
 
     // Assert
-    expect(result.isSuccess).toBe(true);
+    expect(auditResult.isFailure).toBe(true);
+    expect(auditResult.getError().statusCode).toBe(403);
+    expect(tenantResult.isFailure).toBe(true);
+    expect(tenantResult.getError().statusCode).toBe(403);
   });
 
   it("should return 401 Unauthorized when actor is null", () => {
-    // Arrange
-    const actor = null;
-
-    // Act
-    const result = evaluatePolicy(actor, "publication:create");
+    // Arrange & Act
+    const result = evaluatePolicy(null, "publication:create");
 
     // Assert
     expect(result.isFailure).toBe(true);
-    expect(result.getError().code).toBe("UNAUTHORIZED");
     expect(result.getError().statusCode).toBe(401);
   });
 
-  it("should return 403 Forbidden when BendaharaMasjid attempts to create CMS publication", () => {
+  it("should return 403 Forbidden when Public role attempts to create CMS publication", () => {
     // Arrange
-    const bendahara: AuthenticatedActor = {
-      userId: "usr-bendahara",
-      role: "BendaharaMasjid",
-      masjidId: "masjid-a",
+    const publicActor = {
+      userId: "usr-public",
+      role: "Public" as const,
+      masjidId: null,
     };
 
     // Act
-    const result = evaluatePolicy(bendahara, "publication:create");
+    const result = evaluatePolicy(publicActor, "publication:create");
 
     // Assert
     expect(result.isFailure).toBe(true);
-    expect(result.getError().code).toBe("FORBIDDEN");
     expect(result.getError().statusCode).toBe(403);
   });
 });

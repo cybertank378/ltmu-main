@@ -48,7 +48,7 @@ describe("GenerateWeeklyReportUseCase", () => {
     };
     const actor: AuthenticatedActor = {
       userId: "usr-a",
-      role: "BendaharaMasjid",
+      role: "AdminLtmnu",
       masjidId: "masjid-a",
     };
     const useCase = new GenerateWeeklyReportUseCase(repository, auditLogger);

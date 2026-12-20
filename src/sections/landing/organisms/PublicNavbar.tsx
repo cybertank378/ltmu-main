@@ -142,6 +142,19 @@ export function PublicNavbar({ siteName }: PublicNavbarProps) {
             type="button"
             variant="ghost"
             size="sm"
+            onClick={() => navigateTo("/direktori")}
+            className={
+              pathname.startsWith("/direktori")
+                ? "bg-emerald-50 font-semibold text-emerald-900"
+                : "text-slate-700"
+            }
+          >
+            Direktori
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
             onClick={() => navigateTo("/publikasi")}
             className={
               pathname.startsWith("/publikasi")
@@ -228,6 +241,15 @@ export function PublicNavbar({ siteName }: PublicNavbarProps) {
                 </Button>
               ))}
             </div>
+            <Button
+              type="button"
+              variant="ghost"
+              fullWidth
+              onClick={() => navigateTo("/direktori")}
+              className="justify-start"
+            >
+              Direktori Masjid
+            </Button>
             <Button
               type="button"
               variant="ghost"

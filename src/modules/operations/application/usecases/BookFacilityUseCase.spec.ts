@@ -24,7 +24,7 @@ describe("BookFacilityUseCase", () => {
     };
     const actor: AuthenticatedActor = {
       userId: "usr-masjid-a",
-      role: "PengurusMasjid",
+      role: "AdminLtmnu",
       masjidId: "masjid-a",
     };
     const useCase = new BookFacilityUseCase(repository, auditLogger);

@@ -33,14 +33,14 @@ describe("VerifySessionUseCase", () => {
       name: "Bendahara PC LTMNU",
       email: "bendahara@ltmnukotatangerang.com",
       passwordHash: "$argon2id$hashed-secret",
-      role: "BENDAHARA",
+      role: "ADMIN_LTMNU",
       isActive: true,
       lastLoginAt: new Date("2026-01-01T00:00:00.000Z"),
     });
     vi.mocked(tokenService.verify).mockResolvedValue({
       sub: "user-bendahara-1",
       email: "bendahara@ltmnukotatangerang.com",
-      role: "BENDAHARA",
+      role: "ADMIN_LTMNU",
     });
     vi.mocked(userRepository.findById).mockResolvedValue(bendahara);
     const useCase = new VerifySessionUseCase(tokenService, userRepository);
@@ -48,12 +48,12 @@ describe("VerifySessionUseCase", () => {
     // Act
     const user = await useCase.execute({
       token: "valid-jwt-token",
-      allowedRoles: ["SUPER_ADMIN", "BENDAHARA"],
+      allowedRoles: ["SUPER_ADMIN", "ADMIN_LTMNU"],
     });
 
     // Assert
     expect(user.id).toBe("user-bendahara-1");
-    expect(user.role).toBe("BENDAHARA");
+    expect(user.role).toBe("ADMIN_LTMNU");
     expect("passwordHash" in user).toBe(false);
   });
 
@@ -80,14 +80,14 @@ describe("VerifySessionUseCase", () => {
       name: "Editor Nonaktif",
       email: "editor@ltmnukotatangerang.com",
       passwordHash: "$argon2id$hashed-secret",
-      role: "EDITOR",
+      role: "ADMIN_LTMNU",
       isActive: false,
       lastLoginAt: null,
     });
     vi.mocked(tokenService.verify).mockResolvedValue({
       sub: "user-editor-1",
       email: "editor@ltmnukotatangerang.com",
-      role: "EDITOR",
+      role: "ADMIN_LTMNU",
     });
     vi.mocked(userRepository.findById).mockResolvedValue(inactiveEditor);
     const useCase = new VerifySessionUseCase(tokenService, userRepository);
@@ -108,14 +108,14 @@ describe("VerifySessionUseCase", () => {
       name: "Author Artikel",
       email: "author@ltmnukotatangerang.com",
       passwordHash: "$argon2id$hashed-secret",
-      role: "AUTHOR",
+      role: "ADMIN_LTMNU",
       isActive: true,
       lastLoginAt: null,
     });
     vi.mocked(tokenService.verify).mockResolvedValue({
       sub: "user-author-1",
       email: "author@ltmnukotatangerang.com",
-      role: "AUTHOR",
+      role: "ADMIN_LTMNU",
     });
     vi.mocked(userRepository.findById).mockResolvedValue(author);
     const useCase = new VerifySessionUseCase(tokenService, userRepository);
@@ -124,7 +124,7 @@ describe("VerifySessionUseCase", () => {
     await expect(
       useCase.execute({
         token: "valid-author-token",
-        allowedRoles: ["SUPER_ADMIN", "BENDAHARA"],
+        allowedRoles: ["SUPER_ADMIN"],
       }),
     ).rejects.toThrow(UnauthorizedRoleError);
   });

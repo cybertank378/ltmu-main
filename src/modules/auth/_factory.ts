@@ -1,4 +1,4 @@
-import { env } from "@/core/env";
+import { env } from "@/core/config/env";
 import { AuthProxyService } from "@/modules/auth/application/services/AuthProxyService";
 import { AuthBffController } from "@/modules/auth/infrastructure/http/AuthBffController";
 import { TakmirAuthAdapter } from "@/modules/auth/infrastructure/http/TakmirAuthAdapter";

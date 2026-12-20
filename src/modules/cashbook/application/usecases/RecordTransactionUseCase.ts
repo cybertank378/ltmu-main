@@ -21,7 +21,7 @@ export interface RecordTransactionInput {
   readonly actorRole: UserRole;
 }
 
-const ALLOWED_ROLES: readonly UserRole[] = ["SUPER_ADMIN", "BENDAHARA"];
+const ALLOWED_ROLES: readonly UserRole[] = ["SUPER_ADMIN", "ADMIN_LTMNU"];
 
 export class RecordTransactionUseCase {
   private readonly financeRepository: FinanceRepository;
@@ -40,7 +40,7 @@ export class RecordTransactionUseCase {
   ): Promise<FinancialTransactionRecord> {
     if (!ALLOWED_ROLES.includes(input.actorRole)) {
       throw new UnauthorizedRoleError(
-        "Hanya SUPER_ADMIN atau BENDAHARA yang diizinkan mencatat transaksi kas.",
+        "Hanya SUPER_ADMIN atau ADMIN_LTMNU yang diizinkan mencatat transaksi kas.",
       );
     }
 

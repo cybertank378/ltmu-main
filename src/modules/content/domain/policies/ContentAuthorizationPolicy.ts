@@ -3,14 +3,14 @@ import type { ContentActorContext } from "@/modules/content/domain/interfaces/Co
 const ADMIN_EDITOR_ROLES: ReadonlySet<string> = new Set([
   "SUPER_ADMIN",
   "SuperAdmin",
-  "EDITOR",
+  "ADMIN_LTMNU",
   "ADMIN_LTMNU",
   "AdminLtmnu",
 ]);
 
 const AUTHOR_ROLES: ReadonlySet<string> = new Set([
   ...ADMIN_EDITOR_ROLES,
-  "AUTHOR",
+  "ADMIN_LTMNU",
 ]);
 
 export class ContentAuthorizationPolicy {
@@ -30,7 +30,7 @@ export class ContentAuthorizationPolicy {
     if (ADMIN_EDITOR_ROLES.has(actor.role)) {
       return true;
     }
-    return actor.role === "AUTHOR" && actor.userId === ownerUserId;
+    return actor.role === "ADMIN_LTMNU" && actor.userId === ownerUserId;
   }
 
   public canDelete(actor: ContentActorContext): boolean {

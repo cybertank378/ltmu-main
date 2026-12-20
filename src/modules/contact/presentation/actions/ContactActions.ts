@@ -102,7 +102,7 @@ export async function updateContactStatusAction(
   _prevState: ContactActionState,
   formData: FormData,
 ): Promise<ContactActionState> {
-  const actor = await requireAdminSession(["SUPER_ADMIN", "EDITOR"]);
+  const actor = await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
 
   const parsed = updateContactStatusSchema.safeParse({
     id: String(formData.get("id") ?? ""),

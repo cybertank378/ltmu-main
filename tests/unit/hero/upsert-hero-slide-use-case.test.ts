@@ -54,7 +54,7 @@ describe("UpsertHeroSlideUseCase", () => {
         isActive: true,
       },
       actorId: "editor-1",
-      actorRole: "EDITOR",
+      actorRole: "ADMIN_LTMNU",
     });
 
     // Assert
@@ -63,7 +63,7 @@ describe("UpsertHeroSlideUseCase", () => {
     expect(auditRepo.create).toHaveBeenCalledWith(
       expect.objectContaining({
         actorId: "editor-1",
-        actorRole: "EDITOR",
+        actorRole: "ADMIN_LTMNU",
         entityType: "HeroSlide",
         entityId: "slide-101",
         action: "CREATE",
@@ -71,7 +71,7 @@ describe("UpsertHeroSlideUseCase", () => {
     );
   });
 
-  it("should throw UnauthorizedRoleError when BENDAHARA attempts to modify HeroSlide", async () => {
+  it("should throw UnauthorizedRoleError when non-official role attempts to modify HeroSlide", async () => {
     // Arrange
     const heroRepo: HeroSlideRepository = {
       listAll: vi.fn(),
@@ -101,8 +101,8 @@ describe("UpsertHeroSlideUseCase", () => {
           sortOrder: 0,
           isActive: true,
         },
-        actorId: "bendahara-1",
-        actorRole: "BENDAHARA",
+        actorId: "guest-1",
+        actorRole: "PUBLIC" as unknown as "ADMIN_LTMNU",
       }),
     ).rejects.toThrow(UnauthorizedRoleError);
     expect(heroRepo.upsert).not.toHaveBeenCalled();

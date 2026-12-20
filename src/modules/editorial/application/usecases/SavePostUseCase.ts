@@ -28,7 +28,7 @@ export interface SavePostInput {
   readonly actorRole: UserRole;
 }
 
-const ALLOWED_ROLES: readonly UserRole[] = ["SUPER_ADMIN", "EDITOR", "AUTHOR"];
+const ALLOWED_ROLES: readonly UserRole[] = ["SUPER_ADMIN", "ADMIN_LTMNU"];
 
 export class SavePostUseCase {
   private readonly publicationRepository: PublicationRepository;
@@ -52,19 +52,6 @@ export class SavePostUseCase {
     const before = input.id
       ? await this.publicationRepository.findPostById(input.id)
       : null;
-
-    if (input.actorRole === "AUTHOR") {
-      if (before && before.authorId !== input.actorId) {
-        throw new UnauthorizedRoleError(
-          "AUTHOR hanya dapat mengubah artikel miliknya sendiri.",
-        );
-      }
-      if (input.status !== "DRAFT") {
-        throw new UnauthorizedRoleError(
-          "AUTHOR hanya dapat menyimpan artikel dalam status DRAFT.",
-        );
-      }
-    }
 
     const baseSlug = slugifyProgramTitle(input.slug || input.title);
     let resolvedSlug = baseSlug || `publikasi-${Date.now().toString(36)}`;

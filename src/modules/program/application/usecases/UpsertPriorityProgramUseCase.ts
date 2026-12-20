@@ -31,7 +31,7 @@ export interface UpsertPriorityProgramInput {
   readonly actorRole: UserRole;
 }
 
-const ALLOWED_ROLES: readonly UserRole[] = ["SUPER_ADMIN", "EDITOR"];
+const ALLOWED_ROLES: readonly UserRole[] = ["SUPER_ADMIN", "ADMIN_LTMNU"];
 
 export function slugifyProgramTitle(value: string): string {
   return value

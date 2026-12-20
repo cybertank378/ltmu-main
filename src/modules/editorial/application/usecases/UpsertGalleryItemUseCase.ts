@@ -13,7 +13,7 @@ export interface UpsertGalleryItemInput {
   readonly actorRole: UserRole;
 }
 
-const ALLOWED_ROLES: readonly UserRole[] = ["SUPER_ADMIN", "EDITOR"];
+const ALLOWED_ROLES: readonly UserRole[] = ["SUPER_ADMIN", "ADMIN_LTMNU"];
 
 export class UpsertGalleryItemUseCase {
   private readonly publicationRepository: PublicationRepository;

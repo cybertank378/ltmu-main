@@ -35,7 +35,7 @@ describe("PublishAssetToHibahUseCase", () => {
     };
     const actor: AuthenticatedActor = {
       userId: "usr-masjid-a",
-      role: "PengurusMasjid",
+      role: "AdminLtmnu",
       masjidId: "masjid-a",
     };
     const useCase = new PublishAssetToHibahUseCase(repository, auditLogger);
@@ -81,7 +81,7 @@ describe("PublishAssetToHibahUseCase", () => {
     };
     const actor: AuthenticatedActor = {
       userId: "usr-masjid-a",
-      role: "PengurusMasjid",
+      role: "AdminLtmnu",
       masjidId: "masjid-a",
     };
     const useCase = new PublishAssetToHibahUseCase(repository, auditLogger);
