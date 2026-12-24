@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+  extractTenantSubdomain,
+  parseSafeHostname,
   TenantResolver,
   type TenantSubscriptionLookup,
 } from "@/modules/tenant/application/services/TenantResolver";
@@ -125,5 +127,24 @@ describe("TenantResolver", () => {
     expect(proRes.getValue().masjidId).toBe("masjid-jami");
     expect(premRes.isFailure).toBe(true);
     expect(premRes.getError().code).toBe("CUSTOM_DOMAIN_REQUIRES_PRO");
+  });
+
+  it("should treat apex, www, localhost, and 127.0.0.1 as main portal hosts", () => {
+    // Arrange
+    const mainHosts = [
+      "ltmnukotatangerang.com",
+      "www.ltmnukotatangerang.com",
+      "WWW.LTMNUKOTATANGERANG.COM:443",
+      "www.ltmnukotatangerang.com:4000",
+      "localhost:4000",
+      "127.0.0.1:4001",
+    ];
+
+    // Act & Assert
+    for (const host of mainHosts) {
+      const parsed = parseSafeHostname(host);
+      expect(parsed).not.toBeNull();
+      expect(extractTenantSubdomain(parsed ?? "")).toBeNull();
+    }
   });
 });

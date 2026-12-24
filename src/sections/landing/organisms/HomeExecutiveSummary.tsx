@@ -87,7 +87,14 @@ export function HomeExecutiveSummary({
           return (
             <article
               key={card.href}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-emerald-700/40"
+              className="group flex cursor-pointer flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-emerald-700/40 hover:shadow-md"
+              onClick={() => router.push(card.href)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  router.push(card.href);
+                }
+              }}
             >
               <div className="space-y-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-800">
@@ -109,7 +116,10 @@ export function HomeExecutiveSummary({
                   size="sm"
                   variant="ghost"
                   rightIcon={ArrowRight}
-                  onClick={() => router.push(card.href)}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    router.push(card.href);
+                  }}
                   className="px-0 text-xs font-semibold text-emerald-800 hover:bg-transparent"
                 >
                   {card.cta}

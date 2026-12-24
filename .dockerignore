@@ -1,0 +1,30 @@
+# Dependencies & build cache lokal
+node_modules
+.next
+out
+*.tsbuildinfo
+
+# Git & IDE
+.git
+.gitignore
+.github
+.vscode
+.idea
+
+# Environment & secrets
+.env.*
+!.env.example
+
+# Storage, logs & test artifacts
+storage
+coverage
+*.log
+npm-debug.log*
+
+# Docs & OS files
+docs
+README.md
+AGENTS.md
+GEMINI.md
+.DS_Store
+Thumbs.db
