@@ -48,14 +48,16 @@ ENV HOSTNAME=0.0.0.0
 RUN addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nextjs
 
-# Siapkan direktori storage upload & private agar dimiliki user nextjs
-RUN mkdir -p /app/storage/uploads /app/storage/private \
-  && chown -R nextjs:nodejs /app/storage
+# Siapkan direktori storage upload, private & backups agar dimiliki user nextjs
+RUN mkdir -p /app/storage/uploads /app/storage/private /app/backups \
+  && chown -R nextjs:nodejs /app/storage /app/backups
 
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
+COPY --from=builder --chown=nextjs:nodejs /app/src/generated/prisma ./src/generated/prisma
+COPY --from=builder --chown=nextjs:nodejs /app/node_modules ./node_modules
 
 USER nextjs
 
