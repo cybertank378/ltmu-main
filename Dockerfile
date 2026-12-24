@@ -1,35 +1,56 @@
 # syntax=docker/dockerfile:1.7
+# =============================================================================
+# Portal PC LTMNU Kota Tangerang (ltmu-main) — Production Multi-Stage Dockerfile
+# =============================================================================
 
-FROM node:22-alpine AS base
+ARG NODE_VERSION=24
+
+# 1. Stage Dependencies (dengan BuildKit npm cache)
+FROM node:${NODE_VERSION}-alpine AS deps
+RUN apk add --no-cache libc6-compat openssl
 WORKDIR /app
-RUN apk add --no-cache libc6-compat
 
-FROM base AS deps
 COPY package.json package-lock.json ./
-RUN npm ci
+COPY prisma ./prisma
 
-FROM base AS builder
+RUN --mount=type=cache,target=/root/.npm \
+  npm ci --prefer-offline --no-audit --no-fund
+
+# 2. Stage Builder (Prisma Generate + Next.js Standalone Build)
+FROM node:${NODE_VERSION}-alpine AS builder
+RUN apk add --no-cache libc6-compat openssl
 WORKDIR /app
+
 ARG NEXT_PUBLIC_PORTAL_URL=https://www.ltmnukotatangerang.com
 ARG NEXT_PUBLIC_R2_PUBLIC_URL=
-ENV NEXT_PUBLIC_PORTAL_URL=$NEXT_PUBLIC_PORTAL_URL
-ENV NEXT_PUBLIC_R2_PUBLIC_URL=$NEXT_PUBLIC_R2_PUBLIC_URL
+
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV NEXT_PUBLIC_PORTAL_URL=${NEXT_PUBLIC_PORTAL_URL}
+ENV NEXT_PUBLIC_R2_PUBLIC_URL=${NEXT_PUBLIC_R2_PUBLIC_URL}
+
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-ENV NEXT_TELEMETRY_DISABLED=1
-RUN npx prisma generate
-RUN npm run build
 
-FROM node:22-alpine AS runner
+RUN npx prisma generate
+RUN --mount=type=cache,target=/app/.next/cache \
+  npm run build
+
+# 3. Stage Runner (Minimal Production Runtime, Non-Root)
+FROM node:${NODE_VERSION}-alpine AS runner
+RUN apk add --no-cache openssl wget
 WORKDIR /app
+
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=4000
 ENV HOSTNAME=0.0.0.0
 
-RUN apk add --no-cache wget && \
-    addgroup --system --gid 1001 nodejs && \
-    adduser --system --uid 1001 nextjs
+RUN addgroup --system --gid 1001 nodejs \
+  && adduser --system --uid 1001 nextjs
+
+# Siapkan direktori storage upload & private agar dimiliki user nextjs
+RUN mkdir -p /app/storage/uploads /app/storage/private \
+  && chown -R nextjs:nodejs /app/storage
 
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
@@ -37,6 +58,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
 
 USER nextjs
+
 EXPOSE 4000
 
 HEALTHCHECK --interval=15s --timeout=5s --start-period=25s --retries=3 \

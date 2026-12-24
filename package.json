@@ -11,7 +11,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "prisma:generate": "prisma generate",
-    "prisma:seed": "npx tsx prisma/seed.ts"
+    "prisma:seed": "npx tsx prisma/seed.ts",
+    "db:backup": "npx tsx prisma/seed/backup-db.ts",
+    "db:restore": "npx tsx prisma/seed/restore-db.ts",
+    "db:backup:docker": "npx tsx scripts/db-backup.ts --docker",
+    "db:restore:docker": "npx tsx scripts/db-restore.ts --docker"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1189.0",
@@ -56,5 +60,10 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.10.1": true,
+    "prisma@7.10.1": true,
+    "argon2@0.45.3": true
   }
 }

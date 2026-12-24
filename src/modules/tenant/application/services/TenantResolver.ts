@@ -47,21 +47,32 @@ export function parseSafeHostname(rawHostHeader: string | null): string | null {
   return hostWithoutPort;
 }
 
+const MAIN_PORTAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
+
 export function extractTenantSubdomain(
   hostname: string,
   rootDomain = ROOT_PORTAL_DOMAIN,
 ): string | null {
-  const normalizedRoot = rootDomain.toLowerCase();
-  if (hostname === normalizedRoot) {
+  const normalizedHost = hostname.trim().toLowerCase().split(":")[0] ?? "";
+  const normalizedRoot = rootDomain.trim().toLowerCase().split(":")[0] ?? "";
+  if (
+    !normalizedHost ||
+    MAIN_PORTAL_HOSTS.has(normalizedHost) ||
+    normalizedHost === normalizedRoot ||
+    normalizedHost === `www.${normalizedRoot}`
+  ) {
     return null;
   }
   const suffix = `.${normalizedRoot}`;
-  if (!hostname.endsWith(suffix)) {
+  if (!normalizedHost.endsWith(suffix)) {
     return null;
   }
-  const slug = hostname.slice(0, -suffix.length);
+  const slug = normalizedHost.slice(0, -suffix.length);
   // Disallow nested multi-level subdomains (e.g. a.b.ltmnukotatangerang.com)
   if (slug.includes(".")) {
+    return null;
+  }
+  if (slug === "www") {
     return null;
   }
   return slug;

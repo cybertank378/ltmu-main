@@ -11,12 +11,12 @@ import { isValidTenantSubdomainSlug } from "@/sections/dashboard/premiumBridge";
 const AUTH_COOKIE_NAME = env.AUTH_COOKIE_NAME;
 const tokenService = new JoseTokenService(env.JWT_SECRET, "8h");
 
-function buildContentSecurityPolicy(nonce: string): string {
+function buildContentSecurityPolicy(): string {
   const isProd = process.env.NODE_ENV === "production";
   const directives = [
     "default-src 'self'",
     isProd
-      ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://www.googletagmanager.com https://www.google-analytics.com`
+      ? "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com"
       : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.r2.dev https://*.amazonaws.com https://www.google-analytics.com",
@@ -25,6 +25,7 @@ function buildContentSecurityPolicy(nonce: string): string {
       ? "connect-src 'self' https://*.tile.openstreetmap.org https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://*.r2.dev https://*.amazonaws.com"
       : "connect-src 'self' https://*.tile.openstreetmap.org https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://*.r2.dev https://*.amazonaws.com ws: wss:",
     "frame-src 'self' https://www.google.com https://maps.google.com",
+    "object-src 'none'",
     "frame-ancestors 'none'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -78,10 +79,13 @@ function isRoleAllowedForProtectedPath(
 
 export async function proxy(request: NextRequest): Promise<NextResponse> {
   const { pathname } = request.nextUrl;
-  const nonce = btoa(crypto.randomUUID());
-  const cspHeader = buildContentSecurityPolicy(nonce);
+  const cspHeader = buildContentSecurityPolicy();
 
-  const rawHost = request.headers.get("host");
+  const rawForwardedHost = request.headers.get("x-forwarded-host");
+  const rawHost =
+    (rawForwardedHost && rawForwardedHost.trim().length > 0
+      ? rawForwardedHost
+      : null) ?? request.headers.get("host");
   const safeHost = rawHost ? parseSafeHostname(rawHost) : null;
   if (rawHost && !safeHost) {
     return applySecurityHeaders(
@@ -142,7 +146,6 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   }
 
   const requestHeaders = new Headers(request.headers);
-  requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", cspHeader);
   if (tenantSubdomain) {
     requestHeaders.set("x-tenant-slug", tenantSubdomain);

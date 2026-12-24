@@ -329,7 +329,7 @@ async function seedCmsDefaults(): Promise<void> {
     create: {
       id: "default",
       siteName: "LTMNU Kota Tangerang",
-      whatsappNumber: "6281200001234",
+      whatsappNumber: "6285218698609",
       whatsappGreeting:
         "Assalamu'alaikum, saya ingin menghubungi Sekretariat PC LTMNU Kota Tangerang.",
       email: "sekretariat@ltmnukotatangerang.com",
