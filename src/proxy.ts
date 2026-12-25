@@ -19,11 +19,11 @@ function buildContentSecurityPolicy(): string {
       ? "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com"
       : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com",
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.r2.dev https://*.amazonaws.com https://www.google-analytics.com",
+    "img-src 'self' data: blob: https://cdn.ltmnukotatangerang.com https://*.ltmnukotatangerang.com https://*.tile.openstreetmap.org https://*.r2.dev https://*.amazonaws.com https://www.google-analytics.com",
     "font-src 'self' data:",
     isProd
-      ? "connect-src 'self' https://*.tile.openstreetmap.org https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com https://*.r2.dev https://*.amazonaws.com"
-      : "connect-src 'self' https://*.tile.openstreetmap.org https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com https://*.r2.dev https://*.amazonaws.com ws: wss:",
+      ? "connect-src 'self' https://cdn.ltmnukotatangerang.com https://*.tile.openstreetmap.org https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com https://*.r2.dev https://*.amazonaws.com"
+      : "connect-src 'self' https://cdn.ltmnukotatangerang.com https://*.tile.openstreetmap.org https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com https://*.r2.dev https://*.amazonaws.com ws: wss:",
     "frame-src 'self' https://www.google.com https://maps.google.com",
     "object-src 'none'",
     "frame-ancestors 'none'",

@@ -41,6 +41,10 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "ltmnukotatangerang.com",
       },
+      {
+        protocol: "https",
+        hostname: "cdn.ltmnukotatangerang.com",
+      },
     ],
   },
   async headers() {
