@@ -140,7 +140,7 @@ export function HeroImageUploadField({
       </div>
 
       {imageUrl ? (
-        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-900">
+        <div className="relative h-36 w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-900">
           {/* biome-ignore lint/performance/noImgElement: Dynamic preview for uploaded banner */}
           <img
             src={imageUrl}
@@ -149,7 +149,7 @@ export function HeroImageUploadField({
           />
         </div>
       ) : (
-        <div className="flex aspect-[16/9] w-full flex-col items-center justify-center rounded-lg border border-dashed border-slate-300 bg-white px-4 text-center">
+        <div className="flex h-36 w-full flex-col items-center justify-center rounded-lg border border-dashed border-slate-300 bg-white px-4 text-center">
           <ImageIcon size={22} className="text-slate-400" aria-hidden="true" />
           <p className="mt-1.5 text-xs font-medium text-slate-600">
             Belum ada gambar dipilih
