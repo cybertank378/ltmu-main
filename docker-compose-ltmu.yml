@@ -21,6 +21,7 @@ services:
       - TAKMIR_API_BASE_URL=${TAKMIR_API_BASE_URL:-http://takmir-digital-app:4000/api}
       - DATABASE_URL=${DATABASE_URL}
       - DIRECT_URL=${DIRECT_URL}
+      - REDIS_URL=${REDIS_URL:-redis://ltmnu-redis:6379}
     volumes:
       - ltmnu_uploads:/app/storage/uploads
       - ltmnu_private_storage:/app/storage/private
@@ -55,6 +56,32 @@ services:
       retries: 3
       start_period: 25s
 
+  redis:
+    image: redis:7-alpine
+    container_name: ltmnu-redis
+    hostname: ltmnu-redis
+    restart: unless-stopped
+    command:
+      [
+        "redis-server",
+        "--appendonly",
+        "yes",
+        "--maxmemory",
+        "256mb",
+        "--maxmemory-policy",
+        "allkeys-lru",
+      ]
+    volumes:
+      - ltmnu_redis_data:/data
+    networks:
+      - saas-db-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
   tailscale:
     image: tailscale/tailscale:latest
     container_name: ltmnu-tailscale
@@ -78,6 +105,7 @@ services:
 volumes:
   ltmnu_uploads:
   ltmnu_private_storage:
+  ltmnu_redis_data:
   tailscale_state:
 
 networks:
