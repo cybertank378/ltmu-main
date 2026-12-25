@@ -1,0 +1,1741 @@
+{
+  "version": 1,
+  "app": "ltmnu-portal",
+  "exportedAt": "2026-12-24T21:03:33.973Z",
+  "counts": {
+    "districts": 13,
+    "villages": 104,
+    "facilityMasters": 56,
+    "indicatorMasters": 28,
+    "masjidDirectories": 0,
+    "users": 2,
+    "heroSlides": 3,
+    "organizationProfiles": 1,
+    "boardMembers": 0,
+    "organizationTimelines": 5,
+    "priorityPrograms": 1,
+    "activitySchedules": 0,
+    "siteSettings": 1,
+    "takmirDigitalSections": 1,
+    "cmsPages": 0,
+    "cmsSections": 0,
+    "cmsMedia": 0,
+    "cmsContentRevisions": 0,
+    "cmsLeads": 0,
+    "cmsSiteSettings": 0,
+    "articles": 0,
+    "posts": 0,
+    "galleryItems": 0,
+    "contactSubmissions": 0,
+    "crowdfundingCampaigns": 0,
+    "campaigns": 0,
+    "campaignItems": 0,
+    "goodsClaims": 0,
+    "donations": 0,
+    "financialTransactions": 0,
+    "financeLedgers": 0,
+    "ziswafRecords": 0,
+    "qurbanParticipants": 0,
+    "masjidAssets": 0,
+    "officerSchedules": 0,
+    "facilityBookings": 0,
+    "tenantSubscriptions": 0,
+    "privateDocuments": 0,
+    "auditLogs": 5
+  },
+  "data": {
+    "districts": [
+      {
+        "id": "cmxn4qbff00009svqg2j26rqh",
+        "code": "367101",
+        "name": "Batuceper"
+      },
+      {
+        "id": "cmxn4qbid00019svqput4jfwz",
+        "code": "367102",
+        "name": "Benda"
+      },
+      {
+        "id": "cmxn4qbig00029svqh7uundo9",
+        "code": "367103",
+        "name": "Cibodas"
+      },
+      {
+        "id": "cmxn4qbij00039svqognzkqyq",
+        "code": "367104",
+        "name": "Ciledug"
+      },
+      {
+        "id": "cmxn4qbil00049svq52qywoop",
+        "code": "367105",
+        "name": "Cipondoh"
+      },
+      {
+        "id": "cmxn4qbin00059svq83jkcgxf",
+        "code": "367106",
+        "name": "Jatiuwung"
+      },
+      {
+        "id": "cmxn4qbip00069svq6wls7mhe",
+        "code": "367107",
+        "name": "Karang Tengah"
+      },
+      {
+        "id": "cmxn4qbiq00079svqw5xg0yka",
+        "code": "367108",
+        "name": "Karawaci"
+      },
+      {
+        "id": "cmxn4qbis00089svq8nhr7y91",
+        "code": "367109",
+        "name": "Larangan"
+      },
+      {
+        "id": "cmxn4qbiu00099svql164ajm7",
+        "code": "367110",
+        "name": "Neglasari"
+      },
+      {
+        "id": "cmxn4qbiw000a9svqt8qjpqkl",
+        "code": "367111",
+        "name": "Periuk"
+      },
+      {
+        "id": "cmxn4qbiy000b9svqrn29olqp",
+        "code": "367112",
+        "name": "Pinang"
+      },
+      {
+        "id": "cmxn4qbiz000c9svqkbgnh9op",
+        "code": "367113",
+        "name": "Tangerang"
+      }
+    ],
+    "villages": [
+      {
+        "id": "cmxn4qbj6000d9svqi32ji5og",
+        "code": "3671011001",
+        "name": "Batuceper",
+        "districtId": "cmxn4qbff00009svqg2j26rqh"
+      },
+      {
+        "id": "cmxn4qbjc000e9svq8w6uq65m",
+        "code": "3671011002",
+        "name": "Batujaya",
+        "districtId": "cmxn4qbff00009svqg2j26rqh"
+      },
+      {
+        "id": "cmxn4qbjd000f9svqm4osxs99",
+        "code": "3671011003",
+        "name": "Batusari",
+        "districtId": "cmxn4qbff00009svqg2j26rqh"
+      },
+      {
+        "id": "cmxn4qbjf000g9svq8yrmwg93",
+        "code": "3671011004",
+        "name": "Kebon Besar",
+        "districtId": "cmxn4qbff00009svqg2j26rqh"
+      },
+      {
+        "id": "cmxn4qbjh000h9svqcff5yjdo",
+        "code": "3671011005",
+        "name": "Poris Gaga",
+        "districtId": "cmxn4qbff00009svqg2j26rqh"
+      },
+      {
+        "id": "cmxn4qbji000i9svqgtr22m3h",
+        "code": "3671011006",
+        "name": "Poris Gaga Baru",
+        "districtId": "cmxn4qbff00009svqg2j26rqh"
+      },
+      {
+        "id": "cmxn4qbjl000j9svq7e8732cz",
+        "code": "3671011007",
+        "name": "Poris Jaya",
+        "districtId": "cmxn4qbff00009svqg2j26rqh"
+      },
+      {
+        "id": "cmxn4qbjn000k9svq5hl83g5n",
+        "code": "3671021001",
+        "name": "Belendung",
+        "districtId": "cmxn4qbid00019svqput4jfwz"
+      },
+      {
+        "id": "cmxn4qbjp000l9svqg8k32mmz",
+        "code": "3671021002",
+        "name": "Benda",
+        "districtId": "cmxn4qbid00019svqput4jfwz"
+      },
+      {
+        "id": "cmxn4qbjq000m9svqq7lsc3b5",
+        "code": "3671021003",
+        "name": "Jurumudi",
+        "districtId": "cmxn4qbid00019svqput4jfwz"
+      },
+      {
+        "id": "cmxn4qbjs000n9svqpyanbyp5",
+        "code": "3671021004",
+        "name": "Jurumudi Baru",
+        "districtId": "cmxn4qbid00019svqput4jfwz"
+      },
+      {
+        "id": "cmxn4qbju000o9svq9gxxcr8q",
+        "code": "3671021005",
+        "name": "Pajang",
+        "districtId": "cmxn4qbid00019svqput4jfwz"
+      },
+      {
+        "id": "cmxn4qbjv000p9svqy0e663yr",
+        "code": "3671031001",
+        "name": "Cibodas",
+        "districtId": "cmxn4qbig00029svqh7uundo9"
+      },
+      {
+        "id": "cmxn4qbjx000q9svq4tesgdqp",
+        "code": "3671031002",
+        "name": "Cibodasari",
+        "districtId": "cmxn4qbig00029svqh7uundo9"
+      },
+      {
+        "id": "cmxn4qbjy000r9svq39kjxt6g",
+        "code": "3671031003",
+        "name": "Cibodas Baru",
+        "districtId": "cmxn4qbig00029svqh7uundo9"
+      },
+      {
+        "id": "cmxn4qbk0000s9svqsuvy8qc4",
+        "code": "3671031004",
+        "name": "Jatiuwung",
+        "districtId": "cmxn4qbig00029svqh7uundo9"
+      },
+      {
+        "id": "cmxn4qbk2000t9svqqjid0n3n",
+        "code": "3671031005",
+        "name": "Panunggangan Barat",
+        "districtId": "cmxn4qbig00029svqh7uundo9"
+      },
+      {
+        "id": "cmxn4qbk4000u9svq47ugufex",
+        "code": "3671031006",
+        "name": "Uwung Jaya",
+        "districtId": "cmxn4qbig00029svqh7uundo9"
+      },
+      {
+        "id": "cmxn4qbk5000v9svq27ckv0cm",
+        "code": "3671041001",
+        "name": "Paninggilan",
+        "districtId": "cmxn4qbij00039svqognzkqyq"
+      },
+      {
+        "id": "cmxn4qbk7000w9svq02oeyd91",
+        "code": "3671041002",
+        "name": "Paninggilan Utara",
+        "districtId": "cmxn4qbij00039svqognzkqyq"
+      },
+      {
+        "id": "cmxn4qbk8000x9svqovacbyoq",
+        "code": "3671041003",
+        "name": "Parung Serab",
+        "districtId": "cmxn4qbij00039svqognzkqyq"
+      },
+      {
+        "id": "cmxn4qbka000y9svqu63xr79y",
+        "code": "3671041004",
+        "name": "Sudimara Barat",
+        "districtId": "cmxn4qbij00039svqognzkqyq"
+      },
+      {
+        "id": "cmxn4qbkb000z9svqfskyuq3l",
+        "code": "3671041005",
+        "name": "Sudimara Jaya",
+        "districtId": "cmxn4qbij00039svqognzkqyq"
+      },
+      {
+        "id": "cmxn4qbkc00109svqlpckul86",
+        "code": "3671041006",
+        "name": "Sudimara Selatan",
+        "districtId": "cmxn4qbij00039svqognzkqyq"
+      },
+      {
+        "id": "cmxn4qbkd00119svqdyo51rir",
+        "code": "3671041007",
+        "name": "Sudimara Timur",
+        "districtId": "cmxn4qbij00039svqognzkqyq"
+      },
+      {
+        "id": "cmxn4qbkf00129svqahb701nj",
+        "code": "3671041008",
+        "name": "Tajur",
+        "districtId": "cmxn4qbij00039svqognzkqyq"
+      },
+      {
+        "id": "cmxn4qbkg00139svqen5b1n3t",
+        "code": "3671051001",
+        "name": "Cipondoh",
+        "districtId": "cmxn4qbil00049svq52qywoop"
+      },
+      {
+        "id": "cmxn4qbki00149svqcxvnyk7e",
+        "code": "3671051002",
+        "name": "Cipondoh Indah",
+        "districtId": "cmxn4qbil00049svq52qywoop"
+      },
+      {
+        "id": "cmxn4qbkj00159svqz9rqo8w4",
+        "code": "3671051003",
+        "name": "Cipondoh Makmur",
+        "districtId": "cmxn4qbil00049svq52qywoop"
+      },
+      {
+        "id": "cmxn4qbkl00169svq122zafyw",
+        "code": "3671051004",
+        "name": "Gondrong",
+        "districtId": "cmxn4qbil00049svq52qywoop"
+      },
+      {
+        "id": "cmxn4qbkm00179svq0k5dlg9t",
+        "code": "3671051005",
+        "name": "Kenanga",
+        "districtId": "cmxn4qbil00049svq52qywoop"
+      },
+      {
+        "id": "cmxn4qbko00189svq1cctv9wg",
+        "code": "3671051006",
+        "name": "Ketapang",
+        "districtId": "cmxn4qbil00049svq52qywoop"
+      },
+      {
+        "id": "cmxn4qbkp00199svqxcjnbrnj",
+        "code": "3671051007",
+        "name": "Petir",
+        "districtId": "cmxn4qbil00049svq52qywoop"
+      },
+      {
+        "id": "cmxn4qbkr001a9svqx374q7hj",
+        "code": "3671051008",
+        "name": "Poris Plawad",
+        "districtId": "cmxn4qbil00049svq52qywoop"
+      },
+      {
+        "id": "cmxn4qbks001b9svqahti3vq8",
+        "code": "3671051009",
+        "name": "Poris Plawad Indah",
+        "districtId": "cmxn4qbil00049svq52qywoop"
+      },
+      {
+        "id": "cmxn4qbku001c9svqip9xo64l",
+        "code": "3671051010",
+        "name": "Poris Plawad Utara",
+        "districtId": "cmxn4qbil00049svq52qywoop"
+      },
+      {
+        "id": "cmxn4qbkv001d9svq32cu5xji",
+        "code": "3671061001",
+        "name": "Alam Jaya",
+        "districtId": "cmxn4qbin00059svq83jkcgxf"
+      },
+      {
+        "id": "cmxn4qbkx001e9svqfeje2fz6",
+        "code": "3671061002",
+        "name": "Gandasari",
+        "districtId": "cmxn4qbin00059svq83jkcgxf"
+      },
+      {
+        "id": "cmxn4qbky001f9svq1qmcz1uv",
+        "code": "3671061003",
+        "name": "Jatake",
+        "districtId": "cmxn4qbin00059svq83jkcgxf"
+      },
+      {
+        "id": "cmxn4qbkz001g9svqe3tsiehg",
+        "code": "3671061004",
+        "name": "Keroncong",
+        "districtId": "cmxn4qbin00059svq83jkcgxf"
+      },
+      {
+        "id": "cmxn4qbl1001h9svqax7queak",
+        "code": "3671061005",
+        "name": "Manis Jaya",
+        "districtId": "cmxn4qbin00059svq83jkcgxf"
+      },
+      {
+        "id": "cmxn4qbl3001i9svqeqb72n4k",
+        "code": "3671061006",
+        "name": "Pasir Jaya",
+        "districtId": "cmxn4qbin00059svq83jkcgxf"
+      },
+      {
+        "id": "cmxn4qbl4001j9svqyssyg5tw",
+        "code": "3671071001",
+        "name": "Karang Mulya",
+        "districtId": "cmxn4qbip00069svq6wls7mhe"
+      },
+      {
+        "id": "cmxn4qbl6001k9svqiexcnfyi",
+        "code": "3671071002",
+        "name": "Karang Tengah",
+        "districtId": "cmxn4qbip00069svq6wls7mhe"
+      },
+      {
+        "id": "cmxn4qbl7001l9svqebjbmj2i",
+        "code": "3671071003",
+        "name": "Karang Timur",
+        "districtId": "cmxn4qbip00069svq6wls7mhe"
+      },
+      {
+        "id": "cmxn4qbl8001m9svqzhi34vr4",
+        "code": "3671071004",
+        "name": "Parung Jaya",
+        "districtId": "cmxn4qbip00069svq6wls7mhe"
+      },
+      {
+        "id": "cmxn4qbla001n9svqwowjqo51",
+        "code": "3671071005",
+        "name": "Pedurenan",
+        "districtId": "cmxn4qbip00069svq6wls7mhe"
+      },
+      {
+        "id": "cmxn4qblc001o9svq5t59c86m",
+        "code": "3671071006",
+        "name": "Pondok Bahar",
+        "districtId": "cmxn4qbip00069svq6wls7mhe"
+      },
+      {
+        "id": "cmxn4qble001p9svqg1bg6k2u",
+        "code": "3671071007",
+        "name": "Pondok Pucung",
+        "districtId": "cmxn4qbip00069svq6wls7mhe"
+      },
+      {
+        "id": "cmxn4qblg001q9svqng4zbzwu",
+        "code": "3671081001",
+        "name": "Bojong Jaya",
+        "districtId": "cmxn4qbiq00079svqw5xg0yka"
+      },
+      {
+        "id": "cmxn4qblh001r9svqrg6mxolb",
+        "code": "3671081002",
+        "name": "Bugel",
+        "districtId": "cmxn4qbiq00079svqw5xg0yka"
+      },
+      {
+        "id": "cmxn4qblj001s9svqmutzhr0j",
+        "code": "3671081003",
+        "name": "Cimone",
+        "districtId": "cmxn4qbiq00079svqw5xg0yka"
+      },
+      {
+        "id": "cmxn4qblk001t9svqr7a95da3",
+        "code": "3671081004",
+        "name": "Cimone Jaya",
+        "districtId": "cmxn4qbiq00079svqw5xg0yka"
+      },
+      {
+        "id": "cmxn4qblm001u9svqcjgckn3q",
+        "code": "3671081005",
+        "name": "Gerendeng",
+        "districtId": "cmxn4qbiq00079svqw5xg0yka"
+      },
+      {
+        "id": "cmxn4qbln001v9svqhb27dc5t",
+        "code": "3671081006",
+        "name": "Karawaci",
+        "districtId": "cmxn4qbiq00079svqw5xg0yka"
+      },
+      {
+        "id": "cmxn4qblp001w9svq8r5u7ned",
+        "code": "3671081007",
+        "name": "Karawaci Baru",
+        "districtId": "cmxn4qbiq00079svqw5xg0yka"
+      },
+      {
+        "id": "cmxn4qblq001x9svqroph96j2",
+        "code": "3671081008",
+        "name": "Koang Jaya",
+        "districtId": "cmxn4qbiq00079svqw5xg0yka"
+      },
+      {
+        "id": "cmxn4qbls001y9svq5sww0io7",
+        "code": "3671081009",
+        "name": "Margasari",
+        "districtId": "cmxn4qbiq00079svqw5xg0yka"
+      },
+      {
+        "id": "cmxn4qblt001z9svqxv91eenb",
+        "code": "3671081010",
+        "name": "Nambo Jaya",
+        "districtId": "cmxn4qbiq00079svqw5xg0yka"
+      },
+      {
+        "id": "cmxn4qblv00209svqglpw0vwa",
+        "code": "3671081011",
+        "name": "Nusa Jaya",
+        "districtId": "cmxn4qbiq00079svqw5xg0yka"
+      },
+      {
+        "id": "cmxn4qblw00219svqrbdqwjtt",
+        "code": "3671081012",
+        "name": "Pabuaran",
+        "districtId": "cmxn4qbiq00079svqw5xg0yka"
+      },
+      {
+        "id": "cmxn4qbly00229svqlu42vef6",
+        "code": "3671081013",
+        "name": "Pabuaran Tumpeng",
+        "districtId": "cmxn4qbiq00079svqw5xg0yka"
+      },
+      {
+        "id": "cmxn4qblz00239svqi1vfn8ug",
+        "code": "3671081014",
+        "name": "Pasar Baru",
+        "districtId": "cmxn4qbiq00079svqw5xg0yka"
+      },
+      {
+        "id": "cmxn4qbm000249svq5isol68k",
+        "code": "3671081015",
+        "name": "Sukajadi",
+        "districtId": "cmxn4qbiq00079svqw5xg0yka"
+      },
+      {
+        "id": "cmxn4qbm200259svqmn2cqt79",
+        "code": "3671081016",
+        "name": "Sumur Pacing",
+        "districtId": "cmxn4qbiq00079svqw5xg0yka"
+      },
+      {
+        "id": "cmxn4qbm300269svqz2k8rf59",
+        "code": "3671091001",
+        "name": "Cipadu",
+        "districtId": "cmxn4qbis00089svq8nhr7y91"
+      },
+      {
+        "id": "cmxn4qbm500279svqu9l8lq57",
+        "code": "3671091002",
+        "name": "Cipadu Jaya",
+        "districtId": "cmxn4qbis00089svq8nhr7y91"
+      },
+      {
+        "id": "cmxn4qbm600289svq0lg007xh",
+        "code": "3671091003",
+        "name": "Gaga",
+        "districtId": "cmxn4qbis00089svq8nhr7y91"
+      },
+      {
+        "id": "cmxn4qbm700299svqh72zozm5",
+        "code": "3671091004",
+        "name": "Kreo",
+        "districtId": "cmxn4qbis00089svq8nhr7y91"
+      },
+      {
+        "id": "cmxn4qbm9002a9svqprv1bkf3",
+        "code": "3671091005",
+        "name": "Kreo Selatan",
+        "districtId": "cmxn4qbis00089svq8nhr7y91"
+      },
+      {
+        "id": "cmxn4qbma002b9svqw9awh7cw",
+        "code": "3671091006",
+        "name": "Larangan Indah",
+        "districtId": "cmxn4qbis00089svq8nhr7y91"
+      },
+      {
+        "id": "cmxn4qbmc002c9svqipe0fexx",
+        "code": "3671091007",
+        "name": "Larangan Selatan",
+        "districtId": "cmxn4qbis00089svq8nhr7y91"
+      },
+      {
+        "id": "cmxn4qbmd002d9svq4zmqtyph",
+        "code": "3671091008",
+        "name": "Larangan Utara",
+        "districtId": "cmxn4qbis00089svq8nhr7y91"
+      },
+      {
+        "id": "cmxn4qbmf002e9svqbenlhqqt",
+        "code": "3671101001",
+        "name": "Karang Anyar",
+        "districtId": "cmxn4qbiu00099svql164ajm7"
+      },
+      {
+        "id": "cmxn4qbmh002f9svq78y77mgg",
+        "code": "3671101002",
+        "name": "Karangsari",
+        "districtId": "cmxn4qbiu00099svql164ajm7"
+      },
+      {
+        "id": "cmxn4qbmi002g9svq4g8146y0",
+        "code": "3671101003",
+        "name": "Kedaung Baru",
+        "districtId": "cmxn4qbiu00099svql164ajm7"
+      },
+      {
+        "id": "cmxn4qbmk002h9svqs0qfhqde",
+        "code": "3671101004",
+        "name": "Kedaung Wetan",
+        "districtId": "cmxn4qbiu00099svql164ajm7"
+      },
+      {
+        "id": "cmxn4qbmn002i9svqh4mn2er2",
+        "code": "3671101005",
+        "name": "Mekarsari",
+        "districtId": "cmxn4qbiu00099svql164ajm7"
+      },
+      {
+        "id": "cmxn4qbmu002j9svqoue1npz2",
+        "code": "3671101006",
+        "name": "Neglasari",
+        "districtId": "cmxn4qbiu00099svql164ajm7"
+      },
+      {
+        "id": "cmxn4qbn0002k9svqntugufn0",
+        "code": "3671101007",
+        "name": "Selapajang Jaya",
+        "districtId": "cmxn4qbiu00099svql164ajm7"
+      },
+      {
+        "id": "cmxn4qbn6002l9svqsvtahyhe",
+        "code": "3671111001",
+        "name": "Gebang Raya",
+        "districtId": "cmxn4qbiw000a9svqt8qjpqkl"
+      },
+      {
+        "id": "cmxn4qbn7002m9svqr2f6ukc7",
+        "code": "3671111002",
+        "name": "Gembor",
+        "districtId": "cmxn4qbiw000a9svqt8qjpqkl"
+      },
+      {
+        "id": "cmxn4qbn9002n9svqizrj1va1",
+        "code": "3671111003",
+        "name": "Periuk",
+        "districtId": "cmxn4qbiw000a9svqt8qjpqkl"
+      },
+      {
+        "id": "cmxn4qbna002o9svqcy51kvs7",
+        "code": "3671111004",
+        "name": "Periuk Jaya",
+        "districtId": "cmxn4qbiw000a9svqt8qjpqkl"
+      },
+      {
+        "id": "cmxn4qbnb002p9svqh70rnvs8",
+        "code": "3671111005",
+        "name": "Sangiang Jaya",
+        "districtId": "cmxn4qbiw000a9svqt8qjpqkl"
+      },
+      {
+        "id": "cmxn4qbnc002q9svqznk6mlw2",
+        "code": "3671121001",
+        "name": "Cipete",
+        "districtId": "cmxn4qbiy000b9svqrn29olqp"
+      },
+      {
+        "id": "cmxn4qbnd002r9svqr9hfsuk1",
+        "code": "3671121002",
+        "name": "Kunciran",
+        "districtId": "cmxn4qbiy000b9svqrn29olqp"
+      },
+      {
+        "id": "cmxn4qbne002s9svqlawry5pu",
+        "code": "3671121003",
+        "name": "Kunciran Indah",
+        "districtId": "cmxn4qbiy000b9svqrn29olqp"
+      },
+      {
+        "id": "cmxn4qbnf002t9svqia7gi8w1",
+        "code": "3671121004",
+        "name": "Kunciran Jaya",
+        "districtId": "cmxn4qbiy000b9svqrn29olqp"
+      },
+      {
+        "id": "cmxn4qbnh002u9svqx2cdifgv",
+        "code": "3671121005",
+        "name": "Nerogtog",
+        "districtId": "cmxn4qbiy000b9svqrn29olqp"
+      },
+      {
+        "id": "cmxn4qbni002v9svq1tx06e2o",
+        "code": "3671121006",
+        "name": "Pakojan",
+        "districtId": "cmxn4qbiy000b9svqrn29olqp"
+      },
+      {
+        "id": "cmxn4qbnj002w9svqgobi67yf",
+        "code": "3671121007",
+        "name": "Panunggangan",
+        "districtId": "cmxn4qbiy000b9svqrn29olqp"
+      },
+      {
+        "id": "cmxn4qbnk002x9svqpe5kxz5d",
+        "code": "3671121008",
+        "name": "Panunggangan Timur",
+        "districtId": "cmxn4qbiy000b9svqrn29olqp"
+      },
+      {
+        "id": "cmxn4qbnl002y9svq8wayhg5c",
+        "code": "3671121009",
+        "name": "Panunggangan Utara",
+        "districtId": "cmxn4qbiy000b9svqrn29olqp"
+      },
+      {
+        "id": "cmxn4qbnn002z9svq0whmv5rg",
+        "code": "3671121010",
+        "name": "Pinang",
+        "districtId": "cmxn4qbiy000b9svqrn29olqp"
+      },
+      {
+        "id": "cmxn4qbnn00309svqbo4vjvxt",
+        "code": "3671121011",
+        "name": "Sudimara Pinang",
+        "districtId": "cmxn4qbiy000b9svqrn29olqp"
+      },
+      {
+        "id": "cmxn4qbno00319svqtcy7pxd1",
+        "code": "3671131001",
+        "name": "Babakan",
+        "districtId": "cmxn4qbiz000c9svqkbgnh9op"
+      },
+      {
+        "id": "cmxn4qbnp00329svqteboybyx",
+        "code": "3671131002",
+        "name": "Buaran Indah",
+        "districtId": "cmxn4qbiz000c9svqkbgnh9op"
+      },
+      {
+        "id": "cmxn4qbnq00339svq0x0921qc",
+        "code": "3671131003",
+        "name": "Cikokol",
+        "districtId": "cmxn4qbiz000c9svqkbgnh9op"
+      },
+      {
+        "id": "cmxn4qbns00349svq2du03kq2",
+        "code": "3671131004",
+        "name": "Kelapa Indah",
+        "districtId": "cmxn4qbiz000c9svqkbgnh9op"
+      },
+      {
+        "id": "cmxn4qbnt00359svqey7xixf8",
+        "code": "3671131005",
+        "name": "Sukaasih",
+        "districtId": "cmxn4qbiz000c9svqkbgnh9op"
+      },
+      {
+        "id": "cmxn4qbnu00369svqxn2qul12",
+        "code": "3671131006",
+        "name": "Sukarasa",
+        "districtId": "cmxn4qbiz000c9svqkbgnh9op"
+      },
+      {
+        "id": "cmxn4qbnw00379svqntb6gmgw",
+        "code": "3671131007",
+        "name": "Sukasari",
+        "districtId": "cmxn4qbiz000c9svqkbgnh9op"
+      },
+      {
+        "id": "cmxn4qbnx00389svqni9fypsz",
+        "code": "3671131008",
+        "name": "Tanah Tinggi",
+        "districtId": "cmxn4qbiz000c9svqkbgnh9op"
+      }
+    ],
+    "facilityMasters": [
+      {
+        "id": "cmxn4qbnz00399svqpxzt69zy",
+        "code": "FAC-01",
+        "name": "Ruang Sholat Utama",
+        "category": "Ibadah"
+      },
+      {
+        "id": "cmxn4qbo3003a9svqicwpblp3",
+        "code": "FAC-02",
+        "name": "Ruang Sholat Wanita Terpisah",
+        "category": "Ibadah"
+      },
+      {
+        "id": "cmxn4qbo5003b9svqfte8ofio",
+        "code": "FAC-03",
+        "name": "Mihrab dan Mimbar Khutbah",
+        "category": "Ibadah"
+      },
+      {
+        "id": "cmxn4qbo6003c9svqilqei1vb",
+        "code": "FAC-04",
+        "name": "Karpet dan Sajadah Roll",
+        "category": "Ibadah"
+      },
+      {
+        "id": "cmxn4qbo7003d9svqq4fg99ly",
+        "code": "FAC-05",
+        "name": "Lemari Al-Quran dan Kitab",
+        "category": "Ibadah"
+      },
+      {
+        "id": "cmxn4qbo8003e9svqbsycbrem",
+        "code": "FAC-06",
+        "name": "Perlengkapan Mukena dan Sarung Jamaah",
+        "category": "Ibadah"
+      },
+      {
+        "id": "cmxn4qbo9003f9svqys8yud4j",
+        "code": "FAC-07",
+        "name": "Penanda Arah Kiblat Tersertifikasi",
+        "category": "Ibadah"
+      },
+      {
+        "id": "cmxn4qboa003g9svqwxmx42nw",
+        "code": "FAC-08",
+        "name": "Pendingin Ruangan (AC) Ruang Utama",
+        "category": "Ibadah"
+      },
+      {
+        "id": "cmxn4qbob003h9svqkh29w6d3",
+        "code": "FAC-09",
+        "name": "Kipas Angin dan Sirkulasi Udara",
+        "category": "Ibadah"
+      },
+      {
+        "id": "cmxn4qbod003i9svqwfe8gl9g",
+        "code": "FAC-10",
+        "name": "Tempat Wudhu Pria",
+        "category": "Sanitasi & Wudhu"
+      },
+      {
+        "id": "cmxn4qbof003j9svqibjcyctk",
+        "code": "FAC-11",
+        "name": "Tempat Wudhu Wanita Tertutup",
+        "category": "Sanitasi & Wudhu"
+      },
+      {
+        "id": "cmxn4qbog003k9svqv79dlbgv",
+        "code": "FAC-12",
+        "name": "Toilet Pria Terpisah",
+        "category": "Sanitasi & Wudhu"
+      },
+      {
+        "id": "cmxn4qboi003l9svqkdufanii",
+        "code": "FAC-13",
+        "name": "Toilet Wanita Terpisah",
+        "category": "Sanitasi & Wudhu"
+      },
+      {
+        "id": "cmxn4qboj003m9svqfl75d6rh",
+        "code": "FAC-14",
+        "name": "Toilet Ramah Disabilitas",
+        "category": "Sanitasi & Wudhu"
+      },
+      {
+        "id": "cmxn4qbol003n9svq0tvvjz3x",
+        "code": "FAC-15",
+        "name": "Sumber Air Bersih PDAM/Sumur Bor",
+        "category": "Sanitasi & Wudhu"
+      },
+      {
+        "id": "cmxn4qbom003o9svq2m3p37t8",
+        "code": "FAC-16",
+        "name": "Tandon Air Cadangan",
+        "category": "Sanitasi & Wudhu"
+      },
+      {
+        "id": "cmxn4qboo003p9svqotblt63h",
+        "code": "FAC-17",
+        "name": "Instalasi Pengolahan Air Wudhu (Daur Ulang)",
+        "category": "Sanitasi & Wudhu"
+      },
+      {
+        "id": "cmxn4qbop003q9svqk4q6gf9k",
+        "code": "FAC-18",
+        "name": "Ruang Kelas TPQ/TPA",
+        "category": "Pendidikan & Dakwah"
+      },
+      {
+        "id": "cmxn4qboq003r9svqtaluqbtk",
+        "code": "FAC-19",
+        "name": "Perpustakaan Masjid",
+        "category": "Pendidikan & Dakwah"
+      },
+      {
+        "id": "cmxn4qbos003s9svqo3bnhy6x",
+        "code": "FAC-20",
+        "name": "Ruang Majelis Taklim",
+        "category": "Pendidikan & Dakwah"
+      },
+      {
+        "id": "cmxn4qbot003t9svqwcxx8yvj",
+        "code": "FAC-21",
+        "name": "Aula Serbaguna / Gedung Pertemuan",
+        "category": "Pendidikan & Dakwah"
+      },
+      {
+        "id": "cmxn4qbou003u9svqjgy01yjj",
+        "code": "FAC-22",
+        "name": "Papan Informasi dan Mading Dakwah",
+        "category": "Pendidikan & Dakwah"
+      },
+      {
+        "id": "cmxn4qbov003v9svqsgyt3mpc",
+        "code": "FAC-23",
+        "name": "Ruang Sekretariat DKM",
+        "category": "Manajemen & Operasional"
+      },
+      {
+        "id": "cmxn4qbow003w9svqglaand51",
+        "code": "FAC-24",
+        "name": "Ruang Rapat Pengurus",
+        "category": "Manajemen & Operasional"
+      },
+      {
+        "id": "cmxn4qbox003x9svqy7uhatit",
+        "code": "FAC-25",
+        "name": "Gudang Penyimpanan Inventaris",
+        "category": "Manajemen & Operasional"
+      },
+      {
+        "id": "cmxn4qboy003y9svqka2u7gzr",
+        "code": "FAC-26",
+        "name": "Dapur Umum / Pantry Masjid",
+        "category": "Manajemen & Operasional"
+      },
+      {
+        "id": "cmxn4qboz003z9svqj5n5g7sv",
+        "code": "FAC-27",
+        "name": "Ruang Marbot / Rumah Dinas Imam",
+        "category": "Manajemen & Operasional"
+      },
+      {
+        "id": "cmxn4qbp000409svqvti20k11",
+        "code": "FAC-28",
+        "name": "Genset Cadangan Listrik",
+        "category": "Manajemen & Operasional"
+      },
+      {
+        "id": "cmxn4qbp100419svqz4tuq1da",
+        "code": "FAC-29",
+        "name": "Panel Surya / Energi Terbarukan",
+        "category": "Manajemen & Operasional"
+      },
+      {
+        "id": "cmxn4qbp200429svqm7n92gqj",
+        "code": "FAC-30",
+        "name": "Kotak Infak Permanen dan Bergerak",
+        "category": "Sosial & Ekonomi"
+      },
+      {
+        "id": "cmxn4qbp300439svqtrkzmjdz",
+        "code": "FAC-31",
+        "name": "Sekretariat UPZ / Layanan ZISWAF",
+        "category": "Sosial & Ekonomi"
+      },
+      {
+        "id": "cmxn4qbp400449svq19hcvl65",
+        "code": "FAC-32",
+        "name": "Koperasi / Kantin Jamaah",
+        "category": "Sosial & Ekonomi"
+      },
+      {
+        "id": "cmxn4qbp500459svqu30daw65",
+        "code": "FAC-33",
+        "name": "Ruang Pemulasaraan Jenazah",
+        "category": "Sosial & Ekonomi"
+      },
+      {
+        "id": "cmxn4qbp600469svqzdsqchf8",
+        "code": "FAC-34",
+        "name": "Keranda dan Perlengkapan Jenazah",
+        "category": "Sosial & Ekonomi"
+      },
+      {
+        "id": "cmxn4qbp700479svqfolb3snc",
+        "code": "FAC-35",
+        "name": "Mobil Ambulans Masjid",
+        "category": "Sosial & Ekonomi"
+      },
+      {
+        "id": "cmxn4qbp800489svq1x7editl",
+        "code": "FAC-36",
+        "name": "Posko Kesehatan / Klinik Jamaah",
+        "category": "Sosial & Ekonomi"
+      },
+      {
+        "id": "cmxn4qbp900499svq3rg6ctu0",
+        "code": "FAC-37",
+        "name": "Area Penyembelihan Hewan Kurban",
+        "category": "Sosial & Ekonomi"
+      },
+      {
+        "id": "cmxn4qbpa004a9svqhketbr8v",
+        "code": "FAC-38",
+        "name": "Area Parkir Motor",
+        "category": "Aksesibilitas & Parkir"
+      },
+      {
+        "id": "cmxn4qbpa004b9svqs5tm1x6e",
+        "code": "FAC-39",
+        "name": "Area Parkir Mobil",
+        "category": "Aksesibilitas & Parkir"
+      },
+      {
+        "id": "cmxn4qbpb004c9svq3es7z5dy",
+        "code": "FAC-40",
+        "name": "Tempat Penitipan Sandal dan Sepatu",
+        "category": "Aksesibilitas & Parkir"
+      },
+      {
+        "id": "cmxn4qbpd004d9svqvs6th87s",
+        "code": "FAC-41",
+        "name": "Jalur Ramah Kursi Roda (Ramp)",
+        "category": "Aksesibilitas & Parkir"
+      },
+      {
+        "id": "cmxn4qbpe004e9svq762vsalx",
+        "code": "FAC-42",
+        "name": "Area Bermain Ramah Anak",
+        "category": "Aksesibilitas & Parkir"
+      },
+      {
+        "id": "cmxn4qbpg004f9svqhf7kngpz",
+        "code": "FAC-43",
+        "name": "Taman dan Ruang Terbuka Hijau",
+        "category": "Aksesibilitas & Parkir"
+      },
+      {
+        "id": "cmxn4qbph004g9svqzqwsgln0",
+        "code": "FAC-44",
+        "name": "Pos Keamanan / Penjaga Parkir",
+        "category": "Keamanan & Kesehatan"
+      },
+      {
+        "id": "cmxn4qbpi004h9svqon38r5v8",
+        "code": "FAC-45",
+        "name": "Kamera CCTV Pemantau",
+        "category": "Keamanan & Kesehatan"
+      },
+      {
+        "id": "cmxn4qbpj004i9svq24qln61h",
+        "code": "FAC-46",
+        "name": "Alat Pemadam Api Ringan (APAR)",
+        "category": "Keamanan & Kesehatan"
+      },
+      {
+        "id": "cmxn4qbpk004j9svq4awzvbgu",
+        "code": "FAC-47",
+        "name": "Kotak P3K Standar",
+        "category": "Keamanan & Kesehatan"
+      },
+      {
+        "id": "cmxn4qbpl004k9svq00f9lrd6",
+        "code": "FAC-48",
+        "name": "Jalur Evakuasi dan Titik Kumpul",
+        "category": "Keamanan & Kesehatan"
+      },
+      {
+        "id": "cmxn4qbpm004l9svqlrgzff84",
+        "code": "FAC-49",
+        "name": "Sound System Ruang Utama",
+        "category": "Digital & Audio-Visual"
+      },
+      {
+        "id": "cmxn4qbpn004m9svqv2i83tzm",
+        "code": "FAC-50",
+        "name": "Pengeras Suara Luar (Menara)",
+        "category": "Digital & Audio-Visual"
+      },
+      {
+        "id": "cmxn4qbpp004n9svq0ucm119m",
+        "code": "FAC-51",
+        "name": "Jam Digital Waktu Sholat",
+        "category": "Digital & Audio-Visual"
+      },
+      {
+        "id": "cmxn4qbpq004o9svqbzfvy3p6",
+        "code": "FAC-52",
+        "name": "Layar Display TV Informasi Masjid",
+        "category": "Digital & Audio-Visual"
+      },
+      {
+        "id": "cmxn4qbpr004p9svq2cdcd514",
+        "code": "FAC-53",
+        "name": "Proyektor / Layar Kajian",
+        "category": "Digital & Audio-Visual"
+      },
+      {
+        "id": "cmxn4qbps004q9svqvllynt8v",
+        "code": "FAC-54",
+        "name": "Jaringan Wi-Fi Masjid",
+        "category": "Digital & Audio-Visual"
+      },
+      {
+        "id": "cmxn4qbpu004r9svq97222rez",
+        "code": "FAC-55",
+        "name": "Peralatan Live Streaming Kajian",
+        "category": "Digital & Audio-Visual"
+      },
+      {
+        "id": "cmxn4qbpv004s9svqklf4oat0",
+        "code": "FAC-56",
+        "name": "QRIS Infak Digital Terpasang",
+        "category": "Digital & Audio-Visual"
+      }
+    ],
+    "indicatorMasters": [
+      {
+        "id": "cmxn4qbpy004t9svqvr0n9yiz",
+        "code": "IND-01",
+        "name": "SK Kepengurusan DKM/Takmir Aktif",
+        "dimension": "Idarah",
+        "weight": 4
+      },
+      {
+        "id": "cmxn4qbq2004u9svqkv7ncp50",
+        "code": "IND-02",
+        "name": "Status Tanah Wakaf Bersertifikat AIW/SHM",
+        "dimension": "Idarah",
+        "weight": 5
+      },
+      {
+        "id": "cmxn4qbq3004v9svq1kac54un",
+        "code": "IND-03",
+        "name": "Struktur Organisasi dan Pembagian Tugas Jelas",
+        "dimension": "Idarah",
+        "weight": 3
+      },
+      {
+        "id": "cmxn4qbq5004w9svqmqbspw8k",
+        "code": "IND-04",
+        "name": "Program Kerja Tahunan Terdokumentasi",
+        "dimension": "Idarah",
+        "weight": 3
+      },
+      {
+        "id": "cmxn4qbq6004x9svqubg6epo7",
+        "code": "IND-05",
+        "name": "Pembukuan Keuangan Tertib dan Berkala",
+        "dimension": "Idarah",
+        "weight": 5
+      },
+      {
+        "id": "cmxn4qbq7004y9svqzg0jus4u",
+        "code": "IND-06",
+        "name": "Buku Inventaris Aset Masjid Terupdate",
+        "dimension": "Idarah",
+        "weight": 3
+      },
+      {
+        "id": "cmxn4qbq8004z9svq1m0bp8i1",
+        "code": "IND-07",
+        "name": "Keterlibatan Remaja Masjid dan Muslimat dalam Struktur",
+        "dimension": "Idarah",
+        "weight": 3
+      },
+      {
+        "id": "cmxn4qbq900509svqkgc6lqel",
+        "code": "IND-08",
+        "name": "Pelaksanaan Sholat Fardhu Berjamaah 5 Waktu",
+        "dimension": "Imarah",
+        "weight": 5
+      },
+      {
+        "id": "cmxn4qbqb00519svqn1iwr4q3",
+        "code": "IND-09",
+        "name": "Penyelenggaraan Sholat Jumat Rutin Terjadwal",
+        "dimension": "Imarah",
+        "weight": 5
+      },
+      {
+        "id": "cmxn4qbqc00529svqd64z3ftj",
+        "code": "IND-10",
+        "name": "Kajian Rutin Mingguan Ahlussunnah wal Jamaah",
+        "dimension": "Imarah",
+        "weight": 4
+      },
+      {
+        "id": "cmxn4qbqe00539svq0mrwxd7m",
+        "code": "IND-11",
+        "name": "Pendidikan Al-Quran Anak (TPQ/TPA/Madrasah)",
+        "dimension": "Imarah",
+        "weight": 4
+      },
+      {
+        "id": "cmxn4qbqf00549svq67q1xequ",
+        "code": "IND-12",
+        "name": "Peringatan Hari Besar Islam (PHBI) Terkelola",
+        "dimension": "Imarah",
+        "weight": 3
+      },
+      {
+        "id": "cmxn4qbqg00559svqcmhws4ol",
+        "code": "IND-13",
+        "name": "Layanan ZISWAF dan Santunan Yatim/Dhuafa",
+        "dimension": "Imarah",
+        "weight": 4
+      },
+      {
+        "id": "cmxn4qbqh00569svq2pq6mcjv",
+        "code": "IND-14",
+        "name": "Program Pemberdayaan Ekonomi dan Sosial Jamaah",
+        "dimension": "Imarah",
+        "weight": 3
+      },
+      {
+        "id": "cmxn4qbqj00579svq2ijolm83",
+        "code": "IND-15",
+        "name": "Kebersihan Ruang Sholat dan Karpet Terjaga",
+        "dimension": "Riayah",
+        "weight": 5
+      },
+      {
+        "id": "cmxn4qbqk00589svqdm6kt5xg",
+        "code": "IND-16",
+        "name": "Kebersihan Tempat Wudhu dan Toilet Tanpa Bau",
+        "dimension": "Riayah",
+        "weight": 5
+      },
+      {
+        "id": "cmxn4qbql00599svqh20tt6h7",
+        "code": "IND-17",
+        "name": "Kualitas Pencahayaan dan Sirkulasi Udara Baik",
+        "dimension": "Riayah",
+        "weight": 3
+      },
+      {
+        "id": "cmxn4qbqm005a9svqsoc0lyzk",
+        "code": "IND-18",
+        "name": "Ketersediaan Air Bersih Berkelanjutan",
+        "dimension": "Riayah",
+        "weight": 4
+      },
+      {
+        "id": "cmxn4qbqn005b9svqq3jyrcz6",
+        "code": "IND-19",
+        "name": "Pemeliharaan Bangunan dan Atap Rutin",
+        "dimension": "Riayah",
+        "weight": 4
+      },
+      {
+        "id": "cmxn4qbqp005c9svq044f0dpn",
+        "code": "IND-20",
+        "name": "Aksesibilitas Ramah Lansia dan Disabilitas",
+        "dimension": "Riayah",
+        "weight": 3
+      },
+      {
+        "id": "cmxn4qbqq005d9svqsvotw5hq",
+        "code": "IND-21",
+        "name": "Penataan Halaman Parkir dan Penghijauan",
+        "dimension": "Riayah",
+        "weight": 3
+      },
+      {
+        "id": "cmxn4qbqr005e9svqtzzv8kjh",
+        "code": "IND-22",
+        "name": "Profil Masjid Terverifikasi di Portal LTMNU",
+        "dimension": "Digitalisasi",
+        "weight": 4
+      },
+      {
+        "id": "cmxn4qbqs005f9svq6a39yyu9",
+        "code": "IND-23",
+        "name": "Laporan Kas Diumumkan Transparan Setiap Jumat",
+        "dimension": "Digitalisasi",
+        "weight": 5
+      },
+      {
+        "id": "cmxn4qbqt005g9svqk8x5mjb1",
+        "code": "IND-24",
+        "name": "Ketersediaan Pembayaran Infak QRIS Resmi Masjid",
+        "dimension": "Digitalisasi",
+        "weight": 4
+      },
+      {
+        "id": "cmxn4qbqv005h9svqp5df7svl",
+        "code": "IND-25",
+        "name": "Jadwal Imam dan Khatib Terpublikasi Digital",
+        "dimension": "Digitalisasi",
+        "weight": 3
+      },
+      {
+        "id": "cmxn4qbqw005i9svqedt0r0zl",
+        "code": "IND-26",
+        "name": "Media Dakwah Digital / Siaran Kajian Aktif",
+        "dimension": "Digitalisasi",
+        "weight": 3
+      },
+      {
+        "id": "cmxn4qbqy005j9svqh1gcov3a",
+        "code": "IND-27",
+        "name": "Kesiapan Partisipasi Bursa Hibah Barang Antar-Masjid",
+        "dimension": "Digitalisasi",
+        "weight": 3
+      },
+      {
+        "id": "cmxn4qbqz005k9svqf0kz8qof",
+        "code": "IND-28",
+        "name": "Keamanan Data dan Dokumen Legalitas Tersimpan Digital",
+        "dimension": "Digitalisasi",
+        "weight": 4
+      }
+    ],
+    "masjidDirectories": [],
+    "users": [
+      {
+        "id": "cmxn6z6br0000vkvqv8m7qrqh",
+        "name": "Super Admin PC LTMNU Kota Tangerang",
+        "email": "admin@ltmnukotatangerang.com",
+        "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$tdgHwpMySJ+xtu8XyPI6Pg$tbOmp97C5n21A8FKoiMnqmPNUMPd1B4o67B9zYiSE4I",
+        "role": "SUPER_ADMIN",
+        "isActive": true,
+        "lastLoginAt": null,
+        "createdAt": "2026-12-14T11:31:08.103Z",
+        "updatedAt": "2026-12-14T11:31:08.103Z"
+      },
+      {
+        "id": "cmxn6z6eo0001vkvqas8dcz7e",
+        "name": "Bendahara PC LTMNU Kota Tangerang",
+        "email": "bendahara@ltmnukotatangerang.com",
+        "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$oLXON7ZlW3APb1qGo6VGSw$7lpwNQ98dJUtqM0K4ndECVhNCWyXFp/hW137TSv3PxI",
+        "role": "ADMIN_LTMNU",
+        "isActive": true,
+        "lastLoginAt": null,
+        "createdAt": "2026-12-14T11:31:08.208Z",
+        "updatedAt": "2026-12-14T11:31:08.208Z"
+      }
+    ],
+    "heroSlides": [
+      {
+        "id": "hero-slide-1",
+        "title": "Penguatan Ekosistem Masjid NU di 13 Kecamatan Kota Tangerang",
+        "subtitle": "Sinergi LTMNU bersama pengurus takmir dalam pendataan, pemetaan, standardisasi Idarah, Imarah, dan Riayah untuk memakmurkan masjid secara berkelanjutan.",
+        "imageUrl": "/images/hero-masjid-illustration.jpg",
+        "imageAlt": "Ilustrasi arsitektur masjid modern LTMNU Kota Tangerang",
+        "ctaLabel": "Lihat Program Prioritas",
+        "ctaHref": "/program/kegiatan",
+        "sortOrder": 1,
+        "isActive": true,
+        "createdAt": "2026-12-20T18:07:13.859Z",
+        "updatedAt": "2026-12-21T07:35:17.907Z"
+      },
+      {
+        "id": "hero-slide-2",
+        "title": "Gerebek Masjid: Gerakan Bersih & Sehat 100 Masjid",
+        "subtitle": "Kolaborasi takmir, relawan, dan jamaah dalam revitalisasi sanitasi, tempat wudhu ramah lansia, serta perawatan halaman masjid agar ibadah semakin nyaman.",
+        "imageUrl": "/images/hero-gerebek-masjid.jpg",
+        "imageAlt": "Ilustrasi relawan membersihkan halaman masjid bersama",
+        "ctaLabel": "Cek Agenda Lapangan",
+        "ctaHref": "/program/kegiatan",
+        "sortOrder": 2,
+        "isActive": true,
+        "createdAt": "2026-12-20T18:07:13.868Z",
+        "updatedAt": "2026-12-20T18:07:13.868Z"
+      },
+      {
+        "id": "hero-slide-3",
+        "title": "Transparansi Crowdfunding & Keuangan Kemakmuran Masjid",
+        "subtitle": "Salurkan infaq pembangunan sarana ibadah dan kafalah marbot melalui sistem pencatatan terverifikasi yang dapat dipantau jamaah secara terbuka.",
+        "imageUrl": "/images/hero-crowdfunding-digital.jpg",
+        "imageAlt": "Ilustrasi transparansi keuangan digital dan filantropi masjid",
+        "ctaLabel": "Jelajahi Crowdfunding",
+        "ctaHref": "/program/crowdfunding",
+        "sortOrder": 3,
+        "isActive": true,
+        "createdAt": "2026-12-20T18:07:13.872Z",
+        "updatedAt": "2026-12-20T18:07:13.872Z"
+      }
+    ],
+    "organizationProfiles": [
+      {
+        "id": "default",
+        "name": "LTMNU Kota Tangerang",
+        "tagline": "Lembaga Takmir Masjid Nahdlatul Ulama Kota Tangerang — Memakmurkan Masjid, Menyejahterakan Umat",
+        "vision": "{\"type\":\"doc\",\"content\":[{\"type\":\"blockquote\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"italic\"}],\"text\":\"“Terwujudnya ekosistem masjid Nahdlatul Ulama yang tertata, makmur, terawat, mandiri, inklusif dan berdaya sebagai pusat peribadatan, dakwah, pendidikan, pemberdayaan umat dan peradaban masyarakat.”\"}]}]}]}",
+        "missionJson": [
+          "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Untuk mewujudkan visi tersebut, LTM NU Kota Tangerang menetapkan enam misi:\"}]},{\"type\":\"orderedList\",\"content\":[{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Memperkuat tata kelola kelembagaan dan administrasi masjid \"},{\"type\":\"text\",\"text\":\"melalui pendataan, pemetaan, standardisasi, penguatan manajemen, serta digitalisasi pengelolaan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Mengembangkan dakwah, pendidikan, dan pembinaan keagamaan \"},{\"type\":\"text\",\"text\":\"melalui penguatan kapasitas imam, khatib, guru ngaji, kader, remaja masjid, serta pengembangan kegiatan pendidikan dan literasi.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Meningkatkan kualitas sarana prasarana, kesehatan, dan lingkungan masjid \"},{\"type\":\"text\",\"text\":\"agar tercipta masjid yang layak, bersih, sehat, aman, nyaman, dan ramah bagi jamaah.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Mendorong pemberdayaan jamaah, perempuan, dan kemandirian ekonomi masjid \"},{\"type\":\"text\",\"text\":\"melalui pengembangan potensi masyarakat, keluarga, UMKM, dan unit usaha berbasis masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Membangun kemitraan dan kolaborasi pengembangan masjid \"},{\"type\":\"text\",\"text\":\"dengan struktur Nahdlatul Ulama, pemerintah, lembaga pendidikan, dunia usaha, komunitas, dan berbagai pemangku kepentingan.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Mewujudkan organisasi yang akuntabel, adaptif, dan berkelanjutan \"},{\"type\":\"text\",\"text\":\"melalui penguatan tata kerja, pengelolaan sumber daya, monitoring, evaluasi, serta pengembangan inovasi kelembagaan.\"}]}]}]}]}"
+        ],
+        "strategicGoalsJson": [
+          "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Pelaksanaan Misi tersebut diarahkan untuk mencapai 8 tujuan strategis:\"}]},{\"type\":\"orderedList\",\"content\":[{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terwujudnya kelembagaan LTMNU yang tertata dan terkoordinasi.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terbangunnya sistem pendataan, pemetaan, dan administrasi masjid yang akurat.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Meningkatnya kapasitas takmir dan profesionalisme pengelolaan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Berkembangnya dakwah, pendidikan, kaderisasi, dan moderasi beragama di lingkungan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Meningkatnya kualitas infrastruktur, kebersihan, kesehatan, dan keamanan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Menguatnya pemberdayaan jamaah, perempuan, keluarga, dan ekonomi berbasis masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terbangunnya jejaring kemitraan dan kolaborasi lintas sektor.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terwujudnya program pembinaan masjid yang terukur, terdokumentasi, dan berkelanjutan.\"}]}]}]}]}"
+        ],
+        "skNumber": "SK PCNU Kota Tangerang No. 014/PC.LTMNU/A.II/01/2025",
+        "skIssuedAt": "2025-01-15T00:00:00.000Z",
+        "secretariatAddress": "Jl. Irigasi Sipon, Kel. Cipondoh, Kec. Cipondoh, Kota Tangerang",
+        "mapsEmbedUrl": null,
+        "mapsExternalUrl": "https://maps.google.com/?q=PCNU+Kota+Tangerang",
+        "email": "sekretariat@ltmnukotatangerang.com",
+        "phone": "0852 1869 8609",
+        "whatsappNumber": "6285218698609",
+        "updatedAt": "2026-12-21T07:37:21.696Z"
+      }
+    ],
+    "boardMembers": [],
+    "organizationTimelines": [
+      {
+        "id": "cmxvk6c3z00005kvq7gpabkrv",
+        "yearLabel": "1926",
+        "title": "Masjid Sebagai Pusat Pergerakan",
+        "description": "Sejak awal berdirinya, Nahdlatul Ulama menjadikan masjid sebagai pusat dakwah, pengajian, pendidikan, dan konsolidasi umat.",
+        "sortOrder": 1,
+        "isActive": true,
+        "createdAt": "2026-12-20T08:02:46.610Z",
+        "updatedAt": "2026-12-20T08:02:46.610Z"
+      },
+      {
+        "id": "cmxvk6c4400015kvqilddjee8",
+        "yearLabel": "1971",
+        "title": "Pembentukan HTMI",
+        "description": "Didirikan di Surabaya dengan nama Hai'ah Ta'miril Masjid Indonesia (HTMI) sebagai lembaga yang menangani pengembangan dan pemberdayaan masjid.",
+        "sortOrder": 2,
+        "isActive": true,
+        "createdAt": "2026-12-20T08:02:46.610Z",
+        "updatedAt": "2026-12-20T08:02:46.610Z"
+      },
+      {
+        "id": "cmxvk6c4400025kvqtqubq6yx",
+        "yearLabel": "2004",
+        "title": "Perubahan Menjadi LTMI",
+        "description": "Melalui Muktamar NU ke-31 di Donohudan, Boyolali, nama HTMI berubah menjadi Lembaga Takmir Masjid Indonesia (LTMI).",
+        "sortOrder": 3,
+        "isActive": true,
+        "createdAt": "2026-12-20T08:02:46.610Z",
+        "updatedAt": "2026-12-20T08:02:46.610Z"
+      },
+      {
+        "id": "cmxvk6c4400035kvqwdgghc4i",
+        "yearLabel": "2010",
+        "title": "Perubahan Menjadi LTMNU",
+        "description": "Melalui Muktamar NU ke-32 di Makassar, nama lembaga ditetapkan menjadi Lembaga Takmir Masjid Nahdlatul Ulama (LTMNU).",
+        "sortOrder": 4,
+        "isActive": true,
+        "createdAt": "2026-12-20T08:02:46.610Z",
+        "updatedAt": "2026-12-20T08:02:46.610Z"
+      },
+      {
+        "id": "cmxvk6c4400045kvqbkktvo5j",
+        "yearLabel": "Kini",
+        "title": "Perkembangan Saat Ini",
+        "description": "LTMNU terus mengembangkan peran strategis dalam pembinaan takmir, pemetaan masjid, penguatan tata kelola, digitalisasi, dan pemberdayaan masjid sebagai pusat peradaban umat.",
+        "sortOrder": 5,
+        "isActive": true,
+        "createdAt": "2026-12-20T08:02:46.610Z",
+        "updatedAt": "2026-12-20T08:02:46.610Z"
+      }
+    ],
+    "priorityPrograms": [
+      {
+        "id": "cmxw01w4j0000pkvqz1a1ym4p",
+        "title": "Gerebek Masjid — Gerakan Bersih-bersih 100 Masjid Se-Kota Tangerang",
+        "slug": "gerebek-masjid-gerakan-bersih-bersih-100-masjid-se-kota-tangerang",
+        "summary": "Gerakan kolaboratif bersih-bersih 100 masjid yang tersebar di 13 kecamatan se-Kota Tangerang pada periode Januari–Februari 2027. Mengusung semangat \"Masjid Bersih, Ibadah Nyaman, Umat Berdaya — Satu Gerakan Kebaikan\" bersama pengurus PC LTMNU, takmir masjid, dan jamaah.",
+        "descriptionJson": null,
+        "status": "ONGOING",
+        "progressPercent": 0,
+        "targetDistrict": "Seluruh 13 Kecamatan",
+        "coverImageUrl": "https://pub-349012e0485f46bfa62f71959943e75b.r2.dev/takmir-digital/programs/882d783f-6369-44b5-b94c-b69878313db8.webp",
+        "coverImageAlt": "Gerebek Masjid — Gerakan Bersih-bersih 100 Masjid Se-Kota Tangerang",
+        "sortOrder": 1,
+        "isPublished": true,
+        "createdAt": "2026-12-20T15:27:13.124Z",
+        "updatedAt": "2026-12-20T15:27:13.124Z"
+      }
+    ],
+    "activitySchedules": [],
+    "siteSettings": [
+      {
+        "id": "default",
+        "siteName": "LTMNU Kota Tangerang",
+        "logoUrl": null,
+        "faviconUrl": null,
+        "whatsappNumber": "6285218698609",
+        "whatsappGreeting": "Assalamu'alaikum, saya ingin menghubungi Sekretariat PC LTMNU Kota Tangerang.",
+        "email": "sekretariat@ltmnukotatangerang.com",
+        "address": "Gedung PCNU Kota Tangerang, Jl. Jenderal Sudirman, Cikokol, Kec. Tangerang, Kota Tangerang, Banten 15117",
+        "socialLinksJson": {
+          "youtube": "https://youtube.com/@ltmnukotatangerang",
+          "facebook": "https://facebook.com/ltmnukotatangerang",
+          "instagram": "https://instagram.com/ltmnukotatangerang"
+        },
+        "ga4MeasurementId": null,
+        "gtmContainerId": null,
+        "seoDefaultTitle": "LTMNU Kota Tangerang — Portal Resmi Kemakmuran Masjid",
+        "seoDefaultDesc": "Portal resmi Lembaga Takmir Masjid Nahdlatul Ulama Kota Tangerang: program prioritas, crowdfunding kemakmuran masjid, transparansi keuangan, khutbah Jumat, dan berita dakwah.",
+        "updatedById": "cmxn6z6br0000vkvqv8m7qrqh",
+        "updatedAt": "2026-12-14T11:31:08.242Z"
+      }
+    ],
+    "takmirDigitalSections": [
+      {
+        "id": "default",
+        "title": "TakmirDigital",
+        "tagline": "Satu Platform, Terintegrasi untuk Kemajuan Masjid.",
+        "description": "Sudah saatnya pengelolaan masjid didukung oleh sistem informasi yang tertib, akurat, dan terintegrasi. TakmirDigital hadir sebagai ikhtiar transformasi digital untuk membantu pendataan, pemetaan, administrasi, pengelolaan program, hingga monitoring pengembangan masjid. Bukan sekadar mendata masjid, tetapi menjadikan data sebagai dasar pembinaan, pengambilan keputusan, dan pemberdayaan umat.",
+        "badgeTitle": "TakmirDigital",
+        "badgeSubtitle": "Platform Digital Pendataan Masjid",
+        "ctaLabel": "ISI DATA MASJID",
+        "ctaHref": "https://takmirdigital.ltmnukotatangerang.com",
+        "imageUrl": "https://pub-349012e0485f46bfa62f71959943e75b.r2.dev/takmir-digital/takmir-digital/7717046f-5308-409d-9ca5-f4509552a311.webp",
+        "imageAlt": "Ilustrasi dashboard platform TakmirDigital LTMNU Kota Tangerang",
+        "isPublished": true,
+        "updatedById": "60e36512-4518-415c-81b1-94466eaa8fbc",
+        "updatedAt": "2026-12-20T17:56:31.753Z"
+      }
+    ],
+    "cmsPages": [],
+    "cmsSections": [],
+    "cmsMedia": [],
+    "cmsContentRevisions": [],
+    "cmsLeads": [],
+    "cmsSiteSettings": [],
+    "articles": [],
+    "posts": [],
+    "galleryItems": [],
+    "contactSubmissions": [],
+    "crowdfundingCampaigns": [],
+    "campaigns": [],
+    "campaignItems": [],
+    "goodsClaims": [],
+    "donations": [],
+    "financialTransactions": [],
+    "financeLedgers": [],
+    "ziswafRecords": [],
+    "qurbanParticipants": [],
+    "masjidAssets": [],
+    "officerSchedules": [],
+    "facilityBookings": [],
+    "tenantSubscriptions": [],
+    "privateDocuments": [],
+    "auditLogs": [
+      {
+        "id": "cmxw06jqs0004pkvqnub3t57c",
+        "actorUserId": "60e36512-4518-415c-81b1-94466eaa8fbc",
+        "actorId": null,
+        "actorRole": "SUPER_ADMIN",
+        "masjidId": null,
+        "action": "DELETE",
+        "resource": "PriorityProgram",
+        "resourceId": "cmxw0395w0002pkvqh1og3ehc",
+        "entityType": "PriorityProgram",
+        "entityId": "cmxw0395w0002pkvqh1og3ehc",
+        "beforeSnapshot": {
+          "id": "cmxw0395w0002pkvqh1og3ehc",
+          "slug": "gerebek-masjid-gerakan-bersih-bersih-100-masjid-se-kota-tangerang-395u",
+          "title": "Gerebek Masjid - Gerakan Bersih-bersih 100 Masjid Se-Kota Tangerang",
+          "status": "ONGOING",
+          "summary": "Gerakan kolaboratif bersih-bersih 100 masjid yang tersebar di 13 kecamatan se-Kota Tangerang pada periode Januari–Februari 2027. Mengusung semangat \"Masjid Bersih, Ibadah Nyaman, Umat Berdaya — Satu Gerakan Kebaikan\" bersama pengurus PC LTMNU, takmir masjid, dan jamaah.",
+          "createdAt": "2026-12-20T15:28:16.676Z",
+          "sortOrder": 1,
+          "updatedAt": "2026-12-20T15:28:16.676Z",
+          "isPublished": true,
+          "coverImageAlt": "Poster Gerebek Masjid Gerakan Bersih-bersih 100 Masjid Se-Kota Tangerang LTMNU",
+          "coverImageUrl": "https://pub-349012e0485f46bfa62f71959943e75b.r2.dev/takmir-digital/programs/882d783f-6369-44b5-b94c-b69878313db8.webp",
+          "targetDistrict": "Seluruh 13 Kecamatan",
+          "descriptionJson": null,
+          "progressPercent": 20
+        },
+        "afterSnapshot": null,
+        "ipAddress": null,
+        "userAgent": null,
+        "metadata": null,
+        "createdAt": "2026-12-20T15:30:50.356Z"
+      },
+      {
+        "id": "cmxw4v4l90000vcvq67tiy8w8",
+        "actorUserId": "60e36512-4518-415c-81b1-94466eaa8fbc",
+        "actorId": null,
+        "actorRole": "SUPER_ADMIN",
+        "masjidId": null,
+        "action": "UPDATE",
+        "resource": "OrganizationProfile",
+        "resourceId": "default",
+        "entityType": "OrganizationProfile",
+        "entityId": "default",
+        "beforeSnapshot": {
+          "id": "default",
+          "name": "PC LTMNU Kota Tangerang",
+          "email": "sekretariat@ltmnukotatangerang.com",
+          "phone": "0852 1869 8609",
+          "vision": "{\"type\":\"doc\",\"content\":[{\"type\":\"blockquote\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"italic\"}],\"text\":\"“Terwujudnya ekosistem masjid Nahdlatul Ulama yang tertata, makmur, terawat, mandiri, inklusif dan berdaya sebagai pusat peribadatan, dakwah, pendidikan, pemberdayaan umat dan peradaban masyarakat.”\"}]}]}]}",
+          "tagline": "Lembaga Takmir Masjid Nahdlatul Ulama Kota Tangerang — Memakmurkan Masjid, Menyejahterakan Umat",
+          "skNumber": "SK PCNU Kota Tangerang No. 014/PC.LTMNU/A.II/01/2025",
+          "updatedAt": "2026-12-20T17:36:54.779Z",
+          "skIssuedAt": "2025-01-15T00:00:00.000Z",
+          "missionJson": [
+            "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Untuk mewujudkan visi tersebut, LTM NU Kota Tangerang menetapkan enam misi:\"}]},{\"type\":\"orderedList\",\"content\":[{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Memperkuat tata kelola kelembagaan dan administrasi masjid \"},{\"type\":\"text\",\"text\":\"melalui pendataan, pemetaan, standardisasi, penguatan manajemen, serta digitalisasi pengelolaan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Mengembangkan dakwah, pendidikan, dan pembinaan keagamaan \"},{\"type\":\"text\",\"text\":\"melalui penguatan kapasitas imam, khatib, guru ngaji, kader, remaja masjid, serta pengembangan kegiatan pendidikan dan literasi.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Meningkatkan kualitas sarana prasarana, kesehatan, dan lingkungan masjid \"},{\"type\":\"text\",\"text\":\"agar tercipta masjid yang layak, bersih, sehat, aman, nyaman, dan ramah bagi jamaah.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Mendorong pemberdayaan jamaah, perempuan, dan kemandirian ekonomi masjid \"},{\"type\":\"text\",\"text\":\"melalui pengembangan potensi masyarakat, keluarga, UMKM, dan unit usaha berbasis masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Membangun kemitraan dan kolaborasi pengembangan masjid \"},{\"type\":\"text\",\"text\":\"dengan struktur Nahdlatul Ulama, pemerintah, lembaga pendidikan, dunia usaha, komunitas, dan berbagai pemangku kepentingan.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Mewujudkan organisasi yang akuntabel, adaptif, dan berkelanjutan \"},{\"type\":\"text\",\"text\":\"melalui penguatan tata kerja, pengelolaan sumber daya, monitoring, evaluasi, serta pengembangan inovasi kelembagaan.\"}]}]}]}]}"
+          ],
+          "mapsEmbedUrl": null,
+          "whatsappNumber": "6285218698609",
+          "mapsExternalUrl": "https://maps.google.com/?q=PCNU+Kota+Tangerang",
+          "secretariatAddress": "Jl. Irigasi Sipon, Kel. Cipondoh, Kec. Cipondoh, Kota Tangerang",
+          "strategicGoalsJson": [
+            "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Pelaksanaan Misi tersebut diarahkan untuk mencapai 8 tujuan strategis:\"}]},{\"type\":\"orderedList\",\"content\":[{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terwujudnya kelembagaan LTMNU yang tertata dan terkoordinasi.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terbangunnya sistem pendataan, pemetaan, dan administrasi masjid yang akurat.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Meningkatnya kapasitas takmir dan profesionalisme pengelolaan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Berkembangnya dakwah, pendidikan, kaderisasi, dan moderasi beragama di lingkungan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Meningkatnya kualitas infrastruktur, kebersihan, kesehatan, dan keamanan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Menguatnya pemberdayaan jamaah, perempuan, keluarga, dan ekonomi berbasis masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terbangunnya jejaring kemitraan dan kolaborasi lintas sektor.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terwujudnya program pembinaan masjid yang terukur, terdokumentasi, dan berkelanjutan.\"}]}]}]}]}"
+          ]
+        },
+        "afterSnapshot": {
+          "id": "default",
+          "name": "PC LTMNU Kota Tangerang",
+          "email": "sekretariat@ltmnukotatangerang.com",
+          "phone": "0852 1869 8609",
+          "vision": "{\"type\":\"doc\",\"content\":[{\"type\":\"blockquote\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"italic\"}],\"text\":\"“Terwujudnya ekosistem masjid Nahdlatul Ulama yang tertata, makmur, terawat, mandiri, inklusif dan berdaya sebagai pusat peribadatan, dakwah, pendidikan, pemberdayaan umat dan peradaban masyarakat.”\"}]}]}]}",
+          "tagline": "Lembaga Takmir Masjid Nahdlatul Ulama Kota Tangerang — Memakmurkan Masjid, Menyejahterakan Umat",
+          "skNumber": "SK PCNU Kota Tangerang No. 014/PC.LTMNU/A.II/01/2025",
+          "updatedAt": "2026-12-20T17:41:55.539Z",
+          "skIssuedAt": "2025-01-15T00:00:00.000Z",
+          "missionJson": [
+            "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Untuk mewujudkan visi tersebut, LTM NU Kota Tangerang menetapkan enam misi:\"}]},{\"type\":\"orderedList\",\"content\":[{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Memperkuat tata kelola kelembagaan dan administrasi masjid \"},{\"type\":\"text\",\"text\":\"melalui pendataan, pemetaan, standardisasi, penguatan manajemen, serta digitalisasi pengelolaan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Mengembangkan dakwah, pendidikan, dan pembinaan keagamaan \"},{\"type\":\"text\",\"text\":\"melalui penguatan kapasitas imam, khatib, guru ngaji, kader, remaja masjid, serta pengembangan kegiatan pendidikan dan literasi.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Meningkatkan kualitas sarana prasarana, kesehatan, dan lingkungan masjid \"},{\"type\":\"text\",\"text\":\"agar tercipta masjid yang layak, bersih, sehat, aman, nyaman, dan ramah bagi jamaah.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Mendorong pemberdayaan jamaah, perempuan, dan kemandirian ekonomi masjid \"},{\"type\":\"text\",\"text\":\"melalui pengembangan potensi masyarakat, keluarga, UMKM, dan unit usaha berbasis masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Membangun kemitraan dan kolaborasi pengembangan masjid \"},{\"type\":\"text\",\"text\":\"dengan struktur Nahdlatul Ulama, pemerintah, lembaga pendidikan, dunia usaha, komunitas, dan berbagai pemangku kepentingan.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Mewujudkan organisasi yang akuntabel, adaptif, dan berkelanjutan \"},{\"type\":\"text\",\"text\":\"melalui penguatan tata kerja, pengelolaan sumber daya, monitoring, evaluasi, serta pengembangan inovasi kelembagaan.\"}]}]}]}]}"
+          ],
+          "mapsEmbedUrl": null,
+          "whatsappNumber": "6285218698609",
+          "mapsExternalUrl": "https://maps.google.com/?q=PCNU+Kota+Tangerang",
+          "secretariatAddress": "Jl. Irigasi Sipon, Kel. Cipondoh, Kec. Cipondoh, Kota Tangerang",
+          "strategicGoalsJson": [
+            "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Pelaksanaan Misi tersebut diarahkan untuk mencapai 8 tujuan strategis:\"}]},{\"type\":\"bulletList\",\"content\":[{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terwujudnya kelembagaan LTMNU yang tertata dan terkoordinasi.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terbangunnya sistem pendataan, pemetaan, dan administrasi masjid yang akurat.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Meningkatnya kapasitas takmir dan profesionalisme pengelolaan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Berkembangnya dakwah, pendidikan, kaderisasi, dan moderasi beragama di lingkungan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Meningkatnya kualitas infrastruktur, kebersihan, kesehatan, dan keamanan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Menguatnya pemberdayaan jamaah, perempuan, keluarga, dan ekonomi berbasis masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terbangunnya jejaring kemitraan dan kolaborasi lintas sektor.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terwujudnya program pembinaan masjid yang terukur, terdokumentasi, dan berkelanjutan.\"}]}]}]},{\"type\":\"paragraph\"}]}"
+          ]
+        },
+        "ipAddress": null,
+        "userAgent": null,
+        "metadata": null,
+        "createdAt": "2026-12-20T17:41:55.582Z"
+      },
+      {
+        "id": "cmxw5dwo50001vcvqqrf3bokl",
+        "actorUserId": "60e36512-4518-415c-81b1-94466eaa8fbc",
+        "actorId": null,
+        "actorRole": "SUPER_ADMIN",
+        "masjidId": null,
+        "action": "UPDATE",
+        "resource": "TakmirDigitalSection",
+        "resourceId": "default",
+        "entityType": "TakmirDigitalSection",
+        "entityId": "default",
+        "beforeSnapshot": {
+          "id": "default",
+          "title": "TakmirDigital",
+          "ctaHref": "https://takmirdigital.ltmnukotatangerang.com",
+          "tagline": "Satu Platform, Terintegrasi untuk Kemajuan Masjid.",
+          "ctaLabel": "ISI DATA MASJID",
+          "imageAlt": "Ilustrasi dashboard platform TakmirDigital LTMNU Kota Tangerang",
+          "imageUrl": null,
+          "updatedAt": "2026-12-20T17:36:54.865Z",
+          "badgeTitle": "TakmirDigital",
+          "description": "Sudah saatnya pengelolaan masjid didukung oleh sistem informasi yang tertib, akurat, dan terintegrasi. TakmirDigital hadir sebagai ikhtiar transformasi digital untuk membantu pendataan, pemetaan, administrasi, pengelolaan program, hingga monitoring pengembangan masjid. Bukan sekadar mendata masjid, tetapi menjadikan data sebagai dasar pembinaan, pengambilan keputusan, dan pemberdayaan umat.",
+          "isPublished": true,
+          "updatedById": null,
+          "badgeSubtitle": "Platform Digital Pendataan Masjid"
+        },
+        "afterSnapshot": {
+          "id": "default",
+          "title": "TakmirDigital",
+          "ctaHref": "https://takmirdigital.ltmnukotatangerang.com",
+          "tagline": "Satu Platform, Terintegrasi untuk Kemajuan Masjid.",
+          "ctaLabel": "ISI DATA MASJID",
+          "imageAlt": "Ilustrasi dashboard platform TakmirDigital LTMNU Kota Tangerang",
+          "imageUrl": "https://pub-349012e0485f46bfa62f71959943e75b.r2.dev/takmir-digital/takmir-digital/7717046f-5308-409d-9ca5-f4509552a311.webp",
+          "updatedAt": "2026-12-20T17:56:31.753Z",
+          "badgeTitle": "TakmirDigital",
+          "description": "Sudah saatnya pengelolaan masjid didukung oleh sistem informasi yang tertib, akurat, dan terintegrasi. TakmirDigital hadir sebagai ikhtiar transformasi digital untuk membantu pendataan, pemetaan, administrasi, pengelolaan program, hingga monitoring pengembangan masjid. Bukan sekadar mendata masjid, tetapi menjadikan data sebagai dasar pembinaan, pengambilan keputusan, dan pemberdayaan umat.",
+          "isPublished": true,
+          "updatedById": "60e36512-4518-415c-81b1-94466eaa8fbc",
+          "badgeSubtitle": "Platform Digital Pendataan Masjid"
+        },
+        "ipAddress": null,
+        "userAgent": null,
+        "metadata": null,
+        "createdAt": "2026-12-20T17:56:31.781Z"
+      },
+      {
+        "id": "cmxwymuom0000010fmifybnmj",
+        "actorUserId": "60e36512-4518-415c-81b1-94466eaa8fbc",
+        "actorId": null,
+        "actorRole": "SUPER_ADMIN",
+        "masjidId": null,
+        "action": "UPDATE",
+        "resource": "HeroSlide",
+        "resourceId": "hero-slide-1",
+        "entityType": "HeroSlide",
+        "entityId": "hero-slide-1",
+        "beforeSnapshot": {
+          "id": "hero-slide-1",
+          "title": "Penguatan Ekosistem Masjid NU di 13 Kecamatan Kota Tangerang",
+          "ctaHref": "/program/kegiatan",
+          "ctaLabel": "Lihat Program Prioritas",
+          "imageAlt": "Ilustrasi arsitektur masjid modern LTMNU Kota Tangerang",
+          "imageUrl": "/images/hero-masjid-illustration.jpg",
+          "isActive": true,
+          "subtitle": "Sinergi PC LTMNU bersama pengurus takmir dalam pendataan, pemetaan, standardisasi Idarah, Imarah, dan Riayah untuk memakmurkan masjid secara berkelanjutan.",
+          "createdAt": "2026-12-20T18:07:13.859Z",
+          "sortOrder": 1,
+          "updatedAt": "2026-12-20T18:07:13.859Z"
+        },
+        "afterSnapshot": {
+          "id": "hero-slide-1",
+          "title": "Penguatan Ekosistem Masjid NU di 13 Kecamatan Kota Tangerang",
+          "ctaHref": "/program/kegiatan",
+          "ctaLabel": "Lihat Program Prioritas",
+          "imageAlt": "Ilustrasi arsitektur masjid modern LTMNU Kota Tangerang",
+          "imageUrl": "/images/hero-masjid-illustration.jpg",
+          "isActive": true,
+          "subtitle": "Sinergi LTMNU bersama pengurus takmir dalam pendataan, pemetaan, standardisasi Idarah, Imarah, dan Riayah untuk memakmurkan masjid secara berkelanjutan.",
+          "createdAt": "2026-12-20T18:07:13.859Z",
+          "sortOrder": 1,
+          "updatedAt": "2026-12-21T07:35:17.907Z"
+        },
+        "ipAddress": null,
+        "userAgent": null,
+        "metadata": null,
+        "createdAt": "2026-12-21T07:35:17.975Z"
+      },
+      {
+        "id": "cmxwypi5v0001010f3b8mbnn6",
+        "actorUserId": "60e36512-4518-415c-81b1-94466eaa8fbc",
+        "actorId": null,
+        "actorRole": "SUPER_ADMIN",
+        "masjidId": null,
+        "action": "UPDATE",
+        "resource": "OrganizationProfile",
+        "resourceId": "default",
+        "entityType": "OrganizationProfile",
+        "entityId": "default",
+        "beforeSnapshot": {
+          "id": "default",
+          "name": "PC LTMNU Kota Tangerang",
+          "email": "sekretariat@ltmnukotatangerang.com",
+          "phone": "0852 1869 8609",
+          "vision": "{\"type\":\"doc\",\"content\":[{\"type\":\"blockquote\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"italic\"}],\"text\":\"“Terwujudnya ekosistem masjid Nahdlatul Ulama yang tertata, makmur, terawat, mandiri, inklusif dan berdaya sebagai pusat peribadatan, dakwah, pendidikan, pemberdayaan umat dan peradaban masyarakat.”\"}]}]}]}",
+          "tagline": "Lembaga Takmir Masjid Nahdlatul Ulama Kota Tangerang — Memakmurkan Masjid, Menyejahterakan Umat",
+          "skNumber": "SK PCNU Kota Tangerang No. 014/PC.LTMNU/A.II/01/2025",
+          "updatedAt": "2026-12-20T18:07:13.742Z",
+          "skIssuedAt": "2025-01-15T00:00:00.000Z",
+          "missionJson": [
+            "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Untuk mewujudkan visi tersebut, LTM NU Kota Tangerang menetapkan enam misi:\"}]},{\"type\":\"orderedList\",\"content\":[{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Memperkuat tata kelola kelembagaan dan administrasi masjid \"},{\"type\":\"text\",\"text\":\"melalui pendataan, pemetaan, standardisasi, penguatan manajemen, serta digitalisasi pengelolaan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Mengembangkan dakwah, pendidikan, dan pembinaan keagamaan \"},{\"type\":\"text\",\"text\":\"melalui penguatan kapasitas imam, khatib, guru ngaji, kader, remaja masjid, serta pengembangan kegiatan pendidikan dan literasi.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Meningkatkan kualitas sarana prasarana, kesehatan, dan lingkungan masjid \"},{\"type\":\"text\",\"text\":\"agar tercipta masjid yang layak, bersih, sehat, aman, nyaman, dan ramah bagi jamaah.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Mendorong pemberdayaan jamaah, perempuan, dan kemandirian ekonomi masjid \"},{\"type\":\"text\",\"text\":\"melalui pengembangan potensi masyarakat, keluarga, UMKM, dan unit usaha berbasis masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Membangun kemitraan dan kolaborasi pengembangan masjid \"},{\"type\":\"text\",\"text\":\"dengan struktur Nahdlatul Ulama, pemerintah, lembaga pendidikan, dunia usaha, komunitas, dan berbagai pemangku kepentingan.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Mewujudkan organisasi yang akuntabel, adaptif, dan berkelanjutan \"},{\"type\":\"text\",\"text\":\"melalui penguatan tata kerja, pengelolaan sumber daya, monitoring, evaluasi, serta pengembangan inovasi kelembagaan.\"}]}]}]}]}"
+          ],
+          "mapsEmbedUrl": null,
+          "whatsappNumber": "6285218698609",
+          "mapsExternalUrl": "https://maps.google.com/?q=PCNU+Kota+Tangerang",
+          "secretariatAddress": "Jl. Irigasi Sipon, Kel. Cipondoh, Kec. Cipondoh, Kota Tangerang",
+          "strategicGoalsJson": [
+            "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Pelaksanaan Misi tersebut diarahkan untuk mencapai 8 tujuan strategis:\"}]},{\"type\":\"orderedList\",\"content\":[{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terwujudnya kelembagaan LTMNU yang tertata dan terkoordinasi.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terbangunnya sistem pendataan, pemetaan, dan administrasi masjid yang akurat.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Meningkatnya kapasitas takmir dan profesionalisme pengelolaan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Berkembangnya dakwah, pendidikan, kaderisasi, dan moderasi beragama di lingkungan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Meningkatnya kualitas infrastruktur, kebersihan, kesehatan, dan keamanan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Menguatnya pemberdayaan jamaah, perempuan, keluarga, dan ekonomi berbasis masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terbangunnya jejaring kemitraan dan kolaborasi lintas sektor.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terwujudnya program pembinaan masjid yang terukur, terdokumentasi, dan berkelanjutan.\"}]}]}]}]}"
+          ]
+        },
+        "afterSnapshot": {
+          "id": "default",
+          "name": "LTMNU Kota Tangerang",
+          "email": "sekretariat@ltmnukotatangerang.com",
+          "phone": "0852 1869 8609",
+          "vision": "{\"type\":\"doc\",\"content\":[{\"type\":\"blockquote\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"italic\"}],\"text\":\"“Terwujudnya ekosistem masjid Nahdlatul Ulama yang tertata, makmur, terawat, mandiri, inklusif dan berdaya sebagai pusat peribadatan, dakwah, pendidikan, pemberdayaan umat dan peradaban masyarakat.”\"}]}]}]}",
+          "tagline": "Lembaga Takmir Masjid Nahdlatul Ulama Kota Tangerang — Memakmurkan Masjid, Menyejahterakan Umat",
+          "skNumber": "SK PCNU Kota Tangerang No. 014/PC.LTMNU/A.II/01/2025",
+          "updatedAt": "2026-12-21T07:37:21.696Z",
+          "skIssuedAt": "2025-01-15T00:00:00.000Z",
+          "missionJson": [
+            "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Untuk mewujudkan visi tersebut, LTM NU Kota Tangerang menetapkan enam misi:\"}]},{\"type\":\"orderedList\",\"content\":[{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Memperkuat tata kelola kelembagaan dan administrasi masjid \"},{\"type\":\"text\",\"text\":\"melalui pendataan, pemetaan, standardisasi, penguatan manajemen, serta digitalisasi pengelolaan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Mengembangkan dakwah, pendidikan, dan pembinaan keagamaan \"},{\"type\":\"text\",\"text\":\"melalui penguatan kapasitas imam, khatib, guru ngaji, kader, remaja masjid, serta pengembangan kegiatan pendidikan dan literasi.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Meningkatkan kualitas sarana prasarana, kesehatan, dan lingkungan masjid \"},{\"type\":\"text\",\"text\":\"agar tercipta masjid yang layak, bersih, sehat, aman, nyaman, dan ramah bagi jamaah.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Mendorong pemberdayaan jamaah, perempuan, dan kemandirian ekonomi masjid \"},{\"type\":\"text\",\"text\":\"melalui pengembangan potensi masyarakat, keluarga, UMKM, dan unit usaha berbasis masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Membangun kemitraan dan kolaborasi pengembangan masjid \"},{\"type\":\"text\",\"text\":\"dengan struktur Nahdlatul Ulama, pemerintah, lembaga pendidikan, dunia usaha, komunitas, dan berbagai pemangku kepentingan.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"marks\":[{\"type\":\"bold\"}],\"text\":\"Mewujudkan organisasi yang akuntabel, adaptif, dan berkelanjutan \"},{\"type\":\"text\",\"text\":\"melalui penguatan tata kerja, pengelolaan sumber daya, monitoring, evaluasi, serta pengembangan inovasi kelembagaan.\"}]}]}]}]}"
+          ],
+          "mapsEmbedUrl": null,
+          "whatsappNumber": "6285218698609",
+          "mapsExternalUrl": "https://maps.google.com/?q=PCNU+Kota+Tangerang",
+          "secretariatAddress": "Jl. Irigasi Sipon, Kel. Cipondoh, Kec. Cipondoh, Kota Tangerang",
+          "strategicGoalsJson": [
+            "{\"type\":\"doc\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Pelaksanaan Misi tersebut diarahkan untuk mencapai 8 tujuan strategis:\"}]},{\"type\":\"orderedList\",\"content\":[{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terwujudnya kelembagaan LTMNU yang tertata dan terkoordinasi.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terbangunnya sistem pendataan, pemetaan, dan administrasi masjid yang akurat.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Meningkatnya kapasitas takmir dan profesionalisme pengelolaan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Berkembangnya dakwah, pendidikan, kaderisasi, dan moderasi beragama di lingkungan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Meningkatnya kualitas infrastruktur, kebersihan, kesehatan, dan keamanan masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Menguatnya pemberdayaan jamaah, perempuan, keluarga, dan ekonomi berbasis masjid.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terbangunnya jejaring kemitraan dan kolaborasi lintas sektor.\"}]}]},{\"type\":\"listItem\",\"content\":[{\"type\":\"paragraph\",\"content\":[{\"type\":\"text\",\"text\":\"Terwujudnya program pembinaan masjid yang terukur, terdokumentasi, dan berkelanjutan.\"}]}]}]}]}"
+          ]
+        },
+        "ipAddress": null,
+        "userAgent": null,
+        "metadata": null,
+        "createdAt": "2026-12-21T07:37:21.715Z"
+      }
+    ]
+  }
+}
