@@ -1,17 +1,16 @@
 import type { MetadataRoute } from "next";
-import { env } from "@/core/config/env";
+
+const BASE_URL = "https://www.ltmnukotatangerang.com";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = env.APP_URL.replace(/\/+$/, "");
-
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/dashboard/", "/admin/", "/api/"],
+        disallow: ["/dashboard/", "/api/", "/login", "/admin/"],
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: `${BASE_URL}/sitemap.xml`,
   };
 }
