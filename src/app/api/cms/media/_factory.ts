@@ -10,6 +10,31 @@ import { S3StorageAdapter } from "@/modules/media/infrastructure/storage/S3Stora
 import { PrismaAuditLogger } from "@/security/auditLogger";
 
 function resolveMediaStorageAdapter(): MediaStoragePort {
+  const r2Endpoint =
+    env.R2_ENDPOINT ??
+    (env.R2_ACCOUNT_ID
+      ? `https://${env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`
+      : undefined);
+  const r2PublicBaseUrl =
+    env.R2_PUBLIC_URL ?? process.env.NEXT_PUBLIC_R2_PUBLIC_URL;
+
+  if (
+    r2Endpoint &&
+    env.R2_BUCKET_NAME &&
+    env.R2_ACCESS_KEY_ID &&
+    env.R2_SECRET_ACCESS_KEY &&
+    r2PublicBaseUrl
+  ) {
+    return new S3StorageAdapter({
+      endpoint: r2Endpoint,
+      region: "auto",
+      bucket: env.R2_BUCKET_NAME,
+      accessKeyId: env.R2_ACCESS_KEY_ID,
+      secretAccessKey: env.R2_SECRET_ACCESS_KEY,
+      publicBaseUrl: r2PublicBaseUrl,
+    });
+  }
+
   if (
     env.S3_ENDPOINT &&
     env.S3_BUCKET &&
@@ -25,6 +50,12 @@ function resolveMediaStorageAdapter(): MediaStoragePort {
       secretAccessKey: env.S3_SECRET_ACCESS_KEY,
       publicBaseUrl: env.S3_PUBLIC_BASE_URL,
     });
+  }
+
+  if (env.NODE_ENV === "production" && env.STORAGE_DRIVER !== "local") {
+    throw new Error(
+      "Konfigurasi Cloudflare R2 / S3 belum lengkap di produksi (wajib R2_ENDPOINT/R2_ACCOUNT_ID, R2_BUCKET_NAME, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, dan R2_PUBLIC_URL).",
+    );
   }
 
   return new LocalStorageAdapter(env.LOCAL_MEDIA_ROOT);
