@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag, updateTag } from "next/cache";
 import { CACHE_TAGS } from "@/core/constants/cache-tags";
 import { getCmsContainer } from "@/core/di/container";
 import { AuthError } from "@/core/errors/AuthError";
@@ -164,8 +164,13 @@ export async function updateOrganizationProfileAction(
       actorId: actor.id,
       actorRole: actor.role,
     });
-    revalidateTag(CACHE_TAGS.ORG_PROFILE, "max");
+    updateTag(CACHE_TAGS.ORG_PROFILE);
     revalidatePath("/dashboard/profil");
+    revalidatePath("/profil");
+    revalidatePath("/kontak");
+    revalidatePath("/");
+    revalidatePath("/id");
+    revalidatePath("/en");
     return { ok: true, message: "Profil Lembaga berhasil diperbarui." };
   } catch (error: unknown) {
     return {
@@ -215,8 +220,9 @@ export async function upsertBoardMemberAction(
       actorId: actor.id,
       actorRole: actor.role,
     });
-    revalidateTag(CACHE_TAGS.BOARD_MEMBERS, "max");
+    updateTag(CACHE_TAGS.BOARD_MEMBERS);
     revalidatePath("/dashboard/profil");
+    revalidatePath("/profil");
     return { ok: true, message: "Data pengurus berhasil disimpan." };
   } catch (error: unknown) {
     return {
@@ -244,8 +250,9 @@ export async function deleteBoardMemberAction(
     actorId: actor.id,
     actorRole: actor.role,
   });
-  revalidateTag(CACHE_TAGS.BOARD_MEMBERS, "max");
+  updateTag(CACHE_TAGS.BOARD_MEMBERS);
   revalidatePath("/dashboard/profil");
+  revalidatePath("/profil");
 }
 
 export async function upsertOrganizationTimelineAction(
