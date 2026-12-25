@@ -78,6 +78,7 @@ const envSchema = z.object({
     .default("sekretariat@ltmnukotatangerang.com"),
   PAYMENT_WEBHOOK_SECRET: z.string().optional(),
   QRIS_WEBHOOK_SECRET: z.string().optional(),
+  REDIS_URL: z.string().url().optional(),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;
@@ -182,6 +183,7 @@ export function parseEnv(
       "sekretariat@ltmnukotatangerang.com",
     PAYMENT_WEBHOOK_SECRET: emptyToUndefined(rawEnv.PAYMENT_WEBHOOK_SECRET),
     QRIS_WEBHOOK_SECRET: emptyToUndefined(rawEnv.QRIS_WEBHOOK_SECRET),
+    REDIS_URL: emptyToUndefined(rawEnv.REDIS_URL),
   });
 }
 
