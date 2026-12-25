@@ -16,12 +16,12 @@ import {
   Sparkles,
   Wallet,
 } from "lucide-react";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import type { ComponentType } from "react";
 import type { UserRole } from "@/modules/auth/domain/entities/UserEntity";
 import { logoutAction } from "@/modules/auth/presentation/actions/AuthActions";
 import { Button } from "@/shared-ui/components/Button";
-import { LtmnuLogo } from "@/shared-ui/components/Icons";
 
 interface AdminSidebarProps {
   readonly userEmail: string;
@@ -130,10 +130,18 @@ export function AdminSidebar({ userEmail, userRole }: AdminSidebarProps) {
   );
 
   return (
-    <aside className="flex w-full flex-col border-b border-slate-200 bg-ltmnu-950 text-emerald-50 lg:min-h-screen lg:w-64 lg:shrink-0 lg:border-r lg:border-b-0">
+    <aside className="flex w-full shrink-0 flex-col border-b border-slate-200 bg-ltmnu-950 text-emerald-50 lg:h-full lg:w-64 lg:overflow-y-auto lg:border-r lg:border-b-0">
       <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-0.5 shadow-xs">
-          <LtmnuLogo size={26} title="Logo CMS LTMNU Kota Tangerang" />
+          <Image
+            src="/web-app-manifest-192x192.png"
+            alt="Logo CMS LTMNU Kota Tangerang"
+            width={36}
+            height={36}
+            unoptimized
+            priority
+            className="h-9 w-9 object-contain"
+          />
         </div>
         <div className="min-w-0">
           <p className="truncate text-sm font-bold text-white">CMS LTMNU</p>
@@ -173,7 +181,7 @@ export function AdminSidebar({ userEmail, userRole }: AdminSidebarProps) {
         })}
       </nav>
 
-      <div className="border-t border-white/10 p-4">
+      <div className="mt-auto border-t border-white/10 p-4">
         <p className="truncate text-xs font-semibold text-white">{userEmail}</p>
         <p className="mt-0.5 text-[11px] font-medium uppercase tracking-wider text-amber-300">
           {userRole}

@@ -120,4 +120,32 @@ describe("proxy", () => {
       "https://ltmnukotatangerang.com/dashboard?error=forbidden",
     );
   });
+
+  it("should allow SUPER_ADMIN and delegate non-local SSO token on /dashboard/settings to requireAdminSession", async () => {
+    const superAdminToken = await tokenService.sign({
+      sub: "super-1",
+      email: "super@ltmnukotatangerang.com",
+      role: "SUPER_ADMIN",
+    });
+
+    const localSuperResponse = await proxy(
+      new NextRequest("https://ltmnukotatangerang.com/dashboard/settings", {
+        headers: {
+          cookie: `takmir_session=${superAdminToken}`,
+        },
+      }),
+    );
+    const ssoCookieResponse = await proxy(
+      new NextRequest("https://ltmnukotatangerang.com/dashboard/settings", {
+        headers: {
+          cookie: "takmir_session=upstream-sso-token-signed-by-takmir-digital",
+        },
+      }),
+    );
+
+    expect(localSuperResponse.status).toBe(200);
+    expect(localSuperResponse.headers.get("location")).toBeNull();
+    expect(ssoCookieResponse.status).toBe(200);
+    expect(ssoCookieResponse.headers.get("location")).toBeNull();
+  });
 });
