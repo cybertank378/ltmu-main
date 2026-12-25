@@ -7,8 +7,10 @@ export const metadata: Metadata = {
     "Portal resmi Lembaga Takmir Masjid Nahdlatul Ulama (LTMNU) Kota Tangerang — Direktori Masjid, Berita, Crowdfunding, dan Ekosistem Digital Masjid.",
   icons: {
     icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon0.svg", type: "image/svg+xml" },
+      { url: "/icon1.png", type: "image/png" },
       { url: "/icon.png", type: "image/png", sizes: "64x64" },
-      { url: "/images/logo-ltmnu.png", type: "image/png" },
     ],
     apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
   },

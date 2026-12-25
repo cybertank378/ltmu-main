@@ -1,12 +1,12 @@
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import { LogIn, Menu } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { type ReactNode, Suspense } from "react";
 import { getCachedSiteSettings } from "@/libs/publicCachedQueries";
 import { FloatingWhatsApp } from "@/sections/landing/atoms/FloatingWhatsApp";
 import { PublicFooter } from "@/sections/landing/organisms/PublicFooter";
 import { PublicNavbar } from "@/sections/landing/organisms/PublicNavbar";
-import { LtmnuLogo } from "@/shared-ui/components/Icons";
 
 interface PublicLayoutProps {
   readonly children: ReactNode;
@@ -18,7 +18,15 @@ function PublicNavbarFallback({ siteName }: { readonly siteName: string }) {
       <div className="mx-auto flex min-h-18 max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3 text-left">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white p-0.5 shadow-2xs">
-            <LtmnuLogo size={28} title="Logo LTMNU Kota Tangerang" />
+            <Image
+              src="/web-app-manifest-192x192.png"
+              alt="Logo LTMNU Kota Tangerang"
+              width={36}
+              height={36}
+              unoptimized
+              priority
+              className="h-9 w-9 object-contain"
+            />
           </span>
           <span className="min-w-0">
             <span className="block truncate text-sm font-bold tracking-tight text-slate-950">
