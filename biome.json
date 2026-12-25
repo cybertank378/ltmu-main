@@ -13,7 +13,8 @@
       "!.next",
       "!dist",
       "!build",
-      "!src/generated"
+      "!src/generated",
+      "!backups"
     ]
   },
   "formatter": {

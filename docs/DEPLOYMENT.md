@@ -36,8 +36,8 @@ Direktori `nginx/` dan `infra/` telah dihapus. Portal `ltmnu-portal-app` berjala
    - `saas-monitor` (`amir20/dozzle:latest`) pada `127.0.0.1:8080` untuk pemantauan log container secara real-time.
    - `saas-db-backup` (`prodrigestivill/postgres-backup-local:16`) pada `saas-db-network` yang mencadangkan seluruh cluster `saas-postgres` otomatis setiap hari (`@daily`) dengan retensi **7 hari, 4 minggu, 6 bulan** ke `./db-backups`.
 
-## 2. Konfigurasi `docker-compose.yml` Aplikasi (`ltmnu-portal-app`)
-Konfigurasi khusus `ltmu-main` yang terhubung ke `saas-network` dan `saas-db-network`:
+## 2. Konfigurasi `docker-compose-ltmu.yml` Aplikasi (`ltmnu-portal-app`)
+File compose aktif repositori adalah `docker-compose-ltmu.yml` dengan service `ltmnu-portal` (`ltmnu-portal-app`). Sesuai topologi **Dokploy VPS**, jaringan eksternal yang digunakan adalah **`dokploy-network`** dan **`saas-db-network`**:
 
 ```yaml
 services:
@@ -102,8 +102,8 @@ volumes:
   ltmnu_private_storage:
 
 networks:
-  saas-network:
-    name: saas-network
+  dokploy-network:
+    name: dokploy-network
     external: true
   saas-db-network:
     name: saas-db-network
@@ -192,16 +192,16 @@ docker exec -it saas-postgres psql -U saas_admin -d postgres -c "SELECT datname 
 ### Tahap 3: Build, Deploy & Migrasi `ltmnu-portal-app`
 ```bash
 # 1. Build & jalankan container aplikasi portal
-docker compose up -d --build
+docker compose -f docker-compose-ltmu.yml up -d --build
 
 # 2. Jalankan migrasi Prisma menggunakan DIRECT_URL (langsung ke saas-postgres, melewati PgBouncer)
-docker compose exec app sh -c 'DATABASE_URL="$DIRECT_URL" npx prisma migrate deploy'
+docker compose -f docker-compose-ltmu.yml exec ltmnu-portal sh -c 'DATABASE_URL="$DIRECT_URL" npx prisma migrate deploy'
 
 # 3. (Opsional, instalasi pertama) Seed master wilayah 13 kecamatan & 104 kelurahan
-docker compose exec app npm run prisma:seed
+docker compose -f docker-compose-ltmu.yml exec ltmnu-portal npm run prisma:seed
 
 # 4. Verifikasi healthcheck & redirect apex -> www
-docker compose exec app wget -qO- http://127.0.0.1:4000/api/health
+docker compose -f docker-compose-ltmu.yml exec ltmnu-portal wget -qO- http://127.0.0.1:4000/api/health
 curl -I https://ltmnukotatangerang.com
 ```
 
@@ -215,7 +215,7 @@ curl -I https://ltmnukotatangerang.com
 - [ ] `DATABASE_URL` menunjuk ke `saas-pgbouncer:5432` dan `DIRECT_URL` menunjuk ke `saas-postgres:5432` (`prisma.config.ts` mendukung `DIRECT_URL` untuk migrasi).
 - [ ] `JWT_SECRET`, `SESSION_SECRET`, `R2_ENDPOINT` (format URL valid), dan kredensial SMTP sudah benar serta bukan nilai default development.
 - [ ] `SSO_COOKIE_DOMAIN=".ltmnukotatangerang.com"` dan `SSO_COOKIE_SECURE=true` aktif di produksi.
-- [ ] `Dockerfile` (`PORT=4000`) dan `docker-compose.yml` (`saas-network`, `saas-db-network`, label Traefik `ltmnu-www` & `ltmnu-apex`) sudah selaras.
+- [ ] `Dockerfile` (`PORT=4000`) dan `docker-compose-ltmu.yml` (`dokploy-network`, `saas-db-network`, label Traefik `ltmnu-www` & `ltmnu-apex`) sudah selaras.
 - [ ] Cloudflare Tunnel (`saas-cloudflared-1` & `saas-cloudflared-2`) merutekan `ltmnukotatangerang.com` & `www.ltmnukotatangerang.com` ke `http://saas-traefik:80`.
 - [ ] Akses ke `https://ltmnukotatangerang.com` mengembalikan `301 Moved Permanently` ke `https://www.ltmnukotatangerang.com`.
 - [ ] Container `ltmnu-portal-app` berstatus `healthy` dan `/api/health` mengembalikan HTTP 200.
