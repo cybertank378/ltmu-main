@@ -21,6 +21,7 @@ services:
       - TAKMIR_API_BASE_URL=${TAKMIR_API_BASE_URL:-http://takmir-digital-app:4000/api}
       - DATABASE_URL=${DATABASE_URL}
       - DIRECT_URL=${DIRECT_URL}
+      - REDIS_URL=${REDIS_URL:-redis://:${REDIS_PASSWORD}@saas-redis:6379}
     volumes:
       - ltmnu_uploads:/app/storage/uploads
       - ltmnu_private_storage:/app/storage/private
