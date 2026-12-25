@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { isSafeRichTextHref } from "@/core/security/richText";
 import {
-  isSafeRichTextHref,
   parseRichTextDocument,
   type RichTextBlockNode,
   type RichTextInlineNode,

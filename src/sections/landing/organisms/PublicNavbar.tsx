@@ -49,7 +49,7 @@ export function PublicNavbar({ siteName }: PublicNavbarProps) {
           className="h-auto gap-3 px-0 text-left hover:bg-transparent"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white p-0.5 shadow-2xs">
-            <LtmnuLogo size={28} title="Logo PC LTMNU Kota Tangerang" />
+            <LtmnuLogo size={28} title="Logo LTMNU Kota Tangerang" />
           </span>
           <span className="min-w-0">
             <span className="block truncate text-sm font-bold tracking-tight text-slate-950">

@@ -8,7 +8,7 @@ import { EditorialPublicSection } from "@/sections/editorial/pages/EditorialPubl
 export const metadata: Metadata = {
   title: "Publikasi, Khutbah Jumat & Galeri | LTMNU Kota Tangerang",
   description:
-    "Berita dakwah, naskah Khutbah Jumat, dan galeri dokumentasi kegiatan PC LTMNU Kota Tangerang.",
+    "Berita dakwah, naskah Khutbah Jumat, dan galeri dokumentasi kegiatan LTMNU Kota Tangerang.",
 };
 
 export default async function PublikasiPage() {

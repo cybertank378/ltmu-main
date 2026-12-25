@@ -1,6 +1,6 @@
 import { BaseUseCase } from "@/core/base/BaseUseCase";
 import { Result, type ResultError } from "@/core/base/Result";
-import { verifyHmacSha256Signature } from "@/modules/crowdfunding/infrastructure/http/hmacWebhookVerifier";
+import { verifyHmacSha256Signature } from "@/security/hmacWebhookVerifier";
 import type { QrisWebhookInput } from "@/modules/finance/domain/dto/FinanceDTO";
 import type { FinanceRepository } from "@/modules/finance/domain/interfaces/FinanceRepository";
 import type { AuditLoggerPort } from "@/security/auditLogger";

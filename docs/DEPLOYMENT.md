@@ -62,18 +62,19 @@ services:
       - HOSTNAME=0.0.0.0
       - APP_URL=${APP_URL:-https://www.ltmnukotatangerang.com}
       - NEXT_PUBLIC_PORTAL_URL=${NEXT_PUBLIC_PORTAL_URL:-https://www.ltmnukotatangerang.com}
-      - TAKMIR_API_BASE_URL=${TAKMIR_API_BASE_URL:-http://takmir-digital:4000/api}
+      - TAKMIR_API_BASE_URL=${TAKMIR_API_BASE_URL:-http://takmir-digital-app:4000/api}
       - DATABASE_URL=${DATABASE_URL}
       - DIRECT_URL=${DIRECT_URL}
     volumes:
       - ltmnu_uploads:/app/storage/uploads
       - ltmnu_private_storage:/app/storage/private
+      - ./backups:/app/backups
     networks:
-      - saas-network
+      - dokploy-network # gunakan saas-network untuk stack lokal/self-hosted
       - saas-db-network
     labels:
       - "traefik.enable=true"
-      - "traefik.docker.network=saas-network"
+      - "traefik.docker.network=dokploy-network" # gunakan saas-network untuk stack lokal/self-hosted
 
       # 1. Router utama untuk www.ltmnukotatangerang.com
       - "traefik.http.routers.ltmnu-www.rule=Host(`www.ltmnukotatangerang.com`)"
@@ -109,11 +110,11 @@ networks:
     external: true
 ```
 
-> **Catatan `Dockerfile`:** Pastikan `ENV PORT=4000`, `EXPOSE 4000`, dan `HEALTHCHECK` pada `Dockerfile` diselaraskan ke port `4000` (saat ini masih `3000`) agar cocok dengan label `loadbalancer.server.port=4000`.
+> **Catatan `Dockerfile`:** `ENV PORT=4000`, `EXPOSE 4000`, dan `HEALTHCHECK` pada `Dockerfile` sudah diselaraskan ke port `4000` agar cocok dengan label `loadbalancer.server.port=4000`.
 > **Catatan Port Host:** `takmir-digital-app` sudah mengikat `127.0.0.1:4000:4000`, sehingga `ltmnu-portal-app` memakai `127.0.0.1:4001:4000` (atau hapus blok `ports` karena Traefik merutekan trafik secara internal lewat `saas-network`).
 
 ## 3. Daftar Environment Variables (Template `.env.example`)
-Repositori saat ini belum menyertakan file `.env.example`. Gunakan template berikut saat menyiapkan `.env` di server (jangan pernah meng-commit nilai kredensial asli ke Git):
+File `.env.example` sudah tersedia di root repositori. Gunakan template berikut saat menyiapkan `.env` di server (jangan pernah meng-commit nilai kredensial asli ke Git):
 
 ```env
 # --- Core & Database (via saas-db-network) ---

@@ -1,7 +1,7 @@
 # System Architecture (`ARCHITECTURE.md`)
 
 ## 1. Gambaran Umum Arsitektur
-Portal PC LTMNU Kota Tangerang mengadopsi **Hexagonal Architecture (Ports & Adapters)** yang diorganisasi secara modular per domain bisnis di dalam `src/modules/`.
+Portal LTMNU Kota Tangerang mengadopsi **Hexagonal Architecture (Ports & Adapters)** yang diorganisasi secara modular per domain bisnis di dalam `src/modules/`.
 
 ```text
 [Browser / Client / Subdomain Tenant]
@@ -51,13 +51,12 @@ Portal PC LTMNU Kota Tangerang mengadopsi **Hexagonal Architecture (Ports & Adap
 | **Organisasi & Publik** | `organization`, `program`, `contact` | Aktif dan terhubung penuh ke halaman publik & dashboard melalui Server Actions. |
 | **Crowdfunding** | `crowdfunding`, `donation` | **Tumpang-tindih sebagian:** `crowdfunding` (REST API + hibah barang) dan `donation` (Server Actions + kampanye donasi uang). |
 | **Keuangan** | `cashbook`, `finance` | **Tumpang-tindih:** `cashbook` digunakan oleh dashboard via Server Actions (`FinancialTransaction`), sedangkan `finance` digunakan oleh REST API multi-wallet (`FinanceLedger`). |
-| **Ekosistem Premium** | `ziswaf`, `qurban`, `inventory`, `operations` | Backend & unit test tersedia, namun sebagian besar belum memiliki halaman UI khusus di dashboard. |
+| **Ekosistem Premium** | `ziswaf`, `qurban`, `inventory`, `operations` | Sudah terintegrasi penuh di `/dashboard/premium` (4 tab: Inventaris Hibah, Booking Fasilitas, Kurban QR, Kalkulator ZISWAF) dan `/tv`. |
 
 ## 4. Multi-Tenant & Keamanan di `src/proxy.ts`
 Next.js 16 menggunakan `src/proxy.ts` sebagai titik masuk request:
 - **Tenant Resolution:** Mengekstrak subdomain dari `Host` / `X-Forwarded-Host` melalui `TenantResolver.ts` dan memvalidasi slug dengan `isValidTenantSubdomainSlug`. Jika tenant tidak valid/tidak aktif, diarahkan ke `/tenant-unavailable`.
-- **Dynamic CSP Nonce:** Menghasilkan nonce per-request pada mode produksi (`script-src 'self' 'nonce-<nonce>' 'strict-dynamic'`).
-- **Catatan Inkonsistensi:** `next.config.ts` juga mendefinisikan header CSP statis dengan `'unsafe-inline'`. Header CSP sebaiknya dikelola dari satu sumber tunggal agar tidak saling menimpa (lihat `docs/MEMORY.md`).
+- **Single-Source CSP:** Header `Content-Security-Policy` dikelola tunggal di `src/proxy.ts` (tidak lagi diduplikasi oleh CSP statis di `next.config.ts`).
 
 ## 5. Dependency Injection & Core Utilities (`src/core/` & `src/libs/`)
 - `src/core/di/container.ts` dan file `_factory.ts` di masing-masing route API menyusun dependensi antar repository, storage, mailer, dan use case.

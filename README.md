@@ -1,6 +1,6 @@
-# Portal PC LTMNU Kota Tangerang (`ltmnukotatangerang.com`)
+# Portal LTMNU Kota Tangerang (`ltmnukotatangerang.com`)
 
-Ekosistem digital terintegrasi untuk **Pengurus Cabang Lembaga Takmir Masjid Nahdlatul Ulama (PC LTMNU) Kota Tangerang** yang dibangun menggunakan **Next.js 16.5.1 (App Router)**, **React 19.3**, **TypeScript 5**, **Tailwind CSS 4**, dan **PostgreSQL + Prisma 7** dengan pola **Clean / Hexagonal Architecture (Ports & Adapters)**.
+Ekosistem digital terintegrasi untuk **Pengurus Cabang Lembaga Takmir Masjid Nahdlatul Ulama (LTMNU) Kota Tangerang** yang dibangun menggunakan **Next.js 16.5.1 (App Router)**, **React 19.3**, **TypeScript 5**, **Tailwind CSS 4**, dan **PostgreSQL + Prisma 7** dengan pola **Clean / Hexagonal Architecture (Ports & Adapters)**.
 
 ## Fitur Utama
 

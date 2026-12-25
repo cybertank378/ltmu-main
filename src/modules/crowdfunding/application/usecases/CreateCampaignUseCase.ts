@@ -5,7 +5,7 @@ import type {
   CreateCampaignInput,
 } from "@/modules/crowdfunding/domain/dto/CrowdfundingDTO";
 import type { CrowdfundingRepository } from "@/modules/crowdfunding/domain/interfaces/CrowdfundingRepository";
-import { slugifyTitle } from "@/modules/publications/domain/entities/PublicationEntity";
+import { slugifyTitle } from "@/core/utils/slug";
 import type { AuditLoggerPort } from "@/security/auditLogger";
 import type { AuthenticatedActor } from "@/security/Permissions";
 import { validateAuthorization } from "@/security/validateAuthorization";

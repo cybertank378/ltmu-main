@@ -21,7 +21,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { isSafeRichTextHref } from "@/modules/editorial/domain/value-objects/RichTextJson";
+import { isSafeRichTextHref } from "@/core/security/richText";
 import { MediaLibraryModal } from "@/sections/media/organisms/MediaLibraryModal";
 import { Button } from "@/shared-ui/components/Button";
 import TextField from "@/shared-ui/components/TextField";

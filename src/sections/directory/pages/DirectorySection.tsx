@@ -10,7 +10,7 @@ export function DirectorySection() {
           Direktori Masjid &amp; Mushola Kota Tangerang
         </h1>
         <p className="max-w-2xl text-sm text-slate-600">
-          Jelajahi data pemetaan masjid dan mushola binaan PC LTMNU Kota
+          Jelajahi data pemetaan masjid dan mushola binaan LTMNU Kota
           Tangerang serta unduh laporan direktori dalam format CSV.
         </p>
       </div>

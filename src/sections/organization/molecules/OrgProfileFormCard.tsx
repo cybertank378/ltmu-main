@@ -66,7 +66,7 @@ export function OrgProfileFormCard({ profile }: OrgProfileFormCardProps) {
               id="org-name"
               name="name"
               label="Nama Lembaga"
-              defaultValue={profile?.name ?? "PC LTMNU Kota Tangerang"}
+              defaultValue={profile?.name ?? "LTMNU Kota Tangerang"}
               required
             />
             <TextField

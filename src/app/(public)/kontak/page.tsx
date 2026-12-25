@@ -5,7 +5,7 @@ import { ContactPublicSection } from "@/sections/contact/pages/ContactPublicSect
 export const metadata: Metadata = {
   title: "Kontak & Pendaftaran Takmir | LTMNU Kota Tangerang",
   description:
-    "Hubungi Sekretariat PC LTMNU Kota Tangerang atau daftarkan takmir masjid Anda melalui formulir resmi.",
+    "Hubungi Sekretariat LTMNU Kota Tangerang atau daftarkan takmir masjid Anda melalui formulir resmi.",
 };
 
 export default async function KontakPage() {

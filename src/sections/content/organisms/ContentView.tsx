@@ -2,8 +2,8 @@
 
 import { Plus, RefreshCw, Search } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import type { ContentResponseDTO } from "@/modules/content/domain/dto/ContentResponseDTO";
-import { useContentApi } from "@/modules/content/presentation/hooks/useContentApi";
+import type { ContentResponseDTO } from "@/modules/cms/domain/dto/ContentResponseDTO";
+import { useContentApi } from "@/modules/cms/presentation/hooks/useContentApi";
 import { ContentDetailCard } from "@/sections/content/molecules/ContentDetailCard";
 import { ContentFormView } from "@/sections/content/molecules/ContentFormView";
 import { ContentHeroView } from "@/sections/content/molecules/ContentHeroView";

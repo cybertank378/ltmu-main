@@ -2,7 +2,7 @@
 
 import { BadgeCheck, Download, MapPin, Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import type { DirectoryEntryDTO } from "@/modules/publications/application/services/PublicPortalService";
+import type { DirectoryEntryDTO } from "@/modules/directory/application/services/PublicPortalService";
 import { usePublicationsApi } from "@/modules/publications/presentation/hooks/usePublicationsApi";
 import { Button } from "@/shared-ui/components/Button";
 import SelectField from "@/shared-ui/components/SelectField";
