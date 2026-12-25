@@ -16,14 +16,14 @@ function buildContentSecurityPolicy(): string {
   const directives = [
     "default-src 'self'",
     isProd
-      ? "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com"
-      : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com",
+      ? "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com"
+      : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.r2.dev https://*.amazonaws.com https://www.google-analytics.com",
     "font-src 'self' data:",
     isProd
-      ? "connect-src 'self' https://*.tile.openstreetmap.org https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://*.r2.dev https://*.amazonaws.com"
-      : "connect-src 'self' https://*.tile.openstreetmap.org https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://*.r2.dev https://*.amazonaws.com ws: wss:",
+      ? "connect-src 'self' https://*.tile.openstreetmap.org https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com https://*.r2.dev https://*.amazonaws.com"
+      : "connect-src 'self' https://*.tile.openstreetmap.org https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com https://*.r2.dev https://*.amazonaws.com ws: wss:",
     "frame-src 'self' https://www.google.com https://maps.google.com",
     "object-src 'none'",
     "frame-ancestors 'none'",
@@ -42,6 +42,11 @@ function applySecurityHeaders(
   response: NextResponse,
   cspHeader: string,
 ): NextResponse {
+  response.headers.delete("X-Powered-By");
+  response.headers.delete("X-Nextjs-Cache");
+  response.headers.delete("X-Nextjs-Prerender");
+  response.headers.delete("X-Nextjs-Stale-Time");
+  response.headers.delete("X-Nextjs-Postponed");
   response.headers.set("Content-Security-Policy", cspHeader);
   response.headers.set(
     "Strict-Transport-Security",

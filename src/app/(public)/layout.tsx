@@ -3,6 +3,7 @@ import { LogIn, Menu } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { type ReactNode, Suspense } from "react";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getCachedSiteSettings } from "@/libs/publicCachedQueries";
 import { FloatingWhatsApp } from "@/sections/landing/atoms/FloatingWhatsApp";
 import { PublicFooter } from "@/sections/landing/organisms/PublicFooter";
@@ -103,9 +104,22 @@ function PublicNavbarFallback({ siteName }: { readonly siteName: string }) {
 export default async function PublicLayout({ children }: PublicLayoutProps) {
   const setting = await getCachedSiteSettings();
   const siteName = setting?.siteName ?? "LTMNU Kota Tangerang";
+  const hasRootGa = Boolean(process.env.NEXT_PUBLIC_GA_ID?.trim());
+
+  const organizationSchema: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteName,
+    url: "https://www.ltmnukotatangerang.com",
+    logo: "https://www.ltmnukotatangerang.com/web-app-manifest-512x512.png",
+    description:
+      "Lembaga Takmir Masjid Nahdlatul Ulama (LTMNU) Kota Tangerang — Direktori Masjid, Program Kemakmuran, Crowdfunding, Transparansi Kas, dan Publikasi.",
+    ...(setting?.email ? { email: setting.email } : {}),
+  };
 
   return (
     <div className="flex min-h-screen flex-col bg-[#f8f9f6] text-slate-900">
+      <JsonLd data={organizationSchema} />
       <Suspense fallback={<PublicNavbarFallback siteName={siteName} />}>
         <PublicNavbar siteName={siteName} />
       </Suspense>
@@ -115,10 +129,12 @@ export default async function PublicLayout({ children }: PublicLayoutProps) {
         phoneNumber={setting?.whatsappNumber ?? "6281200001234"}
         greeting={setting?.whatsappGreeting}
       />
-      {setting?.ga4MeasurementId ? (
+      {!hasRootGa &&
+      process.env.NODE_ENV === "production" &&
+      setting?.ga4MeasurementId ? (
         <GoogleAnalytics gaId={setting.ga4MeasurementId} />
       ) : null}
-      {setting?.gtmContainerId ? (
+      {process.env.NODE_ENV === "production" && setting?.gtmContainerId ? (
         <GoogleTagManager gtmId={setting.gtmContainerId} />
       ) : null}
     </div>
