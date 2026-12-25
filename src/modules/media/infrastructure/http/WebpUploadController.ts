@@ -6,6 +6,7 @@ import { logger } from "@/libs/logger";
 import type { TokenService } from "@/modules/auth/domain/interfaces/TokenServiceInterfaces";
 import type { WebpUploadService } from "@/modules/media/application/services/WebpUploadService";
 import { ImageValidationError } from "@/modules/media/infrastructure/processors/WebpImageProcessor";
+import { getAdminSession } from "@/security/adminSession";
 import { mediaUploadRateLimiter } from "@/security/slidingWindowRateLimiter";
 
 const uploadMetaSchema = z.object({
@@ -34,17 +35,20 @@ export class WebpUploadController extends BaseController {
       );
     }
 
-    const session = await this.tokenService.verify(sessionToken);
-    if (!session) {
+    const localSession = await this.tokenService.verify(sessionToken);
+    const adminSession = localSession ? null : await getAdminSession();
+    const actorId = localSession?.sub ?? adminSession?.id ?? null;
+
+    if (!actorId) {
       return NextResponse.json(
         { error: "Sesi admin tidak valid atau kedaluwarsa." },
         { status: 401 },
       );
     }
 
-    const uploadQuota = mediaUploadRateLimiter.consume(`upload:${session.sub}`);
+    const uploadQuota = mediaUploadRateLimiter.consume(`upload:${actorId}`);
     if (!uploadQuota.allowed) {
-      logger.warn("media_upload_rate_limited", { actorId: session.sub });
+      logger.warn("media_upload_rate_limited", { actorId });
       return NextResponse.json(
         { error: "Batas unggah media tercapai. Coba lagi beberapa menit." },
         {
