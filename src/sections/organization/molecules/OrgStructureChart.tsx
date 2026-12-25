@@ -1,5 +1,6 @@
 "use client";
 
+import { PrimeReactProvider } from "primereact/config";
 import { OrganizationChart, type TreeNode } from "primereact/organizationchart";
 import type { BoardMemberRecord } from "@/modules/organization/domain/interfaces/BoardMemberInterfaces";
 
@@ -361,56 +362,58 @@ export function OrgStructureChart({
       {/* PrimeReact v11 OrganizationChart Canvas */}
       <div className="overflow-x-auto bg-gradient-to-b from-[#f4f7f2] to-white px-4 py-8">
         <div className="mx-auto flex min-w-max justify-center">
-          <OrganizationChart.Root
-            value={treeData}
-            pt={{
-              root: { className: "bg-transparent" },
-            }}
-          >
-            <OrganizationChart.Nodes
+          <PrimeReactProvider unstyled>
+            <OrganizationChart.Root
+              value={treeData}
               pt={{
-                root: {
-                  className: [
-                    "m-0 flex list-none flex-col items-center p-0",
-                    "[&>li]:pt-0 [&>li]:before:hidden [&>li]:after:hidden",
-                    "[&_ul]:relative [&_ul]:m-0 [&_ul]:flex [&_ul]:list-none [&_ul]:items-start [&_ul]:justify-center [&_ul]:p-0 [&_ul]:pt-6",
-                    "[&_ul]:before:absolute [&_ul]:before:top-0 [&_ul]:before:left-1/2 [&_ul]:before:h-6 [&_ul]:before:w-0.5 [&_ul]:before:-translate-x-1/2 [&_ul]:before:bg-[#0f5c3a] [&_ul]:before:content-['']",
-                  ].join(" "),
-                },
+                root: { className: "bg-transparent" },
               }}
             >
-              {({ node }) => (
-                <OrganizationChart.Node
-                  uKey={node.key ?? ""}
-                  pt={{
-                    root: {
-                      className: [
-                        "relative flex flex-col items-center px-2 pt-6 align-top",
-                        // Left horizontal arm connecting to previous sibling
-                        "before:absolute before:top-0 before:right-1/2 before:h-6 before:w-1/2 before:border-t-2 before:border-[#0f5c3a] before:content-['']",
-                        // Right horizontal arm + centered 2px vertical stem down to this node
-                        "after:absolute after:top-0 after:left-1/2 after:-ml-px after:h-6 after:w-1/2 after:border-t-2 after:border-l-2 after:border-[#0f5c3a] after:content-['']",
-                        // Trim outer horizontal edges on first/last sibling
-                        "first:before:border-t-0 last:after:border-t-0",
-                        // Only child draws only the centered vertical stem
-                        "only:before:hidden only:after:w-0 only:after:border-t-0",
-                      ].join(" "),
-                    },
-                  }}
-                >
-                  <OrganizationChart.Content
+              <OrganizationChart.Nodes
+                pt={{
+                  root: {
+                    className: [
+                      "m-0 flex list-none flex-col items-center p-0",
+                      "[&>li]:pt-0 [&>li]:before:hidden [&>li]:after:hidden",
+                      "[&_ul]:relative [&_ul]:m-0 [&_ul]:flex [&_ul]:list-none [&_ul]:items-start [&_ul]:justify-center [&_ul]:p-0 [&_ul]:pt-6",
+                      "[&_ul]:before:absolute [&_ul]:before:top-0 [&_ul]:before:left-1/2 [&_ul]:before:h-6 [&_ul]:before:w-0.5 [&_ul]:before:-translate-x-1/2 [&_ul]:before:bg-[#0f5c3a] [&_ul]:before:content-['']",
+                    ].join(" "),
+                  },
+                }}
+              >
+                {({ node }) => (
+                  <OrganizationChart.Node
+                    uKey={node.key ?? ""}
                     pt={{
                       root: {
-                        className: "relative z-10 inline-flex justify-center",
+                        className: [
+                          "relative flex flex-col items-center px-2 pt-6 align-top",
+                          // Left horizontal arm connecting to previous sibling
+                          "before:absolute before:top-0 before:right-1/2 before:h-6 before:w-1/2 before:border-t-2 before:border-[#0f5c3a] before:content-['']",
+                          // Right horizontal arm + centered 2px vertical stem down to this node
+                          "after:absolute after:top-0 after:left-1/2 after:-ml-px after:h-6 after:w-1/2 after:border-t-2 after:border-l-2 after:border-[#0f5c3a] after:content-['']",
+                          // Trim outer horizontal edges on first/last sibling
+                          "first:before:border-t-0 last:after:border-t-0",
+                          // Only child draws only the centered vertical stem
+                          "only:before:hidden only:after:w-0 only:after:border-t-0",
+                        ].join(" "),
                       },
                     }}
                   >
-                    {renderOrgNode(node)}
-                  </OrganizationChart.Content>
-                </OrganizationChart.Node>
-              )}
-            </OrganizationChart.Nodes>
-          </OrganizationChart.Root>
+                    <OrganizationChart.Content
+                      pt={{
+                        root: {
+                          className: "relative z-10 inline-flex justify-center",
+                        },
+                      }}
+                    >
+                      {renderOrgNode(node)}
+                    </OrganizationChart.Content>
+                  </OrganizationChart.Node>
+                )}
+              </OrganizationChart.Nodes>
+            </OrganizationChart.Root>
+          </PrimeReactProvider>
         </div>
       </div>
 
