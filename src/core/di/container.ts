@@ -120,7 +120,9 @@ let cachedCmsContainer: CmsContainer | null = null;
 function createStorageService(): StorageService {
   const fileStorage = createFileStorageService(process.env);
   if (fileStorage instanceof CloudflareR2StorageService) {
-    return new WebpCloudflareR2Adapter(fileStorage, env.R2_PUBLIC_URL);
+    const publicBaseUrl =
+      env.R2_PUBLIC_URL ?? process.env.NEXT_PUBLIC_R2_PUBLIC_URL;
+    return new WebpCloudflareR2Adapter(fileStorage, publicBaseUrl);
   }
 
   if (
@@ -139,6 +141,13 @@ function createStorageService(): StorageService {
       publicUrl: env.S3_PUBLIC_URL,
     });
   }
+
+  if (env.NODE_ENV === "production" && env.STORAGE_DRIVER === "r2") {
+    throw new Error(
+      "STORAGE_DRIVER=r2 di produksi gagal menginisialisasi CloudflareR2StorageService. Periksa variabel R2_* di Environment Variables.",
+    );
+  }
+
   return new LocalStorageAdapter();
 }
 
