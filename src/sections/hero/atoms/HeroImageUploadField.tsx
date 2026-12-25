@@ -2,13 +2,9 @@
 
 import { Camera, CheckCircle2, Image as ImageIcon, X } from "lucide-react";
 import { type ChangeEvent, useRef, useState } from "react";
+import { useMediaApi } from "@/modules/media/presentation/hooks/useMediaApi";
 import { Button } from "@/shared-ui/components/Button";
 import TextField from "@/shared-ui/components/TextField";
-
-interface UploadApiResponse {
-  readonly url?: string;
-  readonly error?: string;
-}
 
 export interface HeroImageUploadFieldProps {
   readonly imageUrl: string;
@@ -30,6 +26,7 @@ export function HeroImageUploadField({
   onChangeImageUrl,
   onSuggestImageAlt,
 }: HeroImageUploadFieldProps) {
+  const { uploadImage } = useMediaApi();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -46,26 +43,16 @@ export function HeroImageUploadField({
     setIsUploading(true);
 
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("folder", "hero");
-
-      const response = await fetch("/api/upload", {
-        method: "POST",
-        credentials: "include",
-        body: formData,
+      const result = await uploadImage({
+        file,
+        folder: "hero",
       });
-
-      const body = (await response.json()) as UploadApiResponse;
-      if (!response.ok || !body.url) {
-        setUploadError(
-          body.error ??
-            "Gagal mengunggah gambar. Pastikan format JPG atau PNG (maks. 5 MB).",
-        );
+      if (!result.ok) {
+        setUploadError(result.error);
         return;
       }
 
-      onChangeImageUrl(body.url);
+      onChangeImageUrl(result.url);
       setUploadSuccess(true);
 
       if (!imageAlt.trim()) {
@@ -74,10 +61,6 @@ export function HeroImageUploadField({
           onSuggestImageAlt(suggested);
         }
       }
-    } catch {
-      setUploadError(
-        "Koneksi terputus saat mengunggah gambar. Silakan coba lagi.",
-      );
     } finally {
       setIsUploading(false);
       if (fileInputRef.current) {
