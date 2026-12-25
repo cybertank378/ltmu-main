@@ -38,7 +38,7 @@ interface OrgTreeNode extends TreeNode {
   readonly children?: OrgTreeNode[];
 }
 
-const MIN_ZOOM = 0.5;
+const MIN_ZOOM = 0.4;
 const MAX_ZOOM = 1.5;
 const ZOOM_STEP = 0.1;
 
