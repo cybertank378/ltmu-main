@@ -64,6 +64,7 @@ export function FinanceManager({ summary, transactions }: FinanceManagerProps) {
 
       const response = await fetch("/api/upload", {
         method: "POST",
+        credentials: "include",
         body: formData,
       });
 

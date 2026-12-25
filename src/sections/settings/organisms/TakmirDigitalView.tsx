@@ -44,6 +44,7 @@ export function TakmirDigitalView({ section }: TakmirDigitalViewProps) {
     try {
       const response = await fetch("/api/upload", {
         method: "POST",
+        credentials: "include",
         body,
       });
       onProgress(80);
