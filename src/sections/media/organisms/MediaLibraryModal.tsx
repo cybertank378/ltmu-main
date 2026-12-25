@@ -39,7 +39,9 @@ export function MediaLibraryModal({
     let active = true;
     async function loadExistingMedia() {
       try {
-        const res = await fetch("/api/cms/media?limit=30");
+        const res = await fetch("/api/cms/media?limit=30", {
+          credentials: "include",
+        });
         if (!res.ok) {
           return;
         }
@@ -104,7 +106,11 @@ export function MediaLibraryModal({
       fd.append("file", file);
       fd.append("folder", folder);
 
-      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        credentials: "include",
+        body: fd,
+      });
       const data = (await res.json()) as {
         url?: string;
         error?: string;
