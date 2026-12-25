@@ -2,12 +2,14 @@ import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { BaseController } from "@/core/base/BaseController";
 import { createCsvDownloadHeaders } from "@/core/utils/CsvExportAdapter";
+import { getOrSetFastCache } from "@/libs/fastCache";
 import {
   exportPublicDirectoryCsv,
   getPublicDashboardSummary,
   listPublicDirectory,
 } from "@/modules/directory/application/services/PublicPortalService";
 import { TakmirPublicPortalAdapter } from "@/modules/directory/infrastructure/http/TakmirPublicPortalAdapter";
+import { extractClientIp, publicApiRateLimiters } from "@/security/rateLimiter";
 
 const directoryQuerySchema = z.object({
   page: z.coerce.number().int().positive().optional(),
@@ -35,11 +37,13 @@ export class PublicPortalQueryService {
   }
 
   public async getDashboardSummary() {
-    const remote = await this.takmirAdapter.getDashboardSummary();
-    if (remote) {
-      return remote;
-    }
-    return getPublicDashboardSummary();
+    return getOrSetFastCache("public:dashboard:summary", 60, async () => {
+      const remote = await this.takmirAdapter.getDashboardSummary();
+      if (remote) {
+        return remote;
+      }
+      return getPublicDashboardSummary();
+    });
   }
 
   public async listDirectory(filter: z.infer<typeof directoryQuerySchema>) {
@@ -67,7 +71,27 @@ export class PublicPortalController extends BaseController {
     this.service = service;
   }
 
-  public async dashboard(): Promise<NextResponse> {
+  public async dashboard(request?: NextRequest): Promise<NextResponse> {
+    if (request) {
+      const ip = extractClientIp(request.headers);
+      const quota = publicApiRateLimiters.dashboard.consume(ip);
+      if (!quota.allowed) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: {
+              code: "RATE_LIMITED",
+              message: "Terlalu banyak permintaan. Silakan coba lagi nanti.",
+            },
+          },
+          {
+            status: 429,
+            headers: { "Retry-After": String(quota.retryAfterSeconds) },
+          },
+        );
+      }
+    }
+
     try {
       const summary = await this.service.getDashboardSummary();
       return this.ok(summary);
@@ -79,6 +103,24 @@ export class PublicPortalController extends BaseController {
   }
 
   public async directory(request: NextRequest): Promise<NextResponse> {
+    const ip = extractClientIp(request.headers);
+    const quota = publicApiRateLimiters.directory.consume(ip);
+    if (!quota.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: {
+            code: "RATE_LIMITED",
+            message: "Terlalu banyak permintaan direktori.",
+          },
+        },
+        {
+          status: 429,
+          headers: { "Retry-After": String(quota.retryAfterSeconds) },
+        },
+      );
+    }
+
     const params = Object.fromEntries(request.nextUrl.searchParams.entries());
     const parsed = directoryQuerySchema.safeParse(params);
     if (!parsed.success) {
@@ -96,6 +138,24 @@ export class PublicPortalController extends BaseController {
   }
 
   public async exportCsv(request: NextRequest): Promise<NextResponse> {
+    const ip = extractClientIp(request.headers);
+    const quota = publicApiRateLimiters.exportCsv.consume(ip);
+    if (!quota.allowed) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: {
+            code: "RATE_LIMITED",
+            message: "Batas ekspor CSV tercapai. Tunggu sebentar.",
+          },
+        },
+        {
+          status: 429,
+          headers: { "Retry-After": String(quota.retryAfterSeconds) },
+        },
+      );
+    }
+
     const params = Object.fromEntries(request.nextUrl.searchParams.entries());
     const parsed = exportQuerySchema.safeParse(params);
     if (!parsed.success) {

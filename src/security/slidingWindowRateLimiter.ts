@@ -10,8 +10,15 @@ export interface RateLimiterStore {
   delete(key: string): void;
 }
 
+const DEFAULT_MAX_BUCKETS = 10_000;
+
 class InMemoryRateLimiterStore implements RateLimiterStore {
   private readonly buckets = new Map<string, number[]>();
+  private readonly maxBuckets: number;
+
+  public constructor(maxBuckets = DEFAULT_MAX_BUCKETS) {
+    this.maxBuckets = Math.max(1, maxBuckets);
+  }
 
   public getTimestamps(key: string): number[] {
     return this.buckets.get(key) ?? [];
@@ -21,6 +28,12 @@ class InMemoryRateLimiterStore implements RateLimiterStore {
     if (timestamps.length === 0) {
       this.buckets.delete(key);
       return;
+    }
+    if (!this.buckets.has(key) && this.buckets.size >= this.maxBuckets) {
+      const oldestKey = this.buckets.keys().next().value;
+      if (oldestKey !== undefined) {
+        this.buckets.delete(oldestKey);
+      }
     }
     this.buckets.set(key, timestamps);
   }
