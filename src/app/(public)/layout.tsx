@@ -18,7 +18,7 @@ function PublicNavbarFallback({ siteName }: { readonly siteName: string }) {
       <div className="mx-auto flex min-h-18 max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3 text-left">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white p-0.5 shadow-2xs">
-            <LtmnuLogo size={28} title="Logo PC LTMNU Kota Tangerang" />
+            <LtmnuLogo size={28} title="Logo LTMNU Kota Tangerang" />
           </span>
           <span className="min-w-0">
             <span className="block truncate text-sm font-bold tracking-tight text-slate-950">

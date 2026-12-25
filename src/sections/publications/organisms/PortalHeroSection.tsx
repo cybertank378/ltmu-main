@@ -2,7 +2,7 @@
 
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
-import type { PublicDashboardSummaryDTO } from "@/modules/publications/application/services/PublicPortalService";
+import type { PublicDashboardSummaryDTO } from "@/modules/directory/application/services/PublicPortalService";
 import { Button } from "@/shared-ui/components/Button";
 
 interface PortalHeroSectionProps {
@@ -22,7 +22,7 @@ export function PortalHeroSection({ summary }: PortalHeroSectionProps) {
         <div className="space-y-6 lg:col-span-7">
           <div className="inline-flex items-center gap-2 rounded-md border border-ltmnu-800/20 bg-ltmnu-50 px-3 py-1.5 text-xs font-semibold text-ltmnu-900">
             <ShieldCheck size={15} aria-hidden="true" />
-            <span>Portal Resmi PC LTMNU Kota Tangerang</span>
+            <span>Portal Resmi LTMNU Kota Tangerang</span>
           </div>
 
           <h1

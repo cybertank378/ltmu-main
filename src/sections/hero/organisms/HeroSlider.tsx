@@ -28,7 +28,7 @@ interface RenderSlide {
 
 const SLIDE_META = [
   {
-    badge: "PC LTMNU Kota Tangerang • 13 Kecamatan & 104 Kelurahan",
+    badge: "LTMNU Kota Tangerang • 13 Kecamatan & 104 Kelurahan",
     captionTitle: "Idarah • Imarah • Riayah",
     captionSubtitle: "Sinergi Kemakmuran Masjid Kota Tangerang",
     fallbackImage: "/images/hero-masjid-illustration.jpg",
@@ -55,7 +55,7 @@ const FALLBACK_SLIDES: readonly RenderSlide[] = [
     captionSubtitle: SLIDE_META[0].captionSubtitle,
     title: "Penguatan Ekosistem Masjid NU di 13 Kecamatan Kota Tangerang",
     subtitle:
-      "Sinergi PC LTMNU bersama pengurus takmir dalam pendataan, pemetaan, standardisasi Idarah, Imarah, dan Riayah untuk memakmurkan masjid secara berkelanjutan.",
+      "Sinergi LTMNU bersama pengurus takmir dalam pendataan, pemetaan, standardisasi Idarah, Imarah, dan Riayah untuk memakmurkan masjid secara berkelanjutan.",
     imageUrl: SLIDE_META[0].fallbackImage,
     imageAlt: "Ilustrasi arsitektur masjid modern LTMNU Kota Tangerang",
     ctaLabel: "Lihat Program Prioritas",

@@ -38,7 +38,7 @@ export function buildOrgChartMermaid(
   members: readonly OrgChartMemberInput[],
 ): { readonly definition: string; readonly isPlaceholder: boolean } {
   const safeOrgName =
-    sanitizeMermaidLabel(organizationName) || "PC LTMNU Kota Tangerang";
+    sanitizeMermaidLabel(organizationName) || "LTMNU Kota Tangerang";
   const activeMembers = [...members]
     .filter((m) => m.isActive)
     .sort((a, b) => a.sortOrder - b.sortOrder);

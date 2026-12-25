@@ -1,4 +1,7 @@
 import { z } from "zod";
+import { isSafeRichTextHref } from "@/core/security/richText";
+
+export { isSafeRichTextHref };
 
 export const richTextMarkSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("bold") }),
@@ -136,19 +139,6 @@ export const richTextDocumentSchema: z.ZodType<RichTextDocument> = z.object({
   type: z.literal("doc"),
   content: z.array(blockNodeSchema).optional(),
 });
-
-export function isSafeRichTextHref(href: string): boolean {
-  const trimmed = href.trim();
-  if (trimmed.startsWith("/")) {
-    return !trimmed.startsWith("//");
-  }
-  try {
-    const parsed = new URL(trimmed);
-    return parsed.protocol === "https:" || parsed.protocol === "mailto:";
-  } catch {
-    return false;
-  }
-}
 
 function sanitizeInlineNodes(
   nodes: readonly RichTextInlineNode[] | undefined,

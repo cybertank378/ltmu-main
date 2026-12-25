@@ -72,7 +72,7 @@ describe("SavePostUseCase", () => {
     const savedPost: PostRecord = {
       id: "post-1",
       type: "NEWS",
-      title: "Raker PC LTMNU Kota Tangerang 2026",
+      title: "Raker LTMNU Kota Tangerang 2026",
       slug: "raker-pc-ltmnu-kota-tangerang-2026",
       excerpt: "Rapat kerja penguatan digitalisasi masjid di 13 kecamatan.",
       contentJson: sampleContent,
@@ -97,7 +97,7 @@ describe("SavePostUseCase", () => {
     // Act
     const result = await useCase.execute({
       type: "NEWS",
-      title: "Raker PC LTMNU Kota Tangerang 2026",
+      title: "Raker LTMNU Kota Tangerang 2026",
       excerpt: "Rapat kerja penguatan digitalisasi masjid di 13 kecamatan.",
       contentJson: sampleContent,
       status: "PUBLISHED",

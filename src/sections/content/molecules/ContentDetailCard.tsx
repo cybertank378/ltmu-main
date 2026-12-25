@@ -1,4 +1,4 @@
-import type { ContentResponseDTO } from "@/modules/content/domain/dto/ContentResponseDTO";
+import type { ContentResponseDTO } from "@/modules/cms/domain/dto/ContentResponseDTO";
 import { ContentDetailField } from "@/sections/content/atoms/ContentDetailField";
 
 interface ContentDetailCardProps {

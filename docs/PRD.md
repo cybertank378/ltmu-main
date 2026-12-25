@@ -1,16 +1,16 @@
 # Product Requirements Document (PRD)
-## Portal PC LTMNU Kota Tangerang (`ltmnukotatangerang.com`)
+## Portal LTMNU Kota Tangerang (`ltmnukotatangerang.com`)
 
 ## 1. Latar Belakang & Visi Produk
-PC LTMNU Kota Tangerang membutuhkan portal digital terpusat yang menggabungkan fungsi **profil organisasi**, **CMS publikasi & direktori masjid**, **crowdfunding hibrida (uang & hibah barang)**, **transparansi keuangan**, serta **ekosistem multi-tenant berbasis wildcard subdomain (`[slug-masjid].ltmnukotatangerang.com`)** bagi takmir masjid dan mushola di 13 kecamatan dan 104 kelurahan Kota Tangerang.
+LTMNU Kota Tangerang membutuhkan portal digital terpusat yang menggabungkan fungsi **profil organisasi**, **CMS publikasi & direktori masjid**, **crowdfunding hibrida (uang & hibah barang)**, **transparansi keuangan**, serta **ekosistem multi-tenant berbasis wildcard subdomain (`[slug-masjid].ltmnukotatangerang.com`)** bagi takmir masjid dan mushola di 13 kecamatan dan 104 kelurahan Kota Tangerang.
 
 ## 2. Target Pengguna & Peran (RBAC)
 Sistem otorisasi dashboard (RBAC) disederhanakan menjadi **dua peran utama saja**:
 
 | Peran | Deskripsi | Ruang Lingkup Akses |
 | :--- | :--- | :--- |
-| **SUPERADMIN** | Pengurus inti / administrator sistem tertinggi PC LTMNU | Akses penuh lintas seluruh modul, manajemen akun & hak akses, pengaturan situs, transparansi keuangan, audit log & rollback |
-| **ADMIN LTMNU** | Administrator operasional, konten & program PC LTMNU | Manajemen CMS (hero, profil, timeline, publikasi, galeri), direktori masjid, program & jadwal kegiatan, kotak masuk, verifikasi donasi & moderasi klaim hibah, serta pencatatan kas |
+| **SUPERADMIN** | Pengurus inti / administrator sistem tertinggi LTMNU | Akses penuh lintas seluruh modul, manajemen akun & hak akses, pengaturan situs, transparansi keuangan, audit log & rollback |
+| **ADMIN LTMNU** | Administrator operasional, konten & program LTMNU | Manajemen CMS (hero, profil, timeline, publikasi, galeri), direktori masjid, program & jadwal kegiatan, kotak masuk, verifikasi donasi & moderasi klaim hibah, serta pencatatan kas |
 
 ## 3. Kebutuhan Fungsional Utama
 
@@ -18,7 +18,7 @@ Sistem otorisasi dashboard (RBAC) disederhanakan menjadi **dua peran utama saja*
 - Proxy server-to-server melalui `/api/auth/*` ke `takmirdigital.ltmnukotatangerang.com/api/*` tanpa mengubah kode API Takmir Digital.
 - Penyimpanan token pada cookie `HttpOnly; Secure; SameSite=Lax` dengan `Domain=.ltmnukotatangerang.com`.
 - Dukungan login lokal admin (Argon2id + JWT `jose`) yang tersinkronisasi dengan sesi SSO melalui `src/security/adminSession.ts`.
-- Halaman UI yang dibutuhkan: `/login` (sudah tersedia), serta `/register`, `/verify-email`, `/forgot-password`, `/reset-password`, dan `/change-password` (masih perlu dilengkapi di UI).
+- Halaman UI yang disediakan: `/login` (SSO). Seluruh siklus akun lainnya (`/register`, `/verify-email`, `/forgot-password`, `/reset-password`, dan `/change-password`) dipusatkan di **Takmir Digital** (`takmirdigital.ltmnukotatangerang.com`).
 
 ### FR-02: CMS & Profil Organisasi
 - Manajemen Hero Slider, Profil Organisasi (Visi, Misi, Sejarah), Struktur Pengurus (dengan diagram Mermaid), Timeline Organisasi, dan Pengaturan Situs.

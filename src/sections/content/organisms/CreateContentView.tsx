@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useContentApi } from "@/modules/content/presentation/hooks/useContentApi";
+import { useContentApi } from "@/modules/cms/presentation/hooks/useContentApi";
 import { ContentFormView } from "@/sections/content/molecules/ContentFormView";
 
 export function CreateContentView() {

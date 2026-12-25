@@ -27,7 +27,7 @@ const DISTRICT_OPTIONS = KOTA_TANGERANG_DISTRICTS.map((d) => ({
 
 const FAQ_ITEMS = [
   {
-    q: "Bagaimana cara mendaftarkan masjid atau mushola ke direktori PC LTMNU Kota Tangerang?",
+    q: "Bagaimana cara mendaftarkan masjid atau mushola ke direktori LTMNU Kota Tangerang?",
     a: "Pilih kategori 'Pendaftaran Takmir Masjid' pada formulir di samping, lengkapi nama masjid, kecamatan, dan kontak pengurus. Tim Sekretariat akan menghubungi Anda untuk verifikasi.",
   },
   {

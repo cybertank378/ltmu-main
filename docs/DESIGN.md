@@ -7,7 +7,7 @@
 
 ## 2. Struktur Komponen (Atomic Design)
 UI dibagi ke dalam dua area utama:
-1. **`src/shared-ui/`** — Komponen desain dasar lintas fitur (`AppLayout.tsx`, `MobileBottomNav.tsx`, primitif tombol/form/layout). Catatan: folder ini dikecualikan dari `biome.json` dan `vitest.config.ts` sebagian — pertimbangkan untuk mengikutsertakannya kembali agar kualitas kode konsisten.
+1. **`src/shared-ui/`** — Komponen desain dasar lintas fitur (`AppLayout.tsx`, `MobileBottomNav.tsx`, primitif tombol/form/layout, termasuk `RichTextEditor.tsx`). Folder ini sudah aktif diperiksa penuh oleh Biome, TypeScript, dan Vitest.
 2. **`src/sections/<domain>/`** — Komponen spesifik domain yang dipecah ke tingkat `atoms/`, `molecules/`, `organisms/`, dan `utils/`:
    - `sections/hero/` — `HeroImageUploadField` & manajemen slider.
    - `sections/media/` — `MediaLibraryModal` (integrasi `/api/cms/media` & `/api/upload`).

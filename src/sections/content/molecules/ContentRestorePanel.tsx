@@ -2,7 +2,7 @@
 
 import { RotateCcw } from "lucide-react";
 import { type FormEvent, useState } from "react";
-import { useContentApi } from "@/modules/content/presentation/hooks/useContentApi";
+import { useContentApi } from "@/modules/cms/presentation/hooks/useContentApi";
 import { Button } from "@/shared-ui/components/Button";
 import TextField from "@/shared-ui/components/TextField";
 

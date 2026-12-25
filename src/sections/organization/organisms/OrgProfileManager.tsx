@@ -21,7 +21,7 @@ export function OrgProfileManager({
       <div className="space-y-6 xl:col-span-6">
         <BoardMemberManagerCard boardMembers={boardMembers} />
         <OrgStructureMermaidCard
-          organizationName={profile?.name ?? "PC LTMNU Kota Tangerang"}
+          organizationName={profile?.name ?? "LTMNU Kota Tangerang"}
           boardMembers={boardMembers}
         />
       </div>

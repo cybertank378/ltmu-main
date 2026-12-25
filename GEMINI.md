@@ -1,9 +1,9 @@
 # GEMINI.md — Panduan Konteks Khusus Gemini
 
-File ini menyediakan ringkasan operasional cepat agar Gemini dapat langsung memahami arsitektur, konvensi, dan prioritas perbaikan pada repositori **Portal PC LTMNU Kota Tangerang (`ltmu-main`)**.
+File ini menyediakan ringkasan operasional cepat agar Gemini dapat langsung memahami arsitektur, konvensi, dan prioritas perbaikan pada repositori **Portal LTMNU Kota Tangerang (`ltmu-main`)**.
 
 ## Ringkasan Proyek
-- **Nama Aplikasi:** Portal PC LTMNU Kota Tangerang (`ltmnukotatangerang.com`) & Ekosistem Multi-Tenant Wildcard Subdomain (`*.ltmnukotatangerang.com`).
+- **Nama Aplikasi:** Portal LTMNU Kota Tangerang (`ltmnukotatangerang.com`) & Ekosistem Multi-Tenant Wildcard Subdomain (`*.ltmnukotatangerang.com`).
 - **Runtime & Stack:** Next.js 16.5.1 (App Router, `output: "standalone"`, `cacheComponents: true`, `reactCompiler: true`), React 19.3.1, Prisma 7.10.1 (`@prisma/adapter-pg`), PostgreSQL 16, Biome 2.4.2, Vitest 5.1.2.
 - **Port & Runtime:** Dev/start lokal di port `4000`; produksi berjalan di dalam **Docker + Traefik** pada network eksternal `saas-network` & `saas-db-network` (folder `nginx/` dan `infra/` telah dihapus).
 - **Pola Arsitektur:** Hexagonal Architecture per modul di `src/modules/` (23 modul), Atomic Design UI di `src/sections/` dan `src/shared-ui/`, Dependency Injection di `src/core/di/container.ts` dan `_factory.ts`.

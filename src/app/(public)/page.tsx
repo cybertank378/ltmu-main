@@ -33,7 +33,7 @@ export default async function SerambiHomePage() {
       timelineItems={timelineItems}
       programs={programs}
       summary={summary}
-      orgName={profile?.name ?? "PC LTMNU Kota Tangerang"}
+      orgName={profile?.name ?? "LTMNU Kota Tangerang"}
       skNumber={
         profile?.skNumber ??
         "SK PCNU Kota Tangerang — 13 Kecamatan & 104 Kelurahan"

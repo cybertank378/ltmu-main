@@ -1,7 +1,7 @@
 "use client";
 
 import { Eye, Pencil, RotateCcw, Trash2 } from "lucide-react";
-import type { ContentResponseDTO } from "@/modules/content/domain/dto/ContentResponseDTO";
+import type { ContentResponseDTO } from "@/modules/cms/domain/dto/ContentResponseDTO";
 import { Button } from "@/shared-ui/components/Button";
 import {
   Table,

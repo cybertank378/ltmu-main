@@ -306,7 +306,7 @@ async function seedCmsDefaults(): Promise<void> {
     },
     create: {
       id: "default",
-      name: "PC LTMNU Kota Tangerang",
+      name: "LTMNU Kota Tangerang",
       tagline:
         "Lembaga Takmir Masjid Nahdlatul Ulama Kota Tangerang — Memakmurkan Masjid, Menyejahterakan Umat",
       vision: officialVisionDoc,
@@ -331,7 +331,7 @@ async function seedCmsDefaults(): Promise<void> {
       siteName: "LTMNU Kota Tangerang",
       whatsappNumber: "6285218698609",
       whatsappGreeting:
-        "Assalamu'alaikum, saya ingin menghubungi Sekretariat PC LTMNU Kota Tangerang.",
+        "Assalamu'alaikum, saya ingin menghubungi Sekretariat LTMNU Kota Tangerang.",
       email: "sekretariat@ltmnukotatangerang.com",
       address:
         "Gedung PCNU Kota Tangerang, Jl. Jenderal Sudirman, Cikokol, Kec. Tangerang, Kota Tangerang, Banten 15117",
@@ -419,7 +419,7 @@ async function seedCmsDefaults(): Promise<void> {
       id: "hero-slide-1",
       title: "Penguatan Ekosistem Masjid NU di 13 Kecamatan Kota Tangerang",
       subtitle:
-        "Sinergi PC LTMNU bersama pengurus takmir dalam pendataan, pemetaan, standardisasi Idarah, Imarah, dan Riayah untuk memakmurkan masjid secara berkelanjutan.",
+        "Sinergi LTMNU bersama pengurus takmir dalam pendataan, pemetaan, standardisasi Idarah, Imarah, dan Riayah untuk memakmurkan masjid secara berkelanjutan.",
       imageUrl: "/images/hero-masjid-illustration.jpg",
       imageAlt: "Ilustrasi arsitektur masjid modern LTMNU Kota Tangerang",
       ctaLabel: "Lihat Program Prioritas",

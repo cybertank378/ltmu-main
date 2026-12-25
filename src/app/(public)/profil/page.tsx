@@ -8,7 +8,7 @@ import { OrgProfilePublicSection } from "@/sections/organization/pages/OrgProfil
 export const metadata: Metadata = {
   title: "Profil Lembaga & Kepengurusan | LTMNU Kota Tangerang",
   description:
-    "Visi, Misi, Nomor SK Kepengurusan, Alamat Sekretariat, dan Struktur Pengurus PC LTMNU Kota Tangerang.",
+    "Visi, Misi, Nomor SK Kepengurusan, Alamat Sekretariat, dan Struktur Pengurus LTMNU Kota Tangerang.",
 };
 
 export default async function ProfilLembagaPage() {
