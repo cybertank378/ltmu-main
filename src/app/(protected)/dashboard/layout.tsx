@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import { type ReactNode, Suspense } from "react";
 import { AdminSidebar } from "@/sections/dashboard/organisms/AdminSidebar";
 import { AdminTopbar } from "@/sections/dashboard/organisms/AdminTopbar";
 import { requireAdminSession } from "@/security/adminSession";
+
+export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 interface DashboardLayoutProps {
   readonly children: ReactNode;

@@ -37,6 +37,7 @@ services:
       - "traefik.http.routers.ltmnu-www.rule=Host(`www.ltmnukotatangerang.com`)"
       - "traefik.http.routers.ltmnu-www.priority=100"
       - "traefik.http.routers.ltmnu-www.entrypoints=web"
+      - "traefik.http.routers.ltmnu-www.middlewares=hide-next-headers"
       - "traefik.http.routers.ltmnu-www.service=ltmnu-portal"
       - "traefik.http.services.ltmnu-portal.loadbalancer.server.port=4000"
 
@@ -44,11 +45,19 @@ services:
       - "traefik.http.routers.ltmnu-apex.rule=Host(`ltmnukotatangerang.com`)"
       - "traefik.http.routers.ltmnu-apex.priority=100"
       - "traefik.http.routers.ltmnu-apex.entrypoints=web"
-      - "traefik.http.routers.ltmnu-apex.middlewares=ltmnu-to-www"
+      - "traefik.http.routers.ltmnu-apex.middlewares=ltmnu-to-www,hide-next-headers"
       - "traefik.http.routers.ltmnu-apex.service=ltmnu-portal"
       - "traefik.http.middlewares.ltmnu-to-www.redirectregex.regex=^https?://ltmnukotatangerang\\.com/(.*)"
       - "traefik.http.middlewares.ltmnu-to-www.redirectregex.replacement=https://www.ltmnukotatangerang.com/$${1}"
       - "traefik.http.middlewares.ltmnu-to-www.redirectregex.permanent=true"
+
+      # 3. Hapus header teknologi Next.js & Server pada level Traefik
+      - "traefik.http.middlewares.hide-next-headers.headers.customresponseheaders.X-Nextjs-Cache="
+      - "traefik.http.middlewares.hide-next-headers.headers.customresponseheaders.X-Nextjs-Prerender="
+      - "traefik.http.middlewares.hide-next-headers.headers.customresponseheaders.X-Nextjs-Stale-Time="
+      - "traefik.http.middlewares.hide-next-headers.headers.customresponseheaders.X-Nextjs-Postponed="
+      - "traefik.http.middlewares.hide-next-headers.headers.customresponseheaders.X-Powered-By="
+      - "traefik.http.middlewares.hide-next-headers.headers.customresponseheaders.Server="
     healthcheck:
       test: [ "CMD-SHELL", "wget -qO- http://127.0.0.1:4000/api/health || exit 1" ]
       interval: 15s
