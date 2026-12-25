@@ -1,6 +1,7 @@
 import { jwtVerify } from "jose";
 import type { NextRequest } from "next/server";
 import { env } from "@/core/config/env";
+import { getAdminSession } from "@/security/adminSession";
 import {
   type AuthenticatedActor,
   isValidUserRole,
@@ -68,7 +69,30 @@ export async function verifySessionToken(
 export async function getAuthenticatedActorFromRequest(
   request: NextRequest,
 ): Promise<AuthenticatedActor | null> {
-  const token = request.cookies.get(env.SSO_AUTH_COOKIE_NAME)?.value;
+  const token =
+    request.cookies.get(env.SSO_AUTH_COOKIE_NAME)?.value ??
+    request.cookies.get(env.AUTH_COOKIE_NAME)?.value;
   const ipAddress = extractClientIp(request.headers);
-  return verifySessionToken(token, ipAddress);
+  const localActor = await verifySessionToken(token, ipAddress);
+  if (localActor) {
+    return localActor;
+  }
+
+  const adminSession = await getAdminSession();
+  if (!adminSession) {
+    return null;
+  }
+
+  const mappedRole = normalizeSecurityRole(adminSession.role);
+  if (!mappedRole) {
+    return null;
+  }
+
+  return {
+    userId: adminSession.id,
+    role: mappedRole,
+    masjidId: null,
+    email: adminSession.email,
+    ipAddress,
+  };
 }

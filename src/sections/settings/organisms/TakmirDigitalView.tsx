@@ -5,6 +5,7 @@ import {
   type CmsActionState,
   updateTakmirDigitalSectionAction,
 } from "@/modules/cms/presentation/actions/CmsCoreActions";
+import { useMediaApi } from "@/modules/media/presentation/hooks/useMediaApi";
 import type { TakmirDigitalSectionRecord } from "@/modules/settings/domain/interfaces/TakmirDigitalSectionInterfaces";
 import { SettingsDetailField } from "@/sections/settings/atoms/SettingsDetailField";
 import { TakmirDigitalFormView } from "@/sections/settings/molecules/TakmirDigitalFormView";
@@ -16,6 +17,7 @@ interface TakmirDigitalViewProps {
 }
 
 export function TakmirDigitalView({ section }: TakmirDigitalViewProps) {
+  const { uploadImage } = useMediaApi();
   const [state, formAction, isPending] = useActionState(
     updateTakmirDigitalSectionAction,
     INITIAL_STATE,
@@ -36,40 +38,23 @@ export function TakmirDigitalView({ section }: TakmirDigitalViewProps) {
     onProgress: (percent: number) => void,
   ): Promise<void> {
     setUploadFeedback(null);
-    onProgress(20);
-    const body = new FormData();
-    body.append("file", file);
-    body.append("folder", "takmir-digital");
-
-    try {
-      const response = await fetch("/api/upload", {
-        method: "POST",
-        body,
-      });
-      onProgress(80);
-      const payload = (await response.json()) as {
-        readonly url?: string;
-        readonly error?: string;
-      };
-      if (!response.ok || !payload.url) {
-        setUploadFeedback({
-          ok: false,
-          text: payload.error ?? "Gagal mengunggah ilustrasi.",
-        });
-        return;
-      }
-      setImageUrl(payload.url);
-      onProgress(100);
-      setUploadFeedback({
-        ok: true,
-        text: "Ilustrasi berhasil diunggah dan dikonversi ke WebP.",
-      });
-    } catch {
+    const result = await uploadImage({
+      file,
+      folder: "takmir-digital",
+      onProgress,
+    });
+    if (!result.ok) {
       setUploadFeedback({
         ok: false,
-        text: "Terjadi gangguan jaringan saat mengunggah gambar.",
+        text: result.error,
       });
+      return;
     }
+    setImageUrl(result.url);
+    setUploadFeedback({
+      ok: true,
+      text: "Ilustrasi berhasil diunggah dan dikonversi ke WebP.",
+    });
   }
 
   return (
