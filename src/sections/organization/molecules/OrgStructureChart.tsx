@@ -362,7 +362,10 @@ export function OrgStructureChart({
       {/* PrimeReact v11 OrganizationChart Canvas */}
       <div className="overflow-x-auto bg-gradient-to-b from-[#f4f7f2] to-white px-4 py-8">
         <div className="mx-auto flex min-w-max justify-center">
-          <PrimeReactProvider unstyled>
+          <PrimeReactProvider
+            unstyled
+            license={process.env.NEXT_PUBLIC_PRIMEUI_LICENSE}
+          >
             <OrganizationChart.Root
               value={treeData}
               pt={{
