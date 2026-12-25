@@ -1,6 +1,13 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import "@/styles/globals.css";
+
+const neoGrotesque = Inter({
+  subsets: ["latin"],
+  variable: "--font-neo-grotesque",
+  display: "swap",
+});
 
 const SITE_URL = "https://www.ltmnukotatangerang.com";
 const DEFAULT_OG_IMAGE = "/images/hero-masjid-illustration.jpg";
@@ -71,7 +78,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     process.env.NODE_ENV === "production" && Boolean(GA_MEASUREMENT_ID);
 
   return (
-    <html lang="id" className="h-full antialiased">
+    <html
+      lang="id"
+      className={`${neoGrotesque.variable} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col font-sans">
         {children}
         {shouldLoadGa && GA_MEASUREMENT_ID ? (
