@@ -10,11 +10,13 @@ import { S3StorageAdapter } from "@/modules/media/infrastructure/storage/S3Stora
 import { PrismaAuditLogger } from "@/security/auditLogger";
 
 function resolveMediaStorageAdapter(): MediaStoragePort {
+  const rawR2Endpoint = env.R2_ENDPOINT?.trim();
   const r2Endpoint =
-    env.R2_ENDPOINT ??
-    (env.R2_ACCOUNT_ID
-      ? `https://${env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`
-      : undefined);
+    rawR2Endpoint && /^https?:\/\//i.test(rawR2Endpoint)
+      ? rawR2Endpoint
+      : env.R2_ACCOUNT_ID
+        ? `https://${env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`
+        : undefined;
   const r2PublicBaseUrl =
     env.R2_PUBLIC_URL ?? process.env.NEXT_PUBLIC_R2_PUBLIC_URL;
 
