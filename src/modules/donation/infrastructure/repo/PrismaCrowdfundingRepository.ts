@@ -1,5 +1,6 @@
 import type { PrismaClient } from "@/generated/prisma/client";
 import { prisma as defaultPrisma } from "@/libs/prisma";
+import { mapLegacyDonationStatusToPaymentStatus } from "@/modules/crowdfunding/domain/mappers/DonationBridgeMapper";
 import type {
   CreateDonationData,
   CrowdfundingCampaignRecord,
@@ -10,6 +11,7 @@ import type {
   UpsertCampaignData,
   VerifiedDonationAtomicResult,
 } from "@/modules/donation/domain/interfaces/DonationInterfaces";
+import { mapCashbookToLedgerEntry } from "@/modules/finance/domain/mappers/CashbookBridgeMapper";
 
 function mapCampaign(row: {
   id: string;
@@ -243,6 +245,32 @@ export class PrismaCrowdfundingRepository implements CrowdfundingRepository {
         },
       });
 
+      const ledgerEntry = mapCashbookToLedgerEntry({
+        id: transaction.id,
+        type: transaction.type,
+        category: transaction.category,
+        amount: Number(transaction.amount),
+        description: transaction.description,
+        transactionDate: transaction.transactionDate,
+        referenceNo: transaction.referenceNo,
+        recordedById: transaction.recordedById,
+      });
+
+      await tx.financeLedger.create({
+        data: {
+          masjidId: ledgerEntry.masjidId,
+          walletType: ledgerEntry.walletType,
+          type: ledgerEntry.type,
+          amount: ledgerEntry.amount,
+          category: ledgerEntry.category,
+          description: ledgerEntry.description,
+          proofDocId: ledgerEntry.proofDocId,
+          qrisPaymentRef: ledgerEntry.qrisPaymentRef ?? null,
+          recordedByUserId: ledgerEntry.recordedByUserId,
+          transactionDate: ledgerEntry.transactionDate,
+        },
+      });
+
       const updatedDonation = await tx.donation.update({
         where: { id: existing.id },
         data: {
@@ -283,6 +311,7 @@ export class PrismaCrowdfundingRepository implements CrowdfundingRepository {
       where: { id: donationId },
       data: {
         status: "REJECTED",
+        paymentStatus: mapLegacyDonationStatusToPaymentStatus("REJECTED"),
         verifiedById,
         verifiedAt: new Date(),
       },

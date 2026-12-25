@@ -16,7 +16,7 @@ export function OrgProfilePublicSection({
   profile,
   members,
 }: OrgProfilePublicSectionProps) {
-  const orgName = profile?.name ?? "PC LTMNU Kota Tangerang";
+  const orgName = profile?.name ?? "LTMNU Kota Tangerang";
   const visionText =
     profile?.vision ??
     "Terwujudnya ekosistem masjid Nahdlatul Ulama yang tertata, makmur, terawat, mandiri, inklusif dan berdaya sebagai pusat peribadatan, dakwah, pendidikan, pemberdayaan umat dan peradaban masyarakat.";
@@ -182,7 +182,7 @@ export function OrgProfilePublicSection({
             id="board-heading"
             className="mt-1 font-serif text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl"
           >
-            Susunan Pengurus PC LTMNU Kota Tangerang
+            Susunan Pengurus LTMNU Kota Tangerang
           </h2>
         </div>
         <BoardMemberFilter members={members} />
@@ -191,7 +191,7 @@ export function OrgProfilePublicSection({
       <OrgStructureMermaidCard
         organizationName={orgName}
         boardMembers={members}
-        subtitle="Visualisasi hierarki kepengurusan resmi PC LTMNU Kota Tangerang."
+        subtitle="Visualisasi hierarki kepengurusan resmi LTMNU Kota Tangerang."
       />
     </main>
   );

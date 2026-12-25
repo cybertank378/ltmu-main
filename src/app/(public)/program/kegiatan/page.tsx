@@ -8,7 +8,7 @@ import { ProgramPublicSection } from "@/sections/program/pages/ProgramPublicSect
 export const metadata: Metadata = {
   title: "Program Prioritas & Agenda Kegiatan | LTMNU Kota Tangerang",
   description:
-    "Daftar program prioritas kemakmuran masjid serta agenda kegiatan harian dan bulanan PC LTMNU Kota Tangerang di 13 kecamatan.",
+    "Daftar program prioritas kemakmuran masjid serta agenda kegiatan harian dan bulanan LTMNU Kota Tangerang di 13 kecamatan.",
 };
 
 export default async function ProgramKegiatanPage() {

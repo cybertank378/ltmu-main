@@ -1,14 +1,12 @@
 import { BaseUseCase } from "@/core/base/BaseUseCase";
 import { Result, type ResultError } from "@/core/base/Result";
+import { slugifyTitle } from "@/core/utils/slug";
 import type {
   CreatePublicationInput,
   PublicationResponseDTO,
   PublicationStatus,
 } from "@/modules/publications/domain/dto/PublicationDTO";
-import {
-  sanitizeHtmlContent,
-  slugifyTitle,
-} from "@/modules/publications/domain/entities/PublicationEntity";
+import { sanitizeHtmlContent } from "@/modules/publications/domain/entities/PublicationEntity";
 import type { PublicationRepository } from "@/modules/publications/domain/interfaces/PublicationRepository";
 import { mapPublicationEntityToDTO } from "@/modules/publications/domain/mappers/PublicationMapper";
 

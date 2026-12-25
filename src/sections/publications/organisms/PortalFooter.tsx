@@ -11,7 +11,7 @@ export function PortalFooter() {
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
         <div className="space-y-2">
           <p className="text-sm font-bold tracking-tight text-white">
-            PC LTMNU Kota Tangerang
+            LTMNU Kota Tangerang
           </p>
           <p className="text-xs leading-relaxed text-emerald-100/80">
             Lembaga Takmir Masjid Nahdlatul Ulama Kota Tangerang — Penguatan

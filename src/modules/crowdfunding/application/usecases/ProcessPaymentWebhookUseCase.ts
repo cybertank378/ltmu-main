@@ -5,7 +5,7 @@ import type {
   PaymentWebhookResultDTO,
 } from "@/modules/crowdfunding/domain/dto/CrowdfundingDTO";
 import type { CrowdfundingRepository } from "@/modules/crowdfunding/domain/interfaces/CrowdfundingRepository";
-import { verifyHmacSha256Signature } from "@/modules/crowdfunding/infrastructure/http/hmacWebhookVerifier";
+import { verifyHmacSha256Signature } from "@/security/hmacWebhookVerifier";
 import type { AuditLoggerPort } from "@/security/auditLogger";
 
 export class ProcessPaymentWebhookUseCase extends BaseUseCase<

@@ -1,12 +1,12 @@
 "use client";
 
 import { type SubmitEvent, useState } from "react";
-import type { CreateContentRequestDTO } from "@/modules/content/domain/dto/ContentRequestDTO";
-import type { ContentResponseDTO } from "@/modules/content/domain/dto/ContentResponseDTO";
+import type { CreateContentRequestDTO } from "@/modules/cms/domain/dto/ContentRequestDTO";
+import type { ContentResponseDTO } from "@/modules/cms/domain/dto/ContentResponseDTO";
 import type {
   ContentLocale,
   ContentStatus,
-} from "@/modules/content/domain/types/ContentFilter";
+} from "@/modules/cms/domain/types/ContentFilter";
 import { Button } from "@/shared-ui/components/Button";
 import SelectField from "@/shared-ui/components/SelectField";
 import TextAreaField from "@/shared-ui/components/TextAreaField";

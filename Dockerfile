@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # =============================================================================
-# Portal PC LTMNU Kota Tangerang (ltmu-main) — Production Multi-Stage Dockerfile
+# Portal LTMNU Kota Tangerang (ltmu-main) — Production Multi-Stage Dockerfile
 # =============================================================================
 
 ARG NODE_VERSION=24

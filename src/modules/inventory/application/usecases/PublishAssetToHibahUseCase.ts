@@ -1,7 +1,7 @@
 import { BaseUseCase } from "@/core/base/BaseUseCase";
 import { Result, type ResultError } from "@/core/base/Result";
 import type { GoodsCondition } from "@/modules/crowdfunding/domain/dto/CrowdfundingDTO";
-import { slugifyTitle } from "@/modules/publications/domain/entities/PublicationEntity";
+import { slugifyTitle } from "@/core/utils/slug";
 import type { AuditLoggerPort } from "@/security/auditLogger";
 import type { AuthenticatedActor } from "@/security/Permissions";
 import { validateAuthorization } from "@/security/validateAuthorization";

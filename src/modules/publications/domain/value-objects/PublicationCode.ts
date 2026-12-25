@@ -1,4 +1,4 @@
-import { slugifyTitle } from "@/modules/publications/domain/entities/PublicationEntity";
+import { slugifyTitle } from "@/core/utils/slug";
 
 export class PublicationCode {
   public readonly value: string;

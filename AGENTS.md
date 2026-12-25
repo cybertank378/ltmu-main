@@ -20,7 +20,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 # Project Agent Operating Rules (`ltmu-main`)
 
-Dokumen ini mengikat semua AI Coding Agents yang bekerja pada repositori **Portal PC LTMNU Kota Tangerang (`ltmnukotatangerang.com`)**.
+Dokumen ini mengikat semua AI Coding Agents yang bekerja pada repositori **Portal LTMNU Kota Tangerang (`ltmnukotatangerang.com`)**.
 
 ## 1. Sumber Kebenaran Wajib Baca
 Sebelum mengubah kode, baca dokumen relevan berikut:

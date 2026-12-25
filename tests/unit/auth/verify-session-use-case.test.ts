@@ -30,7 +30,7 @@ describe("VerifySessionUseCase", () => {
     const { tokenService, userRepository } = createMocks();
     const bendahara = new UserEntity({
       id: "user-bendahara-1",
-      name: "Bendahara PC LTMNU",
+      name: "Bendahara LTMNU",
       email: "bendahara@ltmnukotatangerang.com",
       passwordHash: "$argon2id$hashed-secret",
       role: "ADMIN_LTMNU",

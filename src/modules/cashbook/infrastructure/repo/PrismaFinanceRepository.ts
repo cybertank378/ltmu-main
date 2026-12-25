@@ -1,3 +1,4 @@
+import { buildLegacyCashbookRef } from "@/core/constants/finance";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { prisma as defaultPrisma } from "@/libs/prisma";
 import type {
@@ -7,6 +8,7 @@ import type {
   FinancialSummaryKPI,
   FinancialTransactionRecord,
 } from "@/modules/cashbook/domain/interfaces/CashbookInterfaces";
+import { mapCashbookToLedgerEntry } from "@/modules/finance/domain/mappers/CashbookBridgeMapper";
 
 function mapTransaction(row: {
   id: string;
@@ -65,24 +67,59 @@ export class PrismaFinanceRepository implements FinanceRepository {
   public async create(
     data: CreateFinancialTransactionData,
   ): Promise<FinancialTransactionRecord> {
-    const row = await this.prisma.financialTransaction.create({
-      data: {
-        type: data.type,
-        category: data.category,
-        amount: data.amount,
-        description: data.description,
-        transactionDate: data.transactionDate,
-        receiptUrl: data.receiptUrl ?? null,
-        receiptAlt: data.receiptAlt ?? null,
-        referenceNo: data.referenceNo ?? null,
-        recordedById: data.recordedById,
-      },
+    const row = await this.prisma.$transaction(async (tx) => {
+      const created = await tx.financialTransaction.create({
+        data: {
+          type: data.type,
+          category: data.category,
+          amount: data.amount,
+          description: data.description,
+          transactionDate: data.transactionDate,
+          receiptUrl: data.receiptUrl ?? null,
+          receiptAlt: data.receiptAlt ?? null,
+          referenceNo: data.referenceNo ?? null,
+          recordedById: data.recordedById,
+        },
+      });
+
+      const ledgerEntry = mapCashbookToLedgerEntry({
+        id: created.id,
+        type: created.type,
+        category: created.category,
+        amount: Number(created.amount),
+        description: created.description,
+        transactionDate: created.transactionDate,
+        referenceNo: created.referenceNo,
+        recordedById: created.recordedById,
+      });
+
+      await tx.financeLedger.create({
+        data: {
+          masjidId: ledgerEntry.masjidId,
+          walletType: ledgerEntry.walletType,
+          type: ledgerEntry.type,
+          amount: ledgerEntry.amount,
+          category: ledgerEntry.category,
+          description: ledgerEntry.description,
+          proofDocId: ledgerEntry.proofDocId,
+          qrisPaymentRef: ledgerEntry.qrisPaymentRef ?? null,
+          recordedByUserId: ledgerEntry.recordedByUserId,
+          transactionDate: ledgerEntry.transactionDate,
+        },
+      });
+
+      return created;
     });
     return mapTransaction(row);
   }
 
   public async deleteById(id: string): Promise<void> {
-    await this.prisma.financialTransaction.delete({ where: { id } });
+    await this.prisma.$transaction(async (tx) => {
+      await tx.financeLedger.deleteMany({
+        where: { qrisPaymentRef: buildLegacyCashbookRef(id) },
+      });
+      await tx.financialTransaction.delete({ where: { id } });
+    });
   }
 
   public async getSummary(): Promise<FinancialSummaryKPI> {

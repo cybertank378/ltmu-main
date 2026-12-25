@@ -24,6 +24,7 @@ services:
     volumes:
       - ltmnu_uploads:/app/storage/uploads
       - ltmnu_private_storage:/app/storage/private
+      - ./backups:/app/backups
     networks:
       - dokploy-network
       - saas-db-network

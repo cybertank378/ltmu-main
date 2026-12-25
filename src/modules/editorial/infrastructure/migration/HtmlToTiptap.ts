@@ -1,9 +1,9 @@
-import {
-  isSafeRichTextHref,
-  type RichTextBlockNode,
-  type RichTextDocument,
-  type RichTextInlineNode,
-  type RichTextMark,
+import { isSafeRichTextHref } from "@/core/security/richText";
+import type {
+  RichTextBlockNode,
+  RichTextDocument,
+  RichTextInlineNode,
+  RichTextMark,
 } from "@/modules/editorial/domain/value-objects/RichTextJson";
 
 function decodeHtmlEntities(input: string): string {

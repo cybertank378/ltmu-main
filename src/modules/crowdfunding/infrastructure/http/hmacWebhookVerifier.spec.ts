@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   computeHmacSha256Hex,
   verifyHmacSha256Signature,
-} from "@/modules/crowdfunding/infrastructure/http/hmacWebhookVerifier";
+} from "@/security/hmacWebhookVerifier";
 
 describe("hmacWebhookVerifier", () => {
   it("should verify valid HMAC-SHA256 webhook signature and reject tampered payloads", () => {

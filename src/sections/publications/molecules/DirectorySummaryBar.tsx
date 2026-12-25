@@ -1,4 +1,4 @@
-import type { PublicDashboardSummaryDTO } from "@/modules/publications/application/services/PublicPortalService";
+import type { PublicDashboardSummaryDTO } from "@/modules/directory/application/services/PublicPortalService";
 
 interface DirectorySummaryBarProps {
   readonly summary: PublicDashboardSummaryDTO;

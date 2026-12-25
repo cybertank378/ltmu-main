@@ -88,7 +88,7 @@ export async function submitContactAction(
     return {
       ok: true,
       message:
-        "Terima kasih! Pesan Anda telah tersimpan dan diteruskan ke Sekretariat PC LTMNU Kota Tangerang.",
+        "Terima kasih! Pesan Anda telah tersimpan dan diteruskan ke Sekretariat LTMNU Kota Tangerang.",
     };
   } catch {
     return {

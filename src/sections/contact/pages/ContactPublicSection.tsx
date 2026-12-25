@@ -17,7 +17,7 @@ export function ContactPublicSection({ profile }: ContactPublicSectionProps) {
             Sekretariat &amp; Layanan Pengurus
           </p>
           <h1 className="font-serif text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-            Hubungi PC LTMNU Kota Tangerang
+            Hubungi LTMNU Kota Tangerang
           </h1>
           <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
             Kirimkan pertanyaan, ajukan pendaftaran takmir masjid, atau

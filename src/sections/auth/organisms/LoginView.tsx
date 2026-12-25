@@ -51,7 +51,7 @@ export function LoginView() {
           </div>
           <div className="min-w-0">
             <p className="truncate font-serif text-base font-bold text-white">
-              PC LTMNU Kota Tangerang
+              LTMNU Kota Tangerang
             </p>
             <p className="truncate text-xs text-emerald-200/90">
               Portal CMS &amp; Ekosistem Takmir Digital
@@ -64,7 +64,7 @@ export function LoginView() {
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/15 bg-emerald-950/40">
               <Image
                 src="/images/hero-masjid-illustration.jpg"
-                alt="Ilustrasi Portal Resmi PC LTMNU Kota Tangerang"
+                alt="Ilustrasi Portal Resmi LTMNU Kota Tangerang"
                 fill
                 unoptimized
                 priority
@@ -188,7 +188,7 @@ export function LoginView() {
         </div>
 
         <p className="relative text-center text-xs text-slate-500">
-          &copy; {new Date().getFullYear()} PC LTMNU Kota Tangerang. Seluruh hak
+          &copy; {new Date().getFullYear()} LTMNU Kota Tangerang. Seluruh hak
           cipta dilindungi.
         </p>
       </main>

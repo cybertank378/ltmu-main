@@ -16,13 +16,13 @@ describe("buildOrgChartMermaid", () => {
     ];
 
     // Act
-    const result = buildOrgChartMermaid("PC LTMNU Kota Tangerang", members);
+    const result = buildOrgChartMermaid("LTMNU Kota Tangerang", members);
 
     // Assert
     expect(result.isPlaceholder).toBe(true);
     expect(result.definition).toContain("flowchart TD");
     expect(result.definition).toContain(
-      'ORG["PC LTMNU Kota Tangerang"]:::root',
+      'ORG["LTMNU Kota Tangerang"]:::root',
     );
   });
 
@@ -56,7 +56,7 @@ describe("buildOrgChartMermaid", () => {
     ];
 
     // Act
-    const result = buildOrgChartMermaid("PC LTMNU Kota Tangerang", members);
+    const result = buildOrgChartMermaid("LTMNU Kota Tangerang", members);
 
     // Assert
     expect(result.isPlaceholder).toBe(false);

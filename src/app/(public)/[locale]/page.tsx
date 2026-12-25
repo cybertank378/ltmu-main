@@ -2,7 +2,7 @@ import { cacheTag } from "next/cache";
 import { GetCmsLandingPageUseCase } from "@/modules/cms/application/usecases/GetCmsLandingPageUseCase";
 import { CMS_LOCALES } from "@/modules/cms/domain/value-objects/CmsLocale";
 import { PrismaCmsPageRepository } from "@/modules/cms/infrastructure/repo/PrismaCmsPageRepository";
-import { getCachedPortalHomeData } from "@/modules/publications/application/services/PublicPortalService";
+import { getCachedPortalHomeData } from "@/modules/directory/application/services/PublicPortalService";
 import { LandingPageSection } from "@/sections/landing/pages/LandingPageSection";
 
 export function generateStaticParams() {

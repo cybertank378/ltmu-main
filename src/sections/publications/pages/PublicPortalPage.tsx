@@ -1,4 +1,4 @@
-import type { PortalHomeDataDTO } from "@/modules/publications/application/services/PublicPortalService";
+import type { PortalHomeDataDTO } from "@/modules/directory/application/services/PublicPortalService";
 import { ContactLeadSection } from "@/sections/landing/organisms/ContactLeadSection";
 import { PortalFooter } from "@/sections/publications/organisms/PortalFooter";
 import { PortalHeroSection } from "@/sections/publications/organisms/PortalHeroSection";
@@ -42,7 +42,7 @@ export function PublicPortalPage({ data }: PublicPortalPageProps) {
             locale="id"
             content={{
               eyebrow: "Kontak & Kemitraan",
-              heading: "Hubungi Sekretariat PC LTMNU Kota Tangerang",
+              heading: "Hubungi Sekretariat LTMNU Kota Tangerang",
               subtitle:
                 "Sampaikan pertanyaan terkait pendaftaran masjid, akreditasi 28 indikator, layanan subdomain keuangan, atau program hibah sarana ibadah.",
             }}
