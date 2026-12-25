@@ -235,12 +235,11 @@ export function OrgTimelineManager({ items }: OrgTimelineManagerProps) {
         {items.length === 0 ? (
           <div className="mt-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-8 text-center">
             <p className="text-sm font-semibold text-slate-800">
-              Belum ada data tahap sejarah khusus di database
+              Belum ada tahap sejarah yang terdaftar
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              Saat ini halaman Serambi menampilkan 5 tahap sejarah bawaan (1926,
-              1971, 2004, 2010, Kini). Tambahkan data di samping untuk
-              mengelolanya secara kustom.
+              Tambahkan tahap sejarah baru melalui formulir di samping untuk
+              menampilkannya di halaman Serambi.
             </p>
           </div>
         ) : (

@@ -16,44 +16,6 @@ export interface TimelineDisplayItem {
   readonly description: string;
 }
 
-export const DEFAULT_ORGANIZATION_TIMELINE: readonly TimelineDisplayItem[] = [
-  {
-    id: "default-1926",
-    yearLabel: "1926",
-    title: "Masjid Sebagai Pusat Pergerakan",
-    description:
-      "Sejak awal berdirinya, Nahdlatul Ulama menjadikan masjid sebagai pusat dakwah, pengajian, pendidikan, dan konsolidasi umat.",
-  },
-  {
-    id: "default-1971",
-    yearLabel: "1971",
-    title: "Pembentukan HTMI",
-    description:
-      "Didirikan di Surabaya dengan nama Hai'ah Ta'miril Masjid Indonesia (HTMI) sebagai lembaga yang menangani pengembangan dan pemberdayaan masjid.",
-  },
-  {
-    id: "default-2004",
-    yearLabel: "2004",
-    title: "Perubahan Menjadi LTMI",
-    description:
-      "Melalui Muktamar NU ke-31 di Donohudan, Boyolali, nama HTMI berubah menjadi Lembaga Takmir Masjid Indonesia (LTMI).",
-  },
-  {
-    id: "default-2010",
-    yearLabel: "2010",
-    title: "Perubahan Menjadi LTMNU",
-    description:
-      "Melalui Muktamar NU ke-32 di Makassar, nama lembaga ditetapkan menjadi Lembaga Takmir Masjid Nahdlatul Ulama (LTMNU).",
-  },
-  {
-    id: "default-kini",
-    yearLabel: "Kini",
-    title: "Perkembangan Saat Ini",
-    description:
-      "LTMNU terus mengembangkan peran strategis dalam pembinaan takmir, pemetaan masjid, penguatan tata kelola, digitalisasi, dan pemberdayaan masjid sebagai pusat peradaban umat.",
-  },
-];
-
 interface MilestoneTheme {
   readonly hexBg: string;
   readonly yearText: string;
@@ -181,8 +143,11 @@ interface HomeOrganizationTimelineProps {
 export function HomeOrganizationTimeline({
   items,
 }: HomeOrganizationTimelineProps) {
-  const displayItems: readonly TimelineDisplayItem[] =
-    items.length > 0 ? items : DEFAULT_ORGANIZATION_TIMELINE;
+  if (items.length === 0) {
+    return null;
+  }
+
+  const displayItems: readonly TimelineDisplayItem[] = items;
 
   const count = displayItems.length;
   const nodePoints: readonly NodePoint[] = displayItems.map((_, index) => ({

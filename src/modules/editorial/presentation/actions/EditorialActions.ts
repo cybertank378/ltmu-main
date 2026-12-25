@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { CACHE_TAGS } from "@/core/constants/cache-tags";
 import { getCmsContainer } from "@/core/di/container";
 import { AuthError } from "@/core/errors/AuthError";
@@ -122,6 +122,12 @@ export async function savePostAction(
     });
 
     revalidateTag(CACHE_TAGS.POSTS, "max");
+    revalidatePath("/dashboard/publikasi");
+    revalidatePath("/publikasi");
+    revalidatePath("/");
+  revalidatePath("/dashboard/publikasi");
+  revalidatePath("/publikasi");
+  revalidatePath("/");
     revalidateTag(`post-${saved.slug}`, "max");
     return {
       ok: true,
@@ -153,6 +159,9 @@ export async function deletePostAction(formData: FormData): Promise<void> {
   });
 
   revalidateTag(CACHE_TAGS.POSTS, "max");
+  revalidatePath("/dashboard/publikasi");
+  revalidatePath("/publikasi");
+  revalidatePath("/");
   if (deletedSlug) {
     revalidateTag(`post-${deletedSlug}`, "max");
   }
@@ -209,6 +218,10 @@ export async function saveGalleryItemAction(
       actorRole: actor.role,
     });
     revalidateTag(CACHE_TAGS.GALLERY_ITEMS, "max");
+    revalidatePath("/dashboard/publikasi");
+    revalidatePath("/publikasi");
+  revalidatePath("/dashboard/publikasi");
+  revalidatePath("/publikasi");
     return { ok: true, message: "Foto galeri dokumentasi berhasil disimpan." };
   } catch (error: unknown) {
     return {
@@ -237,4 +250,6 @@ export async function deleteGalleryItemAction(
     actorRole: actor.role,
   });
   revalidateTag(CACHE_TAGS.GALLERY_ITEMS, "max");
+  revalidatePath("/dashboard/publikasi");
+  revalidatePath("/publikasi");
 }

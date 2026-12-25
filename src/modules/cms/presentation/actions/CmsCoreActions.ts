@@ -65,6 +65,7 @@ export async function upsertHeroSlideAction(
     });
     revalidateTag(CACHE_TAGS.HERO_SLIDES, "max");
     revalidatePath("/dashboard/hero");
+    revalidatePath("/");
     return {
       ok: true,
       message: "Hero Slide berhasil disimpan dan di-revalidate.",
@@ -95,6 +96,7 @@ export async function deleteHeroSlideAction(formData: FormData): Promise<void> {
   });
   revalidateTag(CACHE_TAGS.HERO_SLIDES, "max");
   revalidatePath("/dashboard/hero");
+  revalidatePath("/");
 }
 
 export async function updateOrganizationProfileAction(

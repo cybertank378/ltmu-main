@@ -47,48 +47,6 @@ const SLIDE_META = [
   },
 ] as const;
 
-const FALLBACK_SLIDES: readonly RenderSlide[] = [
-  {
-    id: "fallback-1",
-    badge: SLIDE_META[0].badge,
-    captionTitle: SLIDE_META[0].captionTitle,
-    captionSubtitle: SLIDE_META[0].captionSubtitle,
-    title: "Penguatan Ekosistem Masjid NU di 13 Kecamatan Kota Tangerang",
-    subtitle:
-      "Sinergi LTMNU bersama pengurus takmir dalam pendataan, pemetaan, standardisasi Idarah, Imarah, dan Riayah untuk memakmurkan masjid secara berkelanjutan.",
-    imageUrl: SLIDE_META[0].fallbackImage,
-    imageAlt: "Ilustrasi arsitektur masjid modern LTMNU Kota Tangerang",
-    ctaLabel: "Lihat Program Prioritas",
-    ctaHref: "/program/kegiatan",
-  },
-  {
-    id: "fallback-2",
-    badge: SLIDE_META[1].badge,
-    captionTitle: SLIDE_META[1].captionTitle,
-    captionSubtitle: SLIDE_META[1].captionSubtitle,
-    title: "Gerebek Masjid: Gerakan Bersih & Sehat 100 Masjid",
-    subtitle:
-      "Kolaborasi takmir, relawan, dan jamaah dalam revitalisasi sanitasi, tempat wudhu ramah lansia, serta perawatan halaman masjid agar ibadah semakin nyaman.",
-    imageUrl: SLIDE_META[1].fallbackImage,
-    imageAlt: "Ilustrasi relawan membersihkan halaman masjid bersama",
-    ctaLabel: "Cek Agenda Lapangan",
-    ctaHref: "/program/kegiatan",
-  },
-  {
-    id: "fallback-3",
-    badge: SLIDE_META[2].badge,
-    captionTitle: SLIDE_META[2].captionTitle,
-    captionSubtitle: SLIDE_META[2].captionSubtitle,
-    title: "Transparansi Crowdfunding & Keuangan Kemakmuran Masjid",
-    subtitle:
-      "Salurkan infaq pembangunan sarana ibadah dan kafalah marbot melalui sistem pencatatan terverifikasi yang dapat dipantau jamaah secara terbuka.",
-    imageUrl: SLIDE_META[2].fallbackImage,
-    imageAlt: "Ilustrasi transparansi keuangan digital dan filantropi masjid",
-    ctaLabel: "Jelajahi Crowdfunding",
-    ctaHref: "/program/crowdfunding",
-  },
-];
-
 function SlideGlassCard({
   imageUrl,
   imageAlt,
@@ -136,24 +94,21 @@ function SlideGlassCard({
 
 export function HeroSlider({ slides }: HeroSliderProps) {
   const router = useRouter();
-  const items: readonly RenderSlide[] =
-    slides.length > 0
-      ? slides.map((s, idx) => {
-          const meta = SLIDE_META[idx % SLIDE_META.length];
-          return {
-            id: s.id,
-            badge: meta.badge,
-            captionTitle: meta.captionTitle,
-            captionSubtitle: meta.captionSubtitle,
-            title: s.title,
-            subtitle: s.subtitle,
-            imageUrl: s.imageUrl || meta.fallbackImage,
-            imageAlt: s.imageAlt,
-            ctaLabel: s.ctaLabel || "Selengkapnya",
-            ctaHref: s.ctaHref || "/program/kegiatan",
-          };
-        })
-      : FALLBACK_SLIDES;
+  const items: readonly RenderSlide[] = slides.map((s, idx) => {
+    const meta = SLIDE_META[idx % SLIDE_META.length];
+    return {
+      id: s.id,
+      badge: meta.badge,
+      captionTitle: meta.captionTitle,
+      captionSubtitle: meta.captionSubtitle,
+      title: s.title,
+      subtitle: s.subtitle,
+      imageUrl: s.imageUrl || meta.fallbackImage,
+      imageAlt: s.imageAlt,
+      ctaLabel: s.ctaLabel || "Selengkapnya",
+      ctaHref: s.ctaHref || "/program/kegiatan",
+    };
+  });
 
   const autoplayPlugin = useRef(
     Autoplay({
@@ -199,6 +154,10 @@ export function HeroSlider({ slides }: HeroSliderProps) {
 
   function goToSlide(index: number) {
     emblaApi?.scrollTo(index);
+  }
+
+  if (items.length === 0) {
+    return null;
   }
 
   const activeSlide = items[activeIndex % items.length] ?? items[0];

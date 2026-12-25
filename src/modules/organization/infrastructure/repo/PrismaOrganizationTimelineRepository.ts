@@ -1,5 +1,6 @@
 import type { PrismaClient } from "@/generated/prisma/client";
 import { prisma as defaultPrisma } from "@/libs/prisma";
+import { DEFAULT_ORGANIZATION_TIMELINE } from "@/modules/organization/domain/constants/defaultOrganizationTimeline";
 import type {
   OrganizationTimelineRecord,
   OrganizationTimelineRepository,
@@ -56,5 +57,27 @@ export class PrismaOrganizationTimelineRepository
 
   public async deleteById(id: string): Promise<void> {
     await this.prisma.organizationTimeline.delete({ where: { id } });
+  }
+
+  public async seedDefaultsIfEmpty(): Promise<
+    readonly OrganizationTimelineRecord[]
+  > {
+    return this.prisma.$transaction(async (tx) => {
+      const existingCount = await tx.organizationTimeline.count();
+      if (existingCount === 0) {
+        await tx.organizationTimeline.createMany({
+          data: DEFAULT_ORGANIZATION_TIMELINE.map((item) => ({
+            yearLabel: item.yearLabel,
+            title: item.title,
+            description: item.description,
+            sortOrder: item.sortOrder,
+            isActive: item.isActive,
+          })),
+        });
+      }
+      return tx.organizationTimeline.findMany({
+        orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
+      });
+    });
   }
 }
