@@ -110,6 +110,16 @@ export class WebpUploadController extends BaseController {
       if (error instanceof ImageValidationError) {
         return NextResponse.json({ error: error.message }, { status: 422 });
       }
+      logger.error("media_upload_failed", {
+        error:
+          error instanceof Error
+            ? { name: error.name, message: error.message }
+            : String(error),
+        actorId,
+        folder: parsedMeta.data.folder ?? null,
+        mimeType: file.type,
+        size: file.size,
+      });
       return NextResponse.json(
         { error: "Gagal mengunggah dan mengonversi gambar ke WebP." },
         { status: 500 },
