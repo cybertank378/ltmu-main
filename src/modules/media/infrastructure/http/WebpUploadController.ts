@@ -27,7 +27,9 @@ export class WebpUploadController extends BaseController {
   }
 
   public async upload(request: NextRequest): Promise<NextResponse> {
-    const sessionToken = request.cookies.get(env.AUTH_COOKIE_NAME)?.value;
+    const sessionToken =
+      request.cookies.get(env.AUTH_COOKIE_NAME)?.value ??
+      request.cookies.get(env.SSO_AUTH_COOKIE_NAME)?.value;
     if (!sessionToken) {
       return NextResponse.json(
         { error: "Sesi admin tidak ditemukan." },

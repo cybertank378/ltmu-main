@@ -15,6 +15,7 @@ import {
   type CmsActionState,
   upsertBoardMemberAction,
 } from "@/modules/cms/presentation/actions/CmsCoreActions";
+import { useMediaApi } from "@/modules/media/presentation/hooks/useMediaApi";
 import type { BoardMemberRecord } from "@/modules/organization/domain/interfaces/BoardMemberInterfaces";
 import { BoardMemberAdminCard } from "@/sections/organization/atoms/BoardMemberAdminCard";
 import { Button } from "@/shared-ui/components/Button";
@@ -55,6 +56,7 @@ interface BoardMemberManagerCardProps {
 export function BoardMemberManagerCard({
   boardMembers,
 }: BoardMemberManagerCardProps) {
+  const { uploadImage } = useMediaApi();
   const formRef = useRef<HTMLElement | null>(null);
   const photoInputRef = useRef<HTMLInputElement | null>(null);
   const [draft, setDraft] = useState<MemberDraft>(EMPTY_MEMBER);
@@ -99,28 +101,16 @@ export function BoardMemberManagerCard({
     setPhotoUploaded(false);
     setIsUploadingPhoto(true);
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("folder", "board");
-
-      const response = await fetch("/api/upload", {
-        method: "POST",
-        credentials: "include",
-        body: formData,
+      const result = await uploadImage({
+        file,
+        folder: "board",
       });
-      const body = (await response.json()) as { url?: string; error?: string };
-      if (!response.ok || !body.url) {
-        setPhotoError(
-          body.error ?? "Gagal mengunggah foto. Pastikan format JPG atau PNG.",
-        );
+      if (!result.ok) {
+        setPhotoError(result.error);
         return;
       }
-      setDraft((prev) => ({ ...prev, photoUrl: body.url ?? "" }));
+      setDraft((prev) => ({ ...prev, photoUrl: result.url }));
       setPhotoUploaded(true);
-    } catch {
-      setPhotoError(
-        "Koneksi terputus saat mengunggah foto. Silakan coba lagi.",
-      );
     } finally {
       setIsUploadingPhoto(false);
       if (photoInputRef.current) {

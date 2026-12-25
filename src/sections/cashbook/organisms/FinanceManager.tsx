@@ -12,6 +12,7 @@ import {
   type FinanceActionState,
   recordTransactionAction,
 } from "@/modules/cashbook/presentation/actions/CashbookActions";
+import { useMediaApi } from "@/modules/media/presentation/hooks/useMediaApi";
 import { Button } from "@/shared-ui/components/Button";
 import SelectField from "@/shared-ui/components/SelectField";
 import {
@@ -38,6 +39,7 @@ interface FinanceManagerProps {
 }
 
 export function FinanceManager({ summary, transactions }: FinanceManagerProps) {
+  const { uploadImage } = useMediaApi();
   const [state, formAction, isPending] = useActionState(
     recordTransactionAction,
     INITIAL_STATE,
@@ -58,31 +60,19 @@ export function FinanceManager({ summary, transactions }: FinanceManagerProps) {
     setUploadFeedback(null);
 
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("folder", "receipts");
-
-      const response = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
+      const result = await uploadImage({
+        file,
+        folder: "receipts",
       });
-
-      const payload = (await response.json()) as {
-        url?: string;
-        error?: string;
-      };
-
-      if (!response.ok || !payload.url) {
-        setUploadFeedback(payload.error ?? "Gagal mengunggah bukti struk.");
+      if (!result.ok) {
+        setUploadFeedback(result.error);
         return;
       }
 
-      setReceiptUrl(payload.url);
+      setReceiptUrl(result.url);
       setUploadFeedback(
         "Bukti struk berhasil dikonversi ke WebP dan diunggah.",
       );
-    } catch {
-      setUploadFeedback("Terjadi kesalahan jaringan saat mengunggah struk.");
     } finally {
       setUploadingReceipt(false);
     }

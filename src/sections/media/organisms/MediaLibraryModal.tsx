@@ -3,6 +3,7 @@
 import { Check, Search, Upload, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
+import { useMediaApi } from "@/modules/media/presentation/hooks/useMediaApi";
 import { Button } from "@/shared-ui/components/Button";
 import TextField from "@/shared-ui/components/TextField";
 
@@ -29,6 +30,7 @@ export function MediaLibraryModal({
   onSelect,
   onClose,
 }: MediaLibraryModalProps) {
+  const { uploadImage } = useMediaApi();
   const [items, setItems] = useState<readonly MediaItem[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [altText, setAltText] = useState("");
@@ -102,28 +104,18 @@ export function MediaLibraryModal({
     setUploading(true);
     setFeedback(null);
     try {
-      const fd = new FormData();
-      fd.append("file", file);
-      fd.append("folder", folder);
-
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        credentials: "include",
-        body: fd,
+      const result = await uploadImage({
+        file,
+        folder,
       });
-      const data = (await res.json()) as {
-        url?: string;
-        error?: string;
-      };
-
-      if (!res.ok || !data.url) {
-        setFeedback(data.error ?? "Gagal mengunggah gambar WebP.");
+      if (!result.ok) {
+        setFeedback(result.error);
         return;
       }
 
       const uploadedItem: MediaItem = {
         id: `local-${Date.now()}`,
-        url: data.url,
+        url: result.url,
         alt: resolvedAlt,
         fileName: file.name,
       };
