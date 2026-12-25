@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { CACHE_TAGS } from "@/core/constants/cache-tags";
 import { getCmsContainer } from "@/core/di/container";
 import { AuthError } from "@/core/errors/AuthError";
@@ -64,6 +64,9 @@ export async function recordTransactionAction(
       actorRole: actor.role,
     });
     revalidateTag(CACHE_TAGS.FINANCE_LEDGER, "max");
+    revalidatePath("/dashboard/keuangan");
+    revalidatePath("/program/keuangan");
+    revalidatePath("/");
     return {
       ok: true,
       message: "Transaksi kas berhasil dicatat dan dipublikasikan.",
@@ -92,4 +95,7 @@ export async function deleteTransactionAction(
     actorRole: actor.role,
   });
   revalidateTag(CACHE_TAGS.FINANCE_LEDGER, "max");
+  revalidatePath("/dashboard/keuangan");
+  revalidatePath("/program/keuangan");
+  revalidatePath("/");
 }

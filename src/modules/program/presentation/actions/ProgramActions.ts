@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { CACHE_TAGS } from "@/core/constants/cache-tags";
 import { getCmsContainer } from "@/core/di/container";
 import { AuthError } from "@/core/errors/AuthError";
@@ -69,6 +69,12 @@ export async function upsertPriorityProgramAction(
       actorRole: actor.role,
     });
     revalidateTag(CACHE_TAGS.PRIORITY_PROGRAMS, "max");
+    revalidatePath("/dashboard/program");
+    revalidatePath("/program/kegiatan");
+    revalidatePath("/");
+  revalidatePath("/dashboard/program");
+  revalidatePath("/program/kegiatan");
+  revalidatePath("/");
     return { ok: true, message: "Program Prioritas berhasil disimpan." };
   } catch (error: unknown) {
     if (error instanceof AuthError || error instanceof ProgramValidationError) {
@@ -95,6 +101,9 @@ export async function deletePriorityProgramAction(
     actorRole: actor.role,
   });
   revalidateTag(CACHE_TAGS.PRIORITY_PROGRAMS, "max");
+  revalidatePath("/dashboard/program");
+  revalidatePath("/program/kegiatan");
+  revalidatePath("/");
 }
 
 export async function upsertActivityScheduleAction(
@@ -159,6 +168,12 @@ export async function upsertActivityScheduleAction(
       actorRole: actor.role,
     });
     revalidateTag(CACHE_TAGS.ACTIVITY_SCHEDULES, "max");
+    revalidatePath("/dashboard/program");
+    revalidatePath("/program/kegiatan");
+    revalidatePath("/");
+  revalidatePath("/dashboard/program");
+  revalidatePath("/program/kegiatan");
+  revalidatePath("/");
     return { ok: true, message: "Agenda Kegiatan berhasil disimpan." };
   } catch (error: unknown) {
     if (!(error instanceof AuthError)) {
@@ -190,4 +205,7 @@ export async function deleteActivityScheduleAction(
     actorRole: actor.role,
   });
   revalidateTag(CACHE_TAGS.ACTIVITY_SCHEDULES, "max");
+  revalidatePath("/dashboard/program");
+  revalidatePath("/program/kegiatan");
+  revalidatePath("/");
 }

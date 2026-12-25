@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { headers } from "next/headers";
 import { CACHE_TAGS } from "@/core/constants/cache-tags";
 import { getCmsContainer } from "@/core/di/container";
@@ -81,6 +81,12 @@ export async function submitDonationAction(
       paymentRef: emptyToUndefined(parsed.data.paymentRef) ?? null,
     });
     revalidateTag(CACHE_TAGS.RECENT_DONATIONS, "max");
+    revalidatePath("/dashboard/crowdfunding");
+    revalidatePath("/program/crowdfunding");
+    revalidatePath("/");
+  revalidatePath("/dashboard/crowdfunding");
+  revalidatePath("/program/crowdfunding");
+  revalidatePath("/");
     return {
       ok: true,
       message:
@@ -147,6 +153,12 @@ export async function saveCampaignAction(
       actorRole: actor.role,
     });
     revalidateTag(CACHE_TAGS.CROWDFUNDING_CAMPAIGNS, "max");
+    revalidatePath("/dashboard/crowdfunding");
+    revalidatePath("/program/crowdfunding");
+    revalidatePath("/");
+  revalidatePath("/dashboard/crowdfunding");
+  revalidatePath("/program/crowdfunding");
+  revalidatePath("/");
     return { ok: true, message: "Kampanye crowdfunding berhasil disimpan." };
   } catch (error: unknown) {
     if (error instanceof AuthError || error instanceof InvalidMoneyError) {
@@ -174,8 +186,24 @@ export async function verifyDonationAction(
       actorRole: actor.role,
     });
     revalidateTag(CACHE_TAGS.CROWDFUNDING_CAMPAIGNS, "max");
+    revalidatePath("/dashboard/crowdfunding");
+    revalidatePath("/program/crowdfunding");
+    revalidatePath("/");
+  revalidatePath("/dashboard/crowdfunding");
+  revalidatePath("/program/crowdfunding");
+  revalidatePath("/");
     revalidateTag(CACHE_TAGS.RECENT_DONATIONS, "max");
+    revalidatePath("/dashboard/crowdfunding");
+    revalidatePath("/program/crowdfunding");
+    revalidatePath("/");
+  revalidatePath("/dashboard/crowdfunding");
+  revalidatePath("/program/crowdfunding");
+  revalidatePath("/");
     revalidateTag(CACHE_TAGS.FINANCE_LEDGER, "max");
+    revalidatePath("/dashboard/keuangan");
+    revalidatePath("/program/keuangan");
+  revalidatePath("/dashboard/keuangan");
+  revalidatePath("/program/keuangan");
     return {
       ok: true,
       message:
@@ -207,6 +235,12 @@ export async function rejectDonationAction(
       actorRole: actor.role,
     });
     revalidateTag(CACHE_TAGS.RECENT_DONATIONS, "max");
+    revalidatePath("/dashboard/crowdfunding");
+    revalidatePath("/program/crowdfunding");
+    revalidatePath("/");
+  revalidatePath("/dashboard/crowdfunding");
+  revalidatePath("/program/crowdfunding");
+  revalidatePath("/");
     return { ok: true, message: "Donasi ditandai sebagai ditolak (REJECTED)." };
   } catch (error: unknown) {
     if (error instanceof AuthError || error instanceof DonationDomainError) {

@@ -7,7 +7,7 @@ export const instant = false;
 export default async function DashboardTimelinePage() {
   await requireAdminSession(["SUPER_ADMIN", "ADMIN_LTMNU"]);
   const { organizationTimelineRepository } = getCmsContainer();
-  const items = await organizationTimelineRepository.listAll();
+  const items = await organizationTimelineRepository.seedDefaultsIfEmpty();
 
   return <OrgTimelineSection items={items} />;
 }
