@@ -167,7 +167,7 @@ export function AdminTopbar({ userEmail, userRole }: AdminTopbarProps) {
   }, [isOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/20 bg-[#16734f]/90 px-4 py-3 text-white shadow-[0_8px_24px_rgba(6,77,54,0.18)] backdrop-blur-xl backdrop-saturate-150 md:border-slate-200/90 md:bg-white md:px-6 md:text-slate-900 md:shadow-none md:backdrop-blur-none print:hidden">
+    <header className="z-40 shrink-0 border-b border-white/20 bg-[#16734f]/90 px-4 py-3 text-white shadow-[0_8px_24px_rgba(6,77,54,0.18)] backdrop-blur-xl backdrop-saturate-150 md:border-slate-200/90 md:bg-white md:px-6 md:text-slate-900 md:shadow-none md:backdrop-blur-none print:hidden">
       <div className="flex min-w-0 items-center justify-between gap-3 md:gap-4">
         {/* LEFT SECTION: PAGE TITLE */}
         <div className="min-w-0">

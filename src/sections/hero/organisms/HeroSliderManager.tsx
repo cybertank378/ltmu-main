@@ -79,11 +79,11 @@ export function HeroSliderManager({ slides }: HeroSliderManagerProps) {
   }
 
   return (
-    <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-12">
-      {/* Left: Compact Form (5 cols) */}
+    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+      {/* Left: Compact Form */}
       <section
         ref={formSectionRef}
-        className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs xl:sticky xl:top-6 xl:col-span-5"
+        className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
       >
         <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
           <div>
@@ -107,7 +107,7 @@ export function HeroSliderManager({ slides }: HeroSliderManagerProps) {
           ) : null}
         </div>
 
-        <form action={formAction} className="mt-4 space-y-3.5">
+        <form action={formAction} className="mt-4 space-y-4">
           <input type="hidden" name="id" value={draft.id} />
 
           <HeroImageUploadField
@@ -226,8 +226,8 @@ export function HeroSliderManager({ slides }: HeroSliderManagerProps) {
         </form>
       </section>
 
-      {/* Right: Registered Banners Grid (7 cols) */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs xl:col-span-7">
+      {/* Right: Registered Banners Grid */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:sticky lg:top-0">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-ltmnu-200 bg-ltmnu-50 text-ltmnu-800">

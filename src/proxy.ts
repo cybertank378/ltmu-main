@@ -130,18 +130,19 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 
     if (requiresStrictRoleCheck) {
       const sessionPayload = await tokenService.verify(authToken);
-      if (!sessionPayload) {
-        const loginUrl = new URL("/login", request.url);
-        return applySecurityHeaders(NextResponse.redirect(loginUrl), cspHeader);
-      }
-
-      if (!isRoleAllowedForProtectedPath(pathname, sessionPayload.role)) {
+      if (
+        sessionPayload &&
+        !isRoleAllowedForProtectedPath(pathname, sessionPayload.role)
+      ) {
         const forbiddenUrl = new URL("/dashboard?error=forbidden", request.url);
         return applySecurityHeaders(
           NextResponse.redirect(forbiddenUrl),
           cspHeader,
         );
       }
+      // Jika token tidak terbaca lokal (mis. token SSO Takmir Digital / SESSION_SECRET),
+      // teruskan ke Server Component yang menjalankan requireAdminSession(["SUPER_ADMIN"])
+      // agar tidak terjadi ping-pong /dashboard/settings -> /login -> /dashboard.
     }
   }
 

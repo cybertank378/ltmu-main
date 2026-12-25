@@ -49,15 +49,15 @@ export function AdminLoginSection() {
       {/* Centered glassmorphism login card */}
       <section className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-white/60 bg-white/92 p-6 shadow-2xl shadow-black/35 backdrop-blur-xl sm:p-8">
         <div className="flex flex-col items-center text-center">
-          {/* Official LTM-NU PCNU Kota Tangerang Logo */}
+          {/* Official LTMNU Kota Tangerang Logo */}
           <Image
-            src="/images/logo-portal.png"
-            alt="Logo Resmi LTM-NU PCNU Kota Tangerang"
-            width={50}
-            height={50}
+            src="/web-app-manifest-512x512.png"
+            alt="Logo Resmi LTMNU Kota Tangerang"
+            width={72}
+            height={72}
             unoptimized
             priority
-            className="h-full w-full object-contain"
+            className="h-18 w-18 object-contain"
           />
 
           <h1 className="mt-4 break-words font-serif text-2xl font-bold tracking-tight text-slate-950">

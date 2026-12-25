@@ -1,10 +1,10 @@
 "use client";
 
 import { ChevronDown, LogIn, Menu, X } from "lucide-react";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/shared-ui/components/Button";
-import { LtmnuLogo } from "@/shared-ui/components/Icons";
 
 interface PublicNavbarProps {
   readonly siteName: string;
@@ -49,7 +49,15 @@ export function PublicNavbar({ siteName }: PublicNavbarProps) {
           className="h-auto gap-3 px-0 text-left hover:bg-transparent"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white p-0.5 shadow-2xs">
-            <LtmnuLogo size={28} title="Logo LTMNU Kota Tangerang" />
+            <Image
+              src="/web-app-manifest-192x192.png"
+              alt="Logo LTMNU Kota Tangerang"
+              width={36}
+              height={36}
+              unoptimized
+              priority
+              className="h-9 w-9 object-contain"
+            />
           </span>
           <span className="min-w-0">
             <span className="block truncate text-sm font-bold tracking-tight text-slate-950">
