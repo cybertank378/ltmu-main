@@ -4,7 +4,7 @@ import type { OrganizationProfileRecord } from "@/modules/organization/domain/in
 import { tryParseTiptapDoc } from "@/modules/organization/domain/value-objects/orgRichText";
 import { RichTextRenderer } from "@/sections/editorial/atoms/RichTextRenderer";
 import { Breadcrumb } from "@/sections/landing/molecules/Breadcrumb";
-import { OrgStructureMermaidCard } from "@/sections/organization/molecules/OrgStructureMermaidCard";
+import { OrgStructureChart } from "@/sections/organization/molecules/OrgStructureChart";
 import { BoardMemberFilter } from "@/sections/organization/organisms/BoardMemberFilter";
 
 interface OrgProfilePublicSectionProps {
@@ -188,8 +188,9 @@ export function OrgProfilePublicSection({
         <BoardMemberFilter members={members} />
       </section>
 
-      <OrgStructureMermaidCard
+      <OrgStructureChart
         organizationName={orgName}
+        periodLabel="Masa Khidmat 2026–2031"
         boardMembers={members}
         subtitle="Visualisasi hierarki kepengurusan resmi LTMNU Kota Tangerang."
       />
