@@ -1,5 +1,7 @@
+import { revalidatePath, revalidateTag } from "next/cache";
 import type { NextRequest, NextResponse } from "next/server";
 import { BaseController } from "@/core/base/BaseController";
+import { CACHE_TAGS } from "@/core/constants/cache-tags";
 import type { CrowdfundingService } from "@/modules/crowdfunding/application/services/CrowdfundingService";
 import {
   approveGoodsClaimSchema,
@@ -55,6 +57,10 @@ export class CrowdfundingController extends BaseController {
       return this.fail(result.getError());
     }
 
+    revalidateTag(CACHE_TAGS.CROWDFUNDING_CAMPAIGNS, { expire: 0 });
+    revalidatePath("/dashboard/crowdfunding");
+    revalidatePath("/program/crowdfunding");
+    revalidatePath("/");
     return this.created(result.getValue());
   }
 
