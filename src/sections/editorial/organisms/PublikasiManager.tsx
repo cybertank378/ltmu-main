@@ -97,75 +97,55 @@ export function PublikasiManager({
       </div>
 
       {activeTab === "posts" ? (
-        <div className="space-y-6">
-          <section className="rounded-2xl border border-slate-200 bg-white p-6">
-            <h2 className="text-base font-bold text-slate-950">
-              Editor Berita / Khutbah Jumat (Tiptap JSON) &amp; Panel SEO
-            </h2>
-            <form
-              action={postAction}
-              className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2"
-            >
-              <SelectField
-                id="post-type"
-                name="type"
-                label="Jenis Publikasi"
-                defaultValue="NEWS"
-                options={POST_TYPE_OPTIONS}
-              />
-              <SelectField
-                id="post-status"
-                name="status"
-                label="Workflow Editorial"
-                value={status}
-                onChange={(e) => setStatus(e.target.value)}
-                options={statusOptions}
-              />
+        <div className="space-y-5">
+          <form
+            action={postAction}
+            className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12"
+          >
+            {/* Kolom Kiri: Area Menulis Utama */}
+            <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-8">
+              <div className="border-b border-slate-100 pb-3">
+                <h2 className="text-base font-bold text-slate-950">
+                  Editor Berita / Khutbah Jumat
+                </h2>
+                <p className="mt-0.5 text-xs text-slate-500">
+                  Tulis judul, ringkasan, dan konten utama menggunakan Tiptap
+                  editor (auto-save lokal).
+                </p>
+              </div>
 
-              {status === "SCHEDULED" ? (
-                <div className="md:col-span-2">
-                  <TextField
-                    id="post-scheduled-at"
-                    name="scheduledAt"
-                    type="datetime-local"
-                    label="Jadwal Tayang Otomatis (WIB)"
-                    required
-                  />
-                </div>
-              ) : null}
-
-              <TextField
-                id="post-title"
-                name="title"
-                label="Judul Artikel / Khutbah"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                required
-              />
-              <TextField
-                id="post-slug"
-                name="slug"
-                label="Custom Slug (Opsional)"
-                value={slug}
-                onChange={(e) => setSlug(e.target.value)}
-                placeholder="otomatis-dari-judul"
-              />
-
-              <div className="md:col-span-2">
-                <TextAreaField
-                  id="post-excerpt"
-                  name="excerpt"
-                  label="Ringkasan (Excerpt)"
-                  rows={2}
-                  value={excerpt}
-                  onChange={(e) => setExcerpt(e.target.value)}
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                <TextField
+                  id="post-title"
+                  name="title"
+                  label="Judul Artikel / Khutbah"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
                   required
+                />
+                <TextField
+                  id="post-slug"
+                  name="slug"
+                  label="Custom Slug (Opsional)"
+                  value={slug}
+                  onChange={(e) => setSlug(e.target.value)}
+                  placeholder="otomatis-dari-judul"
                 />
               </div>
 
-              <div className="space-y-1.5 md:col-span-2">
+              <TextAreaField
+                id="post-excerpt"
+                name="excerpt"
+                label="Ringkasan (Excerpt)"
+                rows={2}
+                value={excerpt}
+                onChange={(e) => setExcerpt(e.target.value)}
+                required
+              />
+
+              <div className="space-y-1.5">
                 <p className="text-xs font-semibold text-slate-700">
-                  Konten Utama (Tiptap JSON Terstruktur — Auto-Save Lokal)
+                  Konten Utama (Tiptap Rich Text)
                 </p>
                 <TextField
                   name="bodyText"
@@ -173,52 +153,123 @@ export function PublikasiManager({
                   value={bodyJson}
                   readOnly
                 />
-                <RichTextEditor onChangeJson={setBodyJson} />
+                <RichTextEditor
+                  minHeightClass="min-h-60"
+                  onChangeJson={setBodyJson}
+                />
+              </div>
+            </section>
+
+            {/* Kolom Kanan: Panel Publikasi, Cover & SEO */}
+            <aside className="space-y-4 lg:sticky lg:top-0 lg:col-span-4">
+              {/* Status & Simpan */}
+              <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+                <h3 className="text-xs font-bold tracking-wider text-slate-700 uppercase">
+                  Pengaturan Tayang
+                </h3>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
+                  <SelectField
+                    id="post-type"
+                    name="type"
+                    label="Jenis Publikasi"
+                    defaultValue="NEWS"
+                    options={POST_TYPE_OPTIONS}
+                  />
+                  <SelectField
+                    id="post-status"
+                    name="status"
+                    label="Workflow Editorial"
+                    value={status}
+                    onChange={(e) => setStatus(e.target.value)}
+                    options={statusOptions}
+                  />
+                </div>
+
+                {status === "SCHEDULED" ? (
+                  <TextField
+                    id="post-scheduled-at"
+                    name="scheduledAt"
+                    type="datetime-local"
+                    label="Jadwal Tayang Otomatis (WIB)"
+                    required
+                  />
+                ) : null}
+
+                {postState.message ? (
+                  <output
+                    className={`block rounded-lg border px-3 py-2 text-xs font-medium ${
+                      postState.ok
+                        ? "border-emerald-200 bg-emerald-50 text-emerald-900"
+                        : "border-red-200 bg-red-50 text-red-700"
+                    }`}
+                  >
+                    {postState.message}
+                  </output>
+                ) : null}
+
+                <Button
+                  type="submit"
+                  fullWidth
+                  leftIcon={Plus}
+                  isLoading={isSavingPost}
+                >
+                  Simpan Publikasi
+                </Button>
               </div>
 
-              <div className="flex items-end gap-2">
-                <div className="flex-1">
+              {/* Gambar Cover */}
+              <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+                <h3 className="text-xs font-bold tracking-wider text-slate-700 uppercase">
+                  Gambar Cover
+                </h3>
+                <div className="grid grid-cols-[1fr_auto] items-end gap-2">
                   <TextField
                     id="post-cover-url"
                     name="coverImageUrl"
                     label="URL Cover WebP"
+                    placeholder="https://cdn..."
                     value={coverUrl}
                     onChange={(e) => setCoverUrl(e.target.value)}
                   />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    leftIcon={ImagePlus}
+                    className="h-[42px] shrink-0"
+                    onClick={() => setMediaTarget("cover")}
+                  >
+                    Media
+                  </Button>
                 </div>
-                <Button
-                  type="button"
-                  variant="outline"
-                  leftIcon={ImagePlus}
-                  onClick={() => setMediaTarget("cover")}
-                >
-                  Media
-                </Button>
+                <TextField
+                  id="post-cover-alt"
+                  name="coverImageAlt"
+                  label="Alt Text Cover"
+                  value={coverAlt}
+                  onChange={(e) => setCoverAlt(e.target.value)}
+                  placeholder="Deskripsi singkat gambar"
+                />
               </div>
-              <TextField
-                id="post-cover-alt"
-                name="coverImageAlt"
-                label="Alt Text Cover"
-                value={coverAlt}
-                onChange={(e) => setCoverAlt(e.target.value)}
-                placeholder="Deskripsi gambar untuk SEO & aksesibilitas"
-              />
 
-              <TextField
-                id="post-meta-title"
-                name="metaTitle"
-                label="SEO Meta Title (Ideal <= 60 karakter)"
-                value={metaTitle}
-                onChange={(e) => setMetaTitle(e.target.value)}
-              />
-              <TextField
-                id="post-meta-desc"
-                name="metaDescription"
-                label="SEO Meta Description (Ideal 120-160 karakter)"
-                value={metaDescription}
-                onChange={(e) => setMetaDescription(e.target.value)}
-              />
-              <div className="md:col-span-2">
+              {/* Panel SEO */}
+              <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+                <h3 className="text-xs font-bold tracking-wider text-slate-700 uppercase">
+                  Optimasi SEO
+                </h3>
+                <TextField
+                  id="post-meta-title"
+                  name="metaTitle"
+                  label="SEO Meta Title (≤ 60 karakter)"
+                  value={metaTitle}
+                  onChange={(e) => setMetaTitle(e.target.value)}
+                />
+                <TextField
+                  id="post-meta-desc"
+                  name="metaDescription"
+                  label="SEO Meta Description (120–160 karakter)"
+                  value={metaDescription}
+                  onChange={(e) => setMetaDescription(e.target.value)}
+                />
                 <SeoSnippetPreview
                   title={metaTitle || title}
                   slug={
@@ -231,26 +282,8 @@ export function PublikasiManager({
                   description={metaDescription || excerpt}
                 />
               </div>
-
-              {postState.message ? (
-                <output
-                  className={`md:col-span-2 block rounded-lg px-3 py-2 text-xs font-medium ${
-                    postState.ok
-                      ? "bg-emerald-50 text-emerald-900"
-                      : "bg-red-50 text-red-700"
-                  }`}
-                >
-                  {postState.message}
-                </output>
-              ) : null}
-
-              <div className="md:col-span-2 flex justify-end">
-                <Button type="submit" leftIcon={Plus} isLoading={isSavingPost}>
-                  Simpan Publikasi
-                </Button>
-              </div>
-            </form>
-          </section>
+            </aside>
+          </form>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {posts.map((post) => (

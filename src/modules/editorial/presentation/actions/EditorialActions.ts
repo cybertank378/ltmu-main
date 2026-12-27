@@ -1,9 +1,10 @@
 "use server";
 
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { CACHE_TAGS } from "@/core/constants/cache-tags";
 import { getCmsContainer } from "@/core/di/container";
 import { AuthError } from "@/core/errors/AuthError";
+import { logger } from "@/libs/logger";
 import {
   parseRichTextDocument,
   type RichTextDocument,
@@ -121,19 +122,23 @@ export async function savePostAction(
       actorRole: actor.role,
     });
 
-    revalidateTag(CACHE_TAGS.POSTS, "max");
+    updateTag(CACHE_TAGS.POSTS);
+    updateTag(`post-${saved.slug}`);
     revalidatePath("/dashboard/publikasi");
     revalidatePath("/publikasi");
+    revalidatePath(`/publikasi/${saved.slug}`);
     revalidatePath("/");
-  revalidatePath("/dashboard/publikasi");
-  revalidatePath("/publikasi");
-  revalidatePath("/");
-    revalidateTag(`post-${saved.slug}`, "max");
+    revalidatePath("/id");
+    revalidatePath("/en");
     return {
       ok: true,
       message: `Publikasi "${saved.title}" berhasil disimpan (${saved.status}).`,
     };
   } catch (error: unknown) {
+    logger.error("save_post_failed", {
+      error: error instanceof Error ? error.message : String(error),
+      actorId: actor.id,
+    });
     return {
       ok: false,
       message:
@@ -158,12 +163,15 @@ export async function deletePostAction(formData: FormData): Promise<void> {
     actorRole: actor.role,
   });
 
-  revalidateTag(CACHE_TAGS.POSTS, "max");
+  updateTag(CACHE_TAGS.POSTS);
   revalidatePath("/dashboard/publikasi");
   revalidatePath("/publikasi");
   revalidatePath("/");
+  revalidatePath("/id");
+  revalidatePath("/en");
   if (deletedSlug) {
-    revalidateTag(`post-${deletedSlug}`, "max");
+    updateTag(`post-${deletedSlug}`);
+    revalidatePath(`/publikasi/${deletedSlug}`);
   }
 }
 
@@ -217,13 +225,15 @@ export async function saveGalleryItemAction(
       actorId: actor.id,
       actorRole: actor.role,
     });
-    revalidateTag(CACHE_TAGS.GALLERY_ITEMS, "max");
+    updateTag(CACHE_TAGS.GALLERY_ITEMS);
     revalidatePath("/dashboard/publikasi");
     revalidatePath("/publikasi");
-  revalidatePath("/dashboard/publikasi");
-  revalidatePath("/publikasi");
     return { ok: true, message: "Foto galeri dokumentasi berhasil disimpan." };
   } catch (error: unknown) {
+    logger.error("save_gallery_failed", {
+      error: error instanceof Error ? error.message : String(error),
+      actorId: actor.id,
+    });
     return {
       ok: false,
       message:
@@ -249,7 +259,7 @@ export async function deleteGalleryItemAction(
     actorId: actor.id,
     actorRole: actor.role,
   });
-  revalidateTag(CACHE_TAGS.GALLERY_ITEMS, "max");
+  updateTag(CACHE_TAGS.GALLERY_ITEMS);
   revalidatePath("/dashboard/publikasi");
   revalidatePath("/publikasi");
 }
