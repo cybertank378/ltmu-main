@@ -13,6 +13,7 @@ export interface AdminSessionActor {
   readonly id: string;
   readonly email: string;
   readonly role: UserRole;
+  readonly masjidId?: string | null;
 }
 
 const tokenService = new JoseTokenService(env.JWT_SECRET, "8h");
@@ -24,7 +25,9 @@ function createAuthProxyService(): AuthProxyService {
 
 export async function getAdminSession(): Promise<AdminSessionActor | null> {
   const cookieStore = await cookies();
-  const token = cookieStore.get(env.AUTH_COOKIE_NAME)?.value;
+  const token =
+    cookieStore.get(env.AUTH_COOKIE_NAME)?.value ??
+    cookieStore.get(env.SSO_AUTH_COOKIE_NAME)?.value;
   if (!token || token.trim().length === 0) {
     return null;
   }
@@ -45,6 +48,7 @@ export async function getAdminSession(): Promise<AdminSessionActor | null> {
       id: upstreamUser.id,
       email: upstreamUser.email,
       role: mappedRole,
+      masjidId: upstreamUser.masjidId ?? null,
     };
   }
 

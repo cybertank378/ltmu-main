@@ -1,5 +1,6 @@
 import type { PrismaClient } from "@/generated/prisma/client";
 import { prisma as defaultPrisma } from "@/libs/prisma";
+import { resolveLocalUserId } from "@/libs/resolveLocalUserId";
 import type {
   ContactCategoryType,
   ContactInboxStatus,
@@ -87,13 +88,17 @@ export class PrismaContactRepository implements ContactRepository {
     status: ContactInboxStatus,
     repliedById?: string | null,
   ): Promise<ContactSubmissionRecord> {
+    const resolvedRepliedById =
+      status === "REPLIED" && repliedById
+        ? await resolveLocalUserId(this.prisma, repliedById)
+        : null;
     const row = await this.prisma.contactSubmission.update({
       where: { id },
       data: {
         status,
         ...(status === "REPLIED"
           ? {
-              repliedById: repliedById ?? null,
+              repliedById: resolvedRepliedById,
               repliedAt: new Date(),
             }
           : {}),

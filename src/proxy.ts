@@ -74,7 +74,9 @@ function isRoleAllowedForProtectedPath(
     pathname === "/dashboard/settings" ||
     pathname.startsWith("/dashboard/settings/") ||
     pathname === "/dashboard/audit-log" ||
-    pathname.startsWith("/dashboard/audit-log/")
+    pathname.startsWith("/dashboard/audit-log/") ||
+    pathname === "/dashboard/keamanan" ||
+    pathname.startsWith("/dashboard/keamanan/")
   ) {
     return role === "SUPER_ADMIN";
   }
@@ -121,7 +123,9 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   }
 
   if (isProtectedDashboardPath(pathname)) {
-    const authToken = request.cookies.get(AUTH_COOKIE_NAME)?.value;
+    const authToken =
+      request.cookies.get(AUTH_COOKIE_NAME)?.value ??
+      request.cookies.get(env.SSO_AUTH_COOKIE_NAME)?.value;
     if (!authToken || authToken.trim().length === 0) {
       const loginUrl = new URL("/login", request.url);
       return applySecurityHeaders(NextResponse.redirect(loginUrl), cspHeader);
@@ -131,7 +135,9 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
       pathname === "/dashboard/settings" ||
       pathname.startsWith("/dashboard/settings/") ||
       pathname === "/dashboard/audit-log" ||
-      pathname.startsWith("/dashboard/audit-log/");
+      pathname.startsWith("/dashboard/audit-log/") ||
+      pathname === "/dashboard/keamanan" ||
+      pathname.startsWith("/dashboard/keamanan/");
 
     if (requiresStrictRoleCheck) {
       const sessionPayload = await tokenService.verify(authToken);

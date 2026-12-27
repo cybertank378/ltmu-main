@@ -1,6 +1,7 @@
 import { buildLegacyCashbookRef } from "@/core/constants/finance";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { prisma as defaultPrisma } from "@/libs/prisma";
+import { resolveLocalUserId } from "@/libs/resolveLocalUserId";
 import type {
   CreateFinancialTransactionData,
   FinanceRepository,
@@ -68,6 +69,7 @@ export class PrismaFinanceRepository implements FinanceRepository {
     data: CreateFinancialTransactionData,
   ): Promise<FinancialTransactionRecord> {
     const row = await this.prisma.$transaction(async (tx) => {
+      const recordedById = await resolveLocalUserId(tx, data.recordedById);
       const created = await tx.financialTransaction.create({
         data: {
           type: data.type,
@@ -78,7 +80,7 @@ export class PrismaFinanceRepository implements FinanceRepository {
           receiptUrl: data.receiptUrl ?? null,
           receiptAlt: data.receiptAlt ?? null,
           referenceNo: data.referenceNo ?? null,
-          recordedById: data.recordedById,
+          recordedById,
         },
       });
 

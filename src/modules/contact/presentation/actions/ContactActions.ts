@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidateTag } from "next/cache";
+import { updateTag } from "next/cache";
 import { headers } from "next/headers";
 import { CACHE_TAGS } from "@/core/constants/cache-tags";
 import { getCmsContainer } from "@/core/di/container";
@@ -84,7 +84,7 @@ export async function submitContactAction(
       subject: `${subjectPrefix}${parsed.data.subject}`,
       message: parsed.data.message,
     });
-    revalidateTag(CACHE_TAGS.CONTACT_INBOX, "max");
+    updateTag(CACHE_TAGS.CONTACT_INBOX);
     return {
       ok: true,
       message:
@@ -121,7 +121,7 @@ export async function updateContactStatusAction(
       actorId: actor.id,
       actorRole: actor.role,
     });
-    revalidateTag(CACHE_TAGS.CONTACT_INBOX, "max");
+    updateTag(CACHE_TAGS.CONTACT_INBOX);
     return { ok: true, message: "Status pesan berhasil diperbarui." };
   } catch (error: unknown) {
     return {
