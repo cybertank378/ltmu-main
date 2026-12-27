@@ -10,6 +10,7 @@ import {
   createContentSchema,
   updateContentSchema,
 } from "@/modules/cms/infrastructure/validators/content.validator";
+import { getAdminSession } from "@/security/adminSession";
 import { isAllowedMutationOrigin } from "@/shared/lib/api/apiCsrf";
 
 const tokenService = new JoseTokenService(env.JWT_SECRET, "8h");
@@ -25,17 +26,27 @@ export class ContentController extends BaseController {
   private async resolveActor(
     request: NextRequest,
   ): Promise<ContentActorContext | null> {
-    const token = request.cookies.get(env.AUTH_COOKIE_NAME)?.value;
-    if (!token) {
+    const token =
+      request.cookies.get(env.AUTH_COOKIE_NAME)?.value ??
+      request.cookies.get(env.SSO_AUTH_COOKIE_NAME)?.value;
+    if (token) {
+      const payload = await tokenService.verify(token);
+      if (payload) {
+        return {
+          userId: payload.sub,
+          role: payload.role,
+        };
+      }
+    }
+
+    const adminSession = await getAdminSession();
+    if (!adminSession) {
       return null;
     }
-    const payload = await tokenService.verify(token);
-    if (!payload) {
-      return null;
-    }
+
     return {
-      userId: payload.sub,
-      role: payload.role,
+      userId: adminSession.id,
+      role: adminSession.role,
     };
   }
 
