@@ -60,6 +60,33 @@ export class PrismaPublicationRepository implements PublicationRepository {
     this.prisma = prisma;
   }
 
+  private async resolveLocalUserId(preferredUserId: string): Promise<string> {
+    // Autentikasi SSO berasal dari Takmir Digital sehingga actorId belum tentu
+    // terdaftar di tabel lokal User (yang menjadi FK Post.authorId & GalleryItem.uploadedById).
+    const directUser = await this.prisma.user.findUnique({
+      where: { id: preferredUserId },
+      select: { id: true },
+    });
+    if (directUser) {
+      return directUser.id;
+    }
+
+    const fallbackAdmin = await this.prisma.user.findFirst({
+      where: {
+        role: { in: ["SUPER_ADMIN", "ADMIN_LTMNU"] },
+      },
+      orderBy: { createdAt: "asc" },
+      select: { id: true },
+    });
+    if (fallbackAdmin) {
+      return fallbackAdmin.id;
+    }
+
+    throw new Error(
+      "Akun admin lokal tidak ditemukan pada database untuk relasi penulis publikasi.",
+    );
+  }
+
   public async listPosts(filter?: {
     readonly type?: PublicationPostType;
     readonly status?: PublicationPostStatus;
@@ -131,6 +158,8 @@ export class PrismaPublicationRepository implements PublicationRepository {
       return mapPost(updated);
     }
 
+    const authorId = await this.resolveLocalUserId(data.authorId);
+
     const created = await this.prisma.post.create({
       data: {
         type: data.type,
@@ -142,7 +171,7 @@ export class PrismaPublicationRepository implements PublicationRepository {
         coverImageAlt: data.coverImageAlt ?? null,
         status: data.status,
         publishedAt: data.publishedAt ?? null,
-        authorId: data.authorId,
+        authorId,
         metaTitle: data.metaTitle ?? null,
         metaDescription: data.metaDescription ?? null,
         ogImageUrl: data.ogImageUrl ?? null,
@@ -191,6 +220,8 @@ export class PrismaPublicationRepository implements PublicationRepository {
       });
     }
 
+    const uploadedById = await this.resolveLocalUserId(data.uploadedById);
+
     return this.prisma.galleryItem.create({
       data: {
         title: data.title,
@@ -201,7 +232,7 @@ export class PrismaPublicationRepository implements PublicationRepository {
         eventDate: data.eventDate ?? null,
         sortOrder: data.sortOrder,
         isPublished: data.isPublished,
-        uploadedById: data.uploadedById,
+        uploadedById,
       },
     });
   }
