@@ -33,18 +33,35 @@ export async function generateMetadata({
     };
   }
 
-  return buildPublicMetadata({
+  const explicitImage = post.ogImageUrl || post.coverImageUrl;
+  const metadata = buildPublicMetadata({
     type: "article",
     title: post.metaTitle || post.title,
     description: post.metaDescription || post.excerpt,
     path: `/publikasi/${post.slug}`,
     canonicalUrl: post.canonicalUrl,
-    image: post.ogImageUrl || post.coverImageUrl,
+    image: explicitImage,
     imageAlt: post.coverImageAlt || post.title,
     publishedTime: (post.publishedAt ?? post.updatedAt).toISOString(),
     modifiedTime: post.updatedAt.toISOString(),
     authors: [SITE_NAME],
   });
+
+  // Jika artikel tidak memiliki cover image, biarkan Next.js otomatis memakai
+  // route hashed opengraph-image.tsx (menghindari 404 pada path statis).
+  if (!explicitImage) {
+    return {
+      ...metadata,
+      openGraph: metadata.openGraph
+        ? { ...metadata.openGraph, images: undefined }
+        : undefined,
+      twitter: metadata.twitter
+        ? { ...metadata.twitter, images: undefined }
+        : undefined,
+    };
+  }
+
+  return metadata;
 }
 
 async function PublikasiDetailContent({ params }: PublikasiDetailPageProps) {
@@ -67,7 +84,9 @@ async function PublikasiDetailContent({ params }: PublikasiDetailPageProps) {
     .filter((item) => item.slug !== post.slug && item.type === post.type)
     .slice(0, 3);
 
-  const articleUrl = `${SITE_URL}/publikasi/${post.slug}`;
+  const articleUrl = post.canonicalUrl
+    ? toAbsoluteHttpsUrl(post.canonicalUrl)
+    : `${SITE_URL}/publikasi/${post.slug}`;
   const articleImage = toAbsoluteHttpsUrl(
     post.ogImageUrl || post.coverImageUrl,
   );
