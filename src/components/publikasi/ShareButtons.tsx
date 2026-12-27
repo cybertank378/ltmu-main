@@ -1,8 +1,17 @@
 "use client";
 
-import { Check, Link2, MessageCircle, Send, Share2 } from "lucide-react";
+import {
+  AtSign,
+  Check,
+  Globe,
+  Link2,
+  MessageCircle,
+  Send,
+  Share2,
+} from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { SITE_NAME, toAbsoluteHttpsUrl } from "@/core/seo/metadata";
 import { Button } from "@/shared-ui/components/Button";
 
 export interface ShareButtonsProps {
@@ -33,30 +42,6 @@ function copyWithFallback(text: string): boolean {
   }
 }
 
-function FacebookIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-4 w-4 fill-current"
-      aria-hidden="true"
-    >
-      <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22h3.4z" />
-    </svg>
-  );
-}
-
-function XIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-4 w-4 fill-current"
-      aria-hidden="true"
-    >
-      <path d="M18.9 2H22l-6.8 7.8L23 22h-6.1l-4.8-6.4L6.4 22H3.3l7.3-8.4L1 2h6.3l4.3 5.8L18.9 2zm-1.1 18.2h1.7L6.3 3.7H4.5l13.3 16.5z" />
-    </svg>
-  );
-}
-
 export function ShareButtons({
   title,
   url,
@@ -78,18 +63,19 @@ export function ShareButtons({
     };
   }, []);
 
+  const safeUrl = toAbsoluteHttpsUrl(url);
   const shortDescription = description?.trim();
   const whatsappMessage = shortDescription
-    ? `${title}\n\n${shortDescription}\n\n${url}`
-    : `${title}\n\n${url}`;
+    ? `${title}\n\n${shortDescription}\n\n${safeUrl}`
+    : `${title}\n\n${safeUrl}`;
   const socialText = shortDescription
-    ? `${title} — ${shortDescription}`
-    : title;
+    ? `${title} — ${shortDescription} | ${SITE_NAME}`
+    : `${title} | ${SITE_NAME}`;
 
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(whatsappMessage)}`;
-  const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
-  const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`;
-  const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(socialText)}`;
+  const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(safeUrl)}`;
+  const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(safeUrl)}`;
+  const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent(safeUrl)}&text=${encodeURIComponent(socialText)}`;
 
   const handleCopyLink = async () => {
     let success = false;
@@ -99,13 +85,13 @@ export function ShareButtons({
       typeof navigator.clipboard.writeText === "function"
     ) {
       try {
-        await navigator.clipboard.writeText(url);
+        await navigator.clipboard.writeText(safeUrl);
         success = true;
       } catch {
-        success = copyWithFallback(url);
+        success = copyWithFallback(safeUrl);
       }
     } else {
-      success = copyWithFallback(url);
+      success = copyWithFallback(safeUrl);
     }
 
     if (!success) {
@@ -132,7 +118,7 @@ export function ShareButtons({
       await navigator.share({
         title,
         text: shortDescription || title,
-        url,
+        url: safeUrl,
       });
     } catch {
       // Pengguna membatalkan dialog share atau browser menolak
@@ -140,14 +126,16 @@ export function ShareButtons({
   };
 
   const shareOutlineClass =
-    "border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:bg-emerald-50 hover:text-[#0f5c3a] focus:ring-0 focus:ring-offset-0 focus-visible:ring-2 focus-visible:ring-emerald-500";
+    "h-8 w-8 border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:bg-emerald-50 hover:text-[#0f5c3a] focus:ring-0 focus:ring-offset-0 focus-visible:ring-2 focus-visible:ring-emerald-500";
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span className="inline-flex items-center gap-1.5 pr-1 text-xs font-semibold text-slate-600">
-        <Share2 size={13} className="text-emerald-700" aria-hidden="true" />
-        {label}
-      </span>
+    <div className="flex flex-wrap items-center gap-1.5">
+      {label ? (
+        <span className="inline-flex items-center gap-1.5 pr-1 text-xs font-semibold text-slate-600">
+          <Share2 size={13} className="text-emerald-700" aria-hidden="true" />
+          {label}
+        </span>
+      ) : null}
 
       <Button
         asChild
@@ -166,7 +154,7 @@ export function ShareButtons({
           title="Bagikan ke WhatsApp"
         >
           <MessageCircle
-            size={15}
+            size={14}
             className="text-emerald-600"
             aria-hidden="true"
           />
@@ -189,7 +177,7 @@ export function ShareButtons({
           aria-label="Bagikan ke Facebook"
           title="Bagikan ke Facebook"
         >
-          <FacebookIcon />
+          <Globe size={14} className="text-slate-600" aria-hidden="true" />
         </Link>
       </Button>
 
@@ -209,7 +197,7 @@ export function ShareButtons({
           aria-label="Bagikan ke X"
           title="Bagikan ke X"
         >
-          <XIcon />
+          <AtSign size={14} className="text-slate-600" aria-hidden="true" />
         </Link>
       </Button>
 
@@ -229,7 +217,7 @@ export function ShareButtons({
           aria-label="Bagikan ke Telegram"
           title="Bagikan ke Telegram"
         >
-          <Send size={15} className="text-slate-600" aria-hidden="true" />
+          <Send size={14} className="text-slate-600" aria-hidden="true" />
         </Link>
       </Button>
 
@@ -246,7 +234,7 @@ export function ShareButtons({
         title={copied ? "Tersalin!" : "Salin tautan"}
         className={
           copied
-            ? "focus:ring-0 focus:ring-offset-0 focus-visible:ring-2 focus-visible:ring-emerald-500"
+            ? "h-8 w-8 focus:ring-0 focus:ring-offset-0 focus-visible:ring-2 focus-visible:ring-emerald-500"
             : shareOutlineClass
         }
       />
