@@ -90,6 +90,7 @@ export class ContentRepository implements IContentRepository {
         slug: dto.code,
         locale: dto.locale,
         title: dto.title,
+        body: dto.body ?? null,
         seoTitle: dto.seoTitle ?? null,
         seoDescription: dto.seoDescription ?? null,
         ogImageUrl: dto.ogImageUrl ?? null,
@@ -131,6 +132,7 @@ export class ContentRepository implements IContentRepository {
           ...(dto.code !== undefined ? { slug: dto.code } : {}),
           ...(dto.locale !== undefined ? { locale: dto.locale } : {}),
           ...(dto.title !== undefined ? { title: dto.title } : {}),
+          ...(dto.body !== undefined ? { body: dto.body } : {}),
           ...(dto.seoTitle !== undefined ? { seoTitle: dto.seoTitle } : {}),
           ...(dto.seoDescription !== undefined
             ? { seoDescription: dto.seoDescription }

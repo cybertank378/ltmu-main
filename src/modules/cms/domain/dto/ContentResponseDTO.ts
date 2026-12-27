@@ -17,6 +17,7 @@ export interface ContentResponseDTO {
   readonly code: string;
   readonly locale: ContentLocale;
   readonly title: string;
+  readonly body: string | null;
   readonly seoTitle: string | null;
   readonly seoDescription: string | null;
   readonly ogImageUrl: string | null;

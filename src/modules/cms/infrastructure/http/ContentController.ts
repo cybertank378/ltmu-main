@@ -1,4 +1,4 @@
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import type { NextRequest, NextResponse } from "next/server";
 import { BaseController } from "@/core/base/BaseController";
 import { env } from "@/core/config/env";
@@ -90,7 +90,11 @@ export class ContentController extends BaseController {
       return this.fail(result.getError());
     }
 
-    revalidateTag("cms:pages", "max");
+    revalidateTag("cms:pages", { expire: 0 });
+    revalidatePath("/dashboard/contents");
+    revalidatePath("/");
+    revalidatePath("/id");
+    revalidatePath("/en");
     return this.created(result.getValue());
   }
 
@@ -118,7 +122,11 @@ export class ContentController extends BaseController {
       return this.fail(result.getError());
     }
 
-    revalidateTag("cms:pages", "max");
+    revalidateTag("cms:pages", { expire: 0 });
+    revalidatePath("/dashboard/contents");
+    revalidatePath("/");
+    revalidatePath("/id");
+    revalidatePath("/en");
     return this.ok(result.getValue());
   }
 
@@ -137,7 +145,11 @@ export class ContentController extends BaseController {
       return this.fail(result.getError());
     }
 
-    revalidateTag("cms:pages", "max");
+    revalidateTag("cms:pages", { expire: 0 });
+    revalidatePath("/dashboard/contents");
+    revalidatePath("/");
+    revalidatePath("/id");
+    revalidatePath("/en");
     return this.ok(result.getValue());
   }
 
@@ -159,7 +171,11 @@ export class ContentController extends BaseController {
       return this.fail(result.getError());
     }
 
-    revalidateTag("cms:pages", "max");
+    revalidateTag("cms:pages", { expire: 0 });
+    revalidatePath("/dashboard/contents");
+    revalidatePath("/");
+    revalidatePath("/id");
+    revalidatePath("/en");
     return this.ok(result.getValue());
   }
 }

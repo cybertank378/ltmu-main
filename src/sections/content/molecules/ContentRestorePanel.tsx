@@ -6,7 +6,11 @@ import { useContentApi } from "@/modules/cms/presentation/hooks/useContentApi";
 import { Button } from "@/shared-ui/components/Button";
 import TextField from "@/shared-ui/components/TextField";
 
-export function ContentRestorePanel() {
+export interface ContentRestorePanelProps {
+  readonly onRestored?: () => void;
+}
+
+export function ContentRestorePanel({ onRestored }: ContentRestorePanelProps) {
   const { isLoading, errorMessage, restoreContent } = useContentApi();
   const [contentId, setContentId] = useState("");
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -22,6 +26,7 @@ export function ContentRestorePanel() {
     if (ok) {
       setSuccessMessage(`Konten #${id} berhasil dipulihkan dari Sampah.`);
       setContentId("");
+      onRestored?.();
     }
   }
 

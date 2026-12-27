@@ -17,6 +17,7 @@ export interface ContentEntityProps {
   readonly code: ContentCode;
   readonly locale: ContentLocale;
   readonly title: string;
+  readonly body: string | null;
   readonly seoTitle: string | null;
   readonly seoDescription: string | null;
   readonly ogImageUrl: string | null;
@@ -46,6 +47,10 @@ export class ContentEntity extends BaseEntity<ContentEntityProps> {
 
   public get title(): string {
     return this.props.title;
+  }
+
+  public get body(): string | null {
+    return this.props.body;
   }
 
   public get seoTitle(): string | null {

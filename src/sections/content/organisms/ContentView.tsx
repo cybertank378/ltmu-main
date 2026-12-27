@@ -7,6 +7,7 @@ import { useContentApi } from "@/modules/cms/presentation/hooks/useContentApi";
 import { ContentDetailCard } from "@/sections/content/molecules/ContentDetailCard";
 import { ContentFormView } from "@/sections/content/molecules/ContentFormView";
 import { ContentHeroView } from "@/sections/content/molecules/ContentHeroView";
+import { ContentRestorePanel } from "@/sections/content/molecules/ContentRestorePanel";
 import { ContentTableView } from "@/sections/content/molecules/ContentTableView";
 import { Button } from "@/shared-ui/components/Button";
 import TextField from "@/shared-ui/components/TextField";
@@ -82,6 +83,7 @@ export function ContentView() {
 
       {mode === "create" ? (
         <ContentFormView
+          key="create-content"
           isSubmitting={isLoading}
           onCancel={() => setMode("list")}
           onSubmit={async (payload) => {
@@ -94,9 +96,13 @@ export function ContentView() {
         />
       ) : mode === "edit" && selected ? (
         <ContentFormView
+          key={selected.id}
           initialData={selected}
           isSubmitting={isLoading}
-          onCancel={() => setMode("list")}
+          onCancel={() => {
+            setSelected(null);
+            setMode("list");
+          }}
           onSubmit={async (payload) => {
             const updated = await updateContent(selected.id, payload);
             if (updated) {
@@ -201,6 +207,7 @@ export function ContentView() {
               }
             }}
           />
+          <ContentRestorePanel onRestored={() => void loadList()} />
         </div>
       )}
     </div>

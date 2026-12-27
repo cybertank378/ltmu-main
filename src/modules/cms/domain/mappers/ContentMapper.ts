@@ -18,6 +18,7 @@ export interface ContentPersistenceRecord {
   readonly slug: string;
   readonly locale: string;
   readonly title: string;
+  readonly body?: string | null;
   readonly seoTitle: string | null;
   readonly seoDescription: string | null;
   readonly ogImageUrl: string | null;
@@ -61,6 +62,7 @@ export function mapPersistenceToContentEntity(
     code: ContentCode.create(row.slug),
     locale: (row.locale === "en" ? "en" : "id") as ContentLocale,
     title: row.title,
+    body: row.body ?? null,
     seoTitle: row.seoTitle,
     seoDescription: row.seoDescription,
     ogImageUrl: row.ogImageUrl,
@@ -83,6 +85,7 @@ export function mapContentEntityToResponseDTO(
     code: entity.code.value,
     locale: entity.locale,
     title: entity.title,
+    body: entity.body,
     seoTitle: entity.seoTitle,
     seoDescription: entity.seoDescription,
     ogImageUrl: entity.ogImageUrl,
