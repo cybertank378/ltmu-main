@@ -127,10 +127,12 @@ export default async function PublicLayout({ children }: PublicLayoutProps) {
       </Suspense>
       <div className="flex-1">{children}</div>
       <PublicFooter setting={setting} />
-      <FloatingWhatsApp
-        phoneNumber={setting?.whatsappNumber ?? "6281200001234"}
-        greeting={setting?.whatsappGreeting}
-      />
+      {setting?.whatsappNumber ? (
+        <FloatingWhatsApp
+          phoneNumber={setting.whatsappNumber}
+          greeting={setting.whatsappGreeting}
+        />
+      ) : null}
       {analytics.shouldLoad && analytics.ga4MeasurementId ? (
         <GoogleAnalytics gaId={analytics.ga4MeasurementId} />
       ) : null}
