@@ -9,7 +9,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { ShareButtons } from "@/components/publikasi/ShareButtons";
-import { SITE_URL } from "@/core/seo/metadata";
+import { SITE_URL, toAbsoluteHttpsUrl } from "@/core/seo/metadata";
 import type { PostRecord } from "@/modules/editorial/domain/interfaces/EditorialInterfaces";
 import { RichTextRenderer } from "@/sections/editorial/atoms/RichTextRenderer";
 import { Breadcrumb } from "@/sections/landing/molecules/Breadcrumb";
@@ -58,7 +58,10 @@ export function EditorialDetailSection({
   isDraftMode,
   articleUrl,
 }: EditorialDetailSectionProps) {
-  const shareUrl = articleUrl ?? `${SITE_URL}/publikasi/${post.slug}`;
+  const shareUrl = post.canonicalUrl
+    ? toAbsoluteHttpsUrl(post.canonicalUrl)
+    : (articleUrl ?? `${SITE_URL}/publikasi/${post.slug}`);
+  const shareTitle = post.metaTitle || post.title;
   const shareDescription = post.metaDescription || post.excerpt || undefined;
   const authorLabel = resolveAuthorLabel(post.authorName);
   const readingMinutes = estimateReadingMinutes(post.contentJson);
@@ -122,30 +125,33 @@ export function EditorialDetailSection({
                 </p>
               ) : null}
 
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-slate-100 py-3 text-xs text-slate-500">
-                <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
-                  <User
-                    size={14}
-                    className="text-emerald-700"
-                    aria-hidden="true"
-                  />
-                  {authorLabel}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Calendar
-                    size={14}
-                    className="text-emerald-700"
-                    aria-hidden="true"
-                  />
-                  {publishedDate}
-                </span>
-              </div>
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 border-y border-slate-100 py-3 text-xs text-slate-500">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
+                    <User
+                      size={14}
+                      className="text-emerald-700"
+                      aria-hidden="true"
+                    />
+                    {authorLabel}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Calendar
+                      size={14}
+                      className="text-emerald-700"
+                      aria-hidden="true"
+                    />
+                    {publishedDate}
+                  </span>
+                </div>
 
-              <ShareButtons
-                title={post.title}
-                url={shareUrl}
-                description={shareDescription}
-              />
+                <ShareButtons
+                  title={shareTitle}
+                  url={shareUrl}
+                  description={shareDescription}
+                  label=""
+                />
+              </div>
             </header>
 
             {/* Full 16:9 Uncropped Cover Banner */}
@@ -180,7 +186,7 @@ export function EditorialDetailSection({
             {/* Bottom Share Bar */}
             <div className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-4">
               <ShareButtons
-                title={post.title}
+                title={shareTitle}
                 url={shareUrl}
                 description={shareDescription}
                 label="Bagikan artikel ini:"

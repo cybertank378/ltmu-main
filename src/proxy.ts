@@ -29,11 +29,11 @@ function buildContentSecurityPolicy(nonce: string): string {
       ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com`
       : `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob: https://cdn.ltmnukotatangerang.com https://*.ltmnukotatangerang.com https://*.tile.openstreetmap.org https://*.r2.dev https://*.amazonaws.com https://www.google-analytics.com",
+    "img-src 'self' data: blob: https://cdn.ltmnukotatangerang.com https://*.ltmnukotatangerang.com https://*.tile.openstreetmap.org https://*.r2.dev https://*.amazonaws.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com",
     "font-src 'self' data:",
     isProd
-      ? "connect-src 'self' https://cdn.ltmnukotatangerang.com https://*.tile.openstreetmap.org https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com https://*.r2.dev https://*.amazonaws.com"
-      : "connect-src 'self' https://cdn.ltmnukotatangerang.com https://*.tile.openstreetmap.org https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com https://*.r2.dev https://*.amazonaws.com ws: wss:",
+      ? "connect-src 'self' https://cdn.ltmnukotatangerang.com https://*.tile.openstreetmap.org https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com https://*.r2.dev https://*.amazonaws.com"
+      : "connect-src 'self' https://cdn.ltmnukotatangerang.com https://*.tile.openstreetmap.org https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com https://*.r2.dev https://*.amazonaws.com ws: wss:",
     "frame-src 'self' https://www.google.com https://maps.google.com",
     "object-src 'none'",
     "frame-ancestors 'none'",
