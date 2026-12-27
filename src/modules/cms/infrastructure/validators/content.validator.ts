@@ -20,6 +20,11 @@ export const createContentSchema = z.object({
   code: z.string().trim().min(2, "Kode/slug minimal 2 karakter.").max(80),
   locale: z.enum(["id", "en"]).default("id"),
   title: z.string().trim().min(3, "Judul konten minimal 3 karakter.").max(180),
+  body: z
+    .string()
+    .max(100_000, "Isi konten maksimal 100.000 karakter.")
+    .nullable()
+    .optional(),
   seoTitle: z.string().trim().max(120).nullable().optional(),
   seoDescription: z.string().trim().max(200).nullable().optional(),
   ogImageUrl: z.string().trim().nullable().optional(),

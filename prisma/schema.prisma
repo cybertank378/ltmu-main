@@ -267,6 +267,7 @@ model CmsPage {
   slug           String
   locale         CmsLocale        @default(id)
   title          String
+  body           String?          @db.Text
   seoTitle       String?
   seoDescription String?
   ogImageUrl     String?
