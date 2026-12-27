@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
+import { buildPublicMetadata } from "@/core/seo/metadata";
 import { MasjidTvSection } from "@/sections/tv/pages/MasjidTvSection";
+
+export const metadata: Metadata = buildPublicMetadata({
+  title: "Display TV Informasi Masjid",
+  description:
+    "Layar informasi digital masjid LTMNU Kota Tangerang: saldo kas, jadwal, dan pengumuman jamaah secara real-time.",
+  path: "/tv",
+});
 
 export default function MasjidTvPage() {
   return (

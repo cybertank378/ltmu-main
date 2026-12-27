@@ -1,6 +1,6 @@
-import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/core/seo/metadata";
 import "@/styles/globals.css";
 
 const neoGrotesque = Inter({
@@ -9,9 +9,6 @@ const neoGrotesque = Inter({
   display: "swap",
 });
 
-const SITE_URL = "https://www.ltmnukotatangerang.com";
-const DEFAULT_OG_IMAGE = "/images/hero-masjid-illustration.jpg";
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID?.trim();
 const GSC_VERIFICATION = process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
@@ -41,7 +38,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     url: SITE_URL,
-    siteName: "LTMNU Kota Tangerang",
+    siteName: SITE_NAME,
     title: "Portal LTMNU Kota Tangerang",
     description:
       "Portal resmi Lembaga Takmir Masjid Nahdlatul Ulama (LTMNU) Kota Tangerang — Direktori Masjid, Berita, Crowdfunding, dan Ekosistem Digital Masjid.",
@@ -74,20 +71,9 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const shouldLoadGa =
-    process.env.NODE_ENV === "production" && Boolean(GA_MEASUREMENT_ID);
-
   return (
-    <html
-      lang="id"
-      className={`${neoGrotesque.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col font-sans">
-        {children}
-        {shouldLoadGa && GA_MEASUREMENT_ID ? (
-          <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
-        ) : null}
-      </body>
+    <html lang="id" className={`${neoGrotesque.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col font-sans">{children}</body>
     </html>
   );
 }

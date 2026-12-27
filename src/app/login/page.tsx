@@ -5,9 +5,13 @@ import { AdminLoginSection } from "@/sections/auth/pages/AdminLoginSection";
 import { getAdminSession } from "@/security/adminSession";
 
 export const metadata: Metadata = {
-  title: "Masuk Admin CMS | LTMNU Kota Tangerang",
+  title: "Masuk Admin CMS",
   description:
     "Halaman autentikasi pengelola CMS Portal Resmi LTMNU Kota Tangerang.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 async function RedirectIfAuthenticated() {
