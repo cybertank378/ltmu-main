@@ -60,7 +60,7 @@ export class CmsPageController extends BaseController {
       return this.fail(result.getError());
     }
 
-    revalidateTag(CMS_PAGES_CACHE_TAG, "max");
+    revalidateTag(CMS_PAGES_CACHE_TAG, { expire: 0 });
     return this.ok(result.getValue());
   }
 }

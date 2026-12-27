@@ -1,5 +1,6 @@
 import type { PrismaClient } from "@/generated/prisma/client";
 import { prisma as defaultPrisma } from "@/libs/prisma";
+import { resolveLocalUserId } from "@/libs/resolveLocalUserId";
 import type {
   TakmirDigitalSectionRecord,
   TakmirDigitalSectionRepository,
@@ -24,6 +25,9 @@ export class PrismaTakmirDigitalSectionRepository
   public async upsertDefault(
     data: UpdateTakmirDigitalSectionData,
   ): Promise<TakmirDigitalSectionRecord> {
+    const updatedById = data.updatedById
+      ? await resolveLocalUserId(this.prisma, data.updatedById)
+      : null;
     return await this.prisma.takmirDigitalSection.upsert({
       where: { id: "default" },
       update: {
@@ -37,7 +41,7 @@ export class PrismaTakmirDigitalSectionRepository
         imageUrl: data.imageUrl ?? null,
         imageAlt: data.imageAlt ?? null,
         isPublished: data.isPublished,
-        updatedById: data.updatedById ?? null,
+        updatedById,
       },
       create: {
         id: "default",
@@ -51,7 +55,7 @@ export class PrismaTakmirDigitalSectionRepository
         imageUrl: data.imageUrl ?? null,
         imageAlt: data.imageAlt ?? null,
         isPublished: data.isPublished,
-        updatedById: data.updatedById ?? null,
+        updatedById,
       },
     });
   }

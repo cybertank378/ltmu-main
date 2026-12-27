@@ -58,7 +58,7 @@ export class PublicationController extends BaseController {
       return this.fail(result.getError());
     }
 
-    revalidateTag(PUBLICATIONS_CACHE_TAG, "max");
+    revalidateTag(PUBLICATIONS_CACHE_TAG, { expire: 0 });
     return this.created(result.getValue());
   }
 
@@ -72,7 +72,7 @@ export class PublicationController extends BaseController {
       return this.fail(result.getError());
     }
 
-    revalidateTag(PUBLICATIONS_CACHE_TAG, "max");
+    revalidateTag(PUBLICATIONS_CACHE_TAG, { expire: 0 });
     return this.ok(result.getValue());
   }
 
@@ -86,7 +86,7 @@ export class PublicationController extends BaseController {
       return this.fail(result.getError());
     }
 
-    revalidateTag(PUBLICATIONS_CACHE_TAG, "max");
+    revalidateTag(PUBLICATIONS_CACHE_TAG, { expire: 0 });
     return this.ok(result.getValue());
   }
 }

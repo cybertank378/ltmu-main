@@ -1,5 +1,6 @@
 import type { Prisma, PrismaClient } from "@/generated/prisma/client";
 import { prisma as defaultPrisma } from "@/libs/prisma";
+import { resolveLocalUserId } from "@/libs/resolveLocalUserId";
 import type {
   SiteSettingRecord,
   SiteSettingRepository,
@@ -42,6 +43,9 @@ export class PrismaSiteSettingRepository implements SiteSettingRepository {
   public async upsertDefault(
     data: UpdateSiteSettingData,
   ): Promise<SiteSettingRecord> {
+    const updatedById = data.updatedById
+      ? await resolveLocalUserId(this.prisma, data.updatedById)
+      : null;
     const row = await this.prisma.siteSetting.upsert({
       where: { id: "default" },
       update: {
@@ -58,7 +62,7 @@ export class PrismaSiteSettingRepository implements SiteSettingRepository {
         gtmContainerId: data.gtmContainerId ?? null,
         seoDefaultTitle: data.seoDefaultTitle ?? null,
         seoDefaultDesc: data.seoDefaultDesc ?? null,
-        updatedById: data.updatedById ?? null,
+        updatedById,
       },
       create: {
         id: "default",
@@ -75,7 +79,7 @@ export class PrismaSiteSettingRepository implements SiteSettingRepository {
         gtmContainerId: data.gtmContainerId ?? null,
         seoDefaultTitle: data.seoDefaultTitle ?? null,
         seoDefaultDesc: data.seoDefaultDesc ?? null,
-        updatedById: data.updatedById ?? null,
+        updatedById,
       },
     });
 

@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath, revalidateTag, updateTag } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { CACHE_TAGS } from "@/core/constants/cache-tags";
 import { getCmsContainer } from "@/core/di/container";
 import { AuthError } from "@/core/errors/AuthError";
@@ -63,7 +63,7 @@ export async function upsertHeroSlideAction(
       actorId: actor.id,
       actorRole: actor.role,
     });
-    revalidateTag(CACHE_TAGS.HERO_SLIDES, "max");
+    updateTag(CACHE_TAGS.HERO_SLIDES);
     revalidatePath("/dashboard/hero");
     revalidatePath("/");
     return {
@@ -94,7 +94,7 @@ export async function deleteHeroSlideAction(formData: FormData): Promise<void> {
     actorId: actor.id,
     actorRole: actor.role,
   });
-  revalidateTag(CACHE_TAGS.HERO_SLIDES, "max");
+  updateTag(CACHE_TAGS.HERO_SLIDES);
   revalidatePath("/dashboard/hero");
   revalidatePath("/");
 }
@@ -286,7 +286,7 @@ export async function upsertOrganizationTimelineAction(
       actorId: actor.id,
       actorRole: actor.role,
     });
-    revalidateTag(CACHE_TAGS.ORG_TIMELINE, "max");
+    updateTag(CACHE_TAGS.ORG_TIMELINE);
     revalidatePath("/dashboard/timeline");
     revalidatePath("/");
     return {
@@ -319,7 +319,7 @@ export async function deleteOrganizationTimelineAction(
     actorId: actor.id,
     actorRole: actor.role,
   });
-  revalidateTag(CACHE_TAGS.ORG_TIMELINE, "max");
+  updateTag(CACHE_TAGS.ORG_TIMELINE);
   revalidatePath("/dashboard/timeline");
   revalidatePath("/");
 }
@@ -420,7 +420,7 @@ export async function rollbackAuditAction(
       actorRole: actor.role,
     });
     for (const tag of Object.values(CACHE_TAGS)) {
-      revalidateTag(tag, "max");
+      updateTag(tag);
     }
     return { ok: true, message: "Snapshot berhasil dikembalikan (Rollback)." };
   } catch (error: unknown) {
@@ -477,7 +477,7 @@ export async function updateTakmirDigitalSectionAction(
       actorId: actor.id,
       actorRole: actor.role,
     });
-    revalidateTag(CACHE_TAGS.TAKMIR_DIGITAL, "max");
+    updateTag(CACHE_TAGS.TAKMIR_DIGITAL);
     revalidatePath("/dashboard/takmir-digital");
     revalidatePath("/");
     return {
@@ -503,7 +503,7 @@ export async function manualRevalidateAction(
 ): Promise<CmsActionState> {
   await requireAdminSession(["SUPER_ADMIN"]);
   for (const tag of Object.values(CACHE_TAGS)) {
-    revalidateTag(tag, "max");
+    updateTag(tag);
   }
   return {
     ok: true,

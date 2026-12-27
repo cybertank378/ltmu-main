@@ -27,7 +27,7 @@ export function AdminDashboardControls({
   }
 
   return (
-    <div className="flex flex-col items-start gap-2 sm:items-end">
+    <div className="relative inline-flex flex-col items-start sm:items-end">
       <form action={formAction}>
         <Button
           type="submit"
@@ -41,7 +41,7 @@ export function AdminDashboardControls({
       </form>
       {state.message ? (
         <output
-          className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
+          className={`mt-2 rounded-lg px-2.5 py-1 text-xs font-semibold shadow-sm sm:absolute sm:top-full sm:right-0 sm:z-10 sm:mt-2 sm:whitespace-nowrap ${
             state.ok
               ? "bg-emerald-50 text-emerald-900"
               : "bg-rose-50 text-rose-800"

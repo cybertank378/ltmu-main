@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { BaseController } from "@/core/base/BaseController";
 import { env } from "@/core/config/env";
 import type { DraftModeService } from "@/modules/editorial/application/services/DraftModeService";
+import { getAdminSession } from "@/security/adminSession";
 
 export class DraftModeController extends BaseController {
   private readonly service: DraftModeService;
@@ -12,9 +13,12 @@ export class DraftModeController extends BaseController {
   }
 
   public async enable(request: NextRequest): Promise<NextResponse> {
-    const token = request.cookies.get(env.AUTH_COOKIE_NAME)?.value;
-    const isValid = await this.service.verifyAdminToken(token);
-    if (!isValid) {
+    const token =
+      request.cookies.get(env.AUTH_COOKIE_NAME)?.value ??
+      request.cookies.get(env.SSO_AUTH_COOKIE_NAME)?.value;
+    const isValidLocal = await this.service.verifyAdminToken(token);
+    const adminSession = isValidLocal ? null : await getAdminSession();
+    if (!isValidLocal && !adminSession) {
       return this.unauthorized(
         "Sesi admin yang valid diperlukan untuk mengaktifkan Draft Mode.",
       );

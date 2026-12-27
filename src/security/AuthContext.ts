@@ -91,7 +91,7 @@ export async function getAuthenticatedActorFromRequest(
   return {
     userId: adminSession.id,
     role: mappedRole,
-    masjidId: null,
+    masjidId: adminSession.masjidId ?? null,
     email: adminSession.email,
     ipAddress,
   };

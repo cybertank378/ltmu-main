@@ -113,6 +113,10 @@ const FIFTEEN_MINUTES_MS = 15 * 60 * 1000;
 export const authRateLimiters = {
   login: createRateLimiter({ windowMs: FIFTEEN_MINUTES_MS, maxRequests: 10 }),
   register: createRateLimiter({ windowMs: FIFTEEN_MINUTES_MS, maxRequests: 5 }),
+  refreshToken: createRateLimiter({
+    windowMs: FIFTEEN_MINUTES_MS,
+    maxRequests: 30,
+  }),
   forgotPassword: createRateLimiter({
     windowMs: FIFTEEN_MINUTES_MS,
     maxRequests: 5,
