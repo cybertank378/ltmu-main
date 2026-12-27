@@ -80,7 +80,7 @@ const envSchema = z.object({
   QRIS_WEBHOOK_SECRET: z.string().optional(),
   REDIS_URL: z.string().url().optional(),
   WA_SELF_HOSTED_BASE_URL: z.string().url().optional(),
-  WA_SELF_HOSTED_SESSION: z.string().min(1).default("ltmnu-main"),
+  WA_SELF_HOSTED_SESSION: z.string().min(1).default("default"),
   WA_SELF_HOSTED_API_KEY: z.string().min(1).optional(),
   WA_SEKRETARIAT_NUMBER: z.string().min(1).optional(),
 });
@@ -190,7 +190,7 @@ export function parseEnv(
     REDIS_URL: emptyToUndefined(rawEnv.REDIS_URL),
     WA_SELF_HOSTED_BASE_URL: emptyToUndefined(rawEnv.WA_SELF_HOSTED_BASE_URL),
     WA_SELF_HOSTED_SESSION:
-      emptyToUndefined(rawEnv.WA_SELF_HOSTED_SESSION) ?? "ltmnu-main",
+      emptyToUndefined(rawEnv.WA_SELF_HOSTED_SESSION) ?? "default",
     WA_SELF_HOSTED_API_KEY: emptyToUndefined(rawEnv.WA_SELF_HOSTED_API_KEY),
     WA_SEKRETARIAT_NUMBER: emptyToUndefined(rawEnv.WA_SEKRETARIAT_NUMBER),
   });
