@@ -149,6 +149,10 @@ export const cmsRateLimiters = {
     windowMs: FIFTEEN_MINUTES_MS,
     maxRequests: 5,
   }),
+  whatsappSend: createRateLimiter({
+    windowMs: FIFTEEN_MINUTES_MS,
+    maxRequests: 5,
+  }),
   mediaUpload: createRateLimiter({
     windowMs: FIFTEEN_MINUTES_MS,
     maxRequests: 30,
