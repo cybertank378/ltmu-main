@@ -82,9 +82,23 @@ export class PrismaPublicationRepository implements PublicationRepository {
       return fallbackAdmin.id;
     }
 
-    throw new Error(
-      "Akun admin lokal tidak ditemukan pada database untuk relasi penulis publikasi.",
-    );
+    // Jika tabel lokal User belum berisi akun admin sama sekali (mis. seluruh login lewat SSO),
+    // buat shadow record non-password agar relasi FK Post/GalleryItem tetap valid.
+    const shadowEmail = `sso-${preferredUserId}@ltmnukotatangerang.local`;
+    const shadowUser = await this.prisma.user.upsert({
+      where: { email: shadowEmail },
+      update: {},
+      create: {
+        id: preferredUserId,
+        name: "Admin SSO LTMNU",
+        email: shadowEmail,
+        passwordHash: "!sso-managed-account!",
+        role: "ADMIN_LTMNU",
+        isActive: true,
+      },
+      select: { id: true },
+    });
+    return shadowUser.id;
   }
 
   public async listPosts(filter?: {
