@@ -84,7 +84,7 @@ function renderBlockNode(node: RichTextBlockNode, key: string): ReactNode {
       return (
         <p
           key={key}
-          className="text-[15.5px] leading-[1.82] font-normal text-slate-700"
+          className="text-pretty text-[15.5px] leading-[1.82] font-normal text-slate-700"
         >
           {renderInlineNodes(node.content, key)}
         </p>
@@ -107,7 +107,7 @@ function renderBlockNode(node: RichTextBlockNode, key: string): ReactNode {
         return (
           <h2
             key={key}
-            className="font-serif text-xl font-bold tracking-tight text-slate-950 sm:text-2xl"
+            className="border-b border-slate-100 pt-3 pb-1.5 font-serif text-xl font-bold tracking-tight text-slate-950"
           >
             {children}
           </h2>
@@ -117,7 +117,7 @@ function renderBlockNode(node: RichTextBlockNode, key: string): ReactNode {
         return (
           <h3
             key={key}
-            className="text-lg font-bold tracking-tight text-slate-900"
+            className="pt-2 text-lg font-bold tracking-tight text-slate-900"
           >
             {children}
           </h3>
