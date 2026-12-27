@@ -283,26 +283,33 @@ export default function Button({
   // RENDER
   //////////////////////////////////////////////////////////////
 
+  const buttonClasses = clsx(
+    baseStyles,
+
+    shapeStyles[shape],
+
+    isIconOnly ? iconOnlySizeStyles[size] : sizeStyles[size],
+
+    colorMap[resolvedColor][resolvedVariant],
+
+    fullWidth && "w-full",
+
+    className,
+  );
+
+  if (asChild) {
+    return (
+      <Slot className={buttonClasses} {...props}>
+        {children}
+      </Slot>
+    );
+  }
+
   return (
     <Comp
-      {...(!asChild && {
-        type,
-
-        disabled: disabled || isBusy,
-      })}
-      className={clsx(
-        baseStyles,
-
-        shapeStyles[shape],
-
-        isIconOnly ? iconOnlySizeStyles[size] : sizeStyles[size],
-
-        colorMap[resolvedColor][resolvedVariant],
-
-        fullWidth && "w-full",
-
-        className,
-      )}
+      type={type}
+      disabled={disabled || isBusy}
+      className={buttonClasses}
       {...props}
     >
       {isBusy ? (

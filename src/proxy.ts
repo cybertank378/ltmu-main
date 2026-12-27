@@ -11,13 +11,23 @@ import { isValidTenantSubdomainSlug } from "@/sections/dashboard/premiumBridge";
 const AUTH_COOKIE_NAME = env.AUTH_COOKIE_NAME;
 const tokenService = new JoseTokenService(env.JWT_SECRET, "8h");
 
-function buildContentSecurityPolicy(): string {
+function generateCspNonce(): string {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  let binary = "";
+  for (const byte of bytes) {
+    binary += String.fromCharCode(byte);
+  }
+  return btoa(binary);
+}
+
+function buildContentSecurityPolicy(nonce: string): string {
   const isProd = process.env.NODE_ENV === "production";
   const directives = [
     "default-src 'self'",
     isProd
-      ? "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com"
-      : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com",
+      ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com`
+      : `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://cdn.ltmnukotatangerang.com https://*.ltmnukotatangerang.com https://*.tile.openstreetmap.org https://*.r2.dev https://*.amazonaws.com https://www.google-analytics.com",
     "font-src 'self' data:",
@@ -86,7 +96,8 @@ function isRoleAllowedForProtectedPath(
 
 export async function proxy(request: NextRequest): Promise<NextResponse> {
   const { pathname } = request.nextUrl;
-  const cspHeader = buildContentSecurityPolicy();
+  const nonce = generateCspNonce();
+  const cspHeader = buildContentSecurityPolicy(nonce);
 
   const rawForwardedHost = request.headers.get("x-forwarded-host");
   const rawHost =
@@ -158,6 +169,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   }
 
   const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", cspHeader);
   if (tenantSubdomain) {
     requestHeaders.set("x-tenant-slug", tenantSubdomain);

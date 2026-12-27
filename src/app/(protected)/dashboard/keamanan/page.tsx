@@ -15,6 +15,7 @@ export default async function DashboardKeamananPage() {
   return (
     <SecurityScoreSection
       report={initialData.report}
+      externalScores={initialData.externalScores}
       targetUrl={initialData.targetUrl}
       checkedAtIso={initialData.checkedAtIso}
     />

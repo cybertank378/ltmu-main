@@ -1,5 +1,6 @@
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import { LogIn, Menu } from "lucide-react";
+import { headers } from "next/headers";
 import Image from "next/image";
 import Link from "next/link";
 import { type ReactNode, Suspense } from "react";
@@ -103,6 +104,28 @@ function PublicNavbarFallback({ siteName }: { readonly siteName: string }) {
   );
 }
 
+interface PublicAnalyticsScriptsProps {
+  readonly ga4MeasurementId?: string | null;
+  readonly gtmContainerId?: string | null;
+}
+
+async function PublicAnalyticsScripts({
+  ga4MeasurementId,
+  gtmContainerId,
+}: PublicAnalyticsScriptsProps) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  return (
+    <>
+      {ga4MeasurementId ? (
+        <GoogleAnalytics gaId={ga4MeasurementId} nonce={nonce} />
+      ) : null}
+      {gtmContainerId ? (
+        <GoogleTagManager gtmId={gtmContainerId} nonce={nonce} />
+      ) : null}
+    </>
+  );
+}
+
 export default async function PublicLayout({ children }: PublicLayoutProps) {
   const setting = await getCachedSiteSettings();
   const siteName = setting?.siteName ?? SITE_NAME;
@@ -133,11 +156,14 @@ export default async function PublicLayout({ children }: PublicLayoutProps) {
           greeting={setting.whatsappGreeting}
         />
       ) : null}
-      {analytics.shouldLoad && analytics.ga4MeasurementId ? (
-        <GoogleAnalytics gaId={analytics.ga4MeasurementId} />
-      ) : null}
-      {analytics.shouldLoad && analytics.gtmContainerId ? (
-        <GoogleTagManager gtmId={analytics.gtmContainerId} />
+      {analytics.shouldLoad &&
+      (analytics.ga4MeasurementId || analytics.gtmContainerId) ? (
+        <Suspense fallback={null}>
+          <PublicAnalyticsScripts
+            ga4MeasurementId={analytics.ga4MeasurementId}
+            gtmContainerId={analytics.gtmContainerId}
+          />
+        </Suspense>
       ) : null}
     </div>
   );
