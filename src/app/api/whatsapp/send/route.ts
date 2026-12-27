@@ -145,7 +145,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     );
   }
 
-  const session = env.WA_SELF_HOSTED_SESSION || "ltmnu-main";
+  const session = env.WA_SELF_HOSTED_SESSION || "default";
   const text = [
     "*Pesan Baru dari Portal LTMNU*",
     `Nama: ${parsed.data.name}`,
