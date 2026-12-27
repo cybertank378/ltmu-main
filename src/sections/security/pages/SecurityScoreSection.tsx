@@ -3,12 +3,12 @@
 import {
   AlertTriangle,
   CheckCircle2,
-  ExternalLink,
   RefreshCw,
   ShieldCheck,
   XCircle,
 } from "lucide-react";
 import { useState } from "react";
+import type { ExternalScoreCardDTO } from "@/modules/security/domain/interfaces/SecurityScoreInterfaces";
 import type {
   SecurityCheckResult,
   SecurityGrade,
@@ -19,6 +19,7 @@ import { Button } from "@/shared-ui/components/Button";
 
 interface SecurityScoreSectionProps {
   readonly report: SecurityScoreReport;
+  readonly externalScores: readonly ExternalScoreCardDTO[];
   readonly targetUrl: string;
   readonly checkedAtIso: string;
 }
@@ -64,11 +65,13 @@ function CheckStatusBadge({
 
 export function SecurityScoreSection({
   report: initialReport,
+  externalScores: initialExternalScores,
   targetUrl: initialTargetUrl,
   checkedAtIso: initialCheckedAtIso,
 }: SecurityScoreSectionProps) {
   const { isLoading, errorMessage, refreshScore } = useSecurityScoreApi();
   const [report, setReport] = useState(initialReport);
+  const [externalScores, setExternalScores] = useState(initialExternalScores);
   const [targetUrl, setTargetUrl] = useState(initialTargetUrl);
   const [checkedAtIso, setCheckedAtIso] = useState(initialCheckedAtIso);
 
@@ -78,30 +81,6 @@ export function SecurityScoreSection({
     report.maxScore > 0
       ? Math.round((report.score / report.maxScore) * 100)
       : 0;
-  const hostname = targetUrl.replace(/^https?:\/\//i, "").replace(/\/.*$/, "");
-
-  const externalScanners = [
-    {
-      name: "Mozilla Observatory",
-      desc: "Skor A+ hingga F untuk CSP, HSTS, Cookie & Headers.",
-      href: `https://developer.mozilla.org/en-US/observatory/analyze?host=${encodeURIComponent(hostname)}`,
-    },
-    {
-      name: "SecurityHeaders.com",
-      desc: "Pemeriksaan grade cepat seluruh HTTP response headers.",
-      href: `https://securityheaders.com/?q=${encodeURIComponent(targetUrl)}&followRedirects=on`,
-    },
-    {
-      name: "SSL Labs Server Test",
-      desc: "Evaluasi mendalam sertifikat TLS/HTTPS & cipher suite.",
-      href: `https://www.ssllabs.com/ssltest/analyze.html?d=${encodeURIComponent(hostname)}`,
-    },
-    {
-      name: "Google PageSpeed",
-      desc: "Skor Best Practices, SEO, Accessibility & Performance.",
-      href: `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(targetUrl)}`,
-    },
-  ] as const;
 
   const formattedCheckedAt = new Intl.DateTimeFormat("id-ID", {
     day: "2-digit",
@@ -116,6 +95,7 @@ export function SecurityScoreSection({
     const updated = await refreshScore();
     if (updated) {
       setReport(updated.report);
+      setExternalScores(updated.externalScores);
       setTargetUrl(updated.targetUrl);
       setCheckedAtIso(updated.checkedAtIso);
     }
@@ -130,8 +110,8 @@ export function SecurityScoreSection({
             Skor Keamanan Sistem
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Evaluasi langsung HTTP security headers &amp; hardening konfigurasi
-            server (khusus Super Admin).
+            Seluruh nilai audit internal dan eksternal ditampilkan langsung di
+            dashboard (khusus Super Admin).
           </p>
         </div>
         <Button
@@ -170,7 +150,7 @@ export function SecurityScoreSection({
           <div className="min-w-0 space-y-1">
             <p className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#0f5c3a] uppercase">
               <ShieldCheck size={14} aria-hidden="true" />
-              Skor Keamanan
+              Skor Keamanan Internal
             </p>
             <p className="text-3xl font-extrabold tabular-nums text-slate-950">
               {report.score}
@@ -223,6 +203,85 @@ export function SecurityScoreSection({
           <p className="text-right text-[11px] text-slate-400">
             Diperiksa: {formattedCheckedAt}
           </p>
+        </div>
+      </section>
+
+      {/* Inline External & Summary Score Cards */}
+      <section className="space-y-3">
+        <h2 className="text-sm font-bold text-slate-950">
+          Ringkasan Nilai Pemindai (Live)
+        </h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {externalScores.map((card) => {
+            const cardPercent =
+              card.numericScore !== null && card.maxScore > 0
+                ? Math.round((card.numericScore / card.maxScore) * 100)
+                : 0;
+            return (
+              <article
+                key={card.id}
+                className="flex flex-col justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-slate-950">
+                      {card.name}
+                    </p>
+                    <p className="text-[11px] text-slate-500">
+                      {card.category}
+                    </p>
+                  </div>
+                  {card.grade ? (
+                    <span
+                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border text-xs font-extrabold ${getGradeBadgeStyle(card.grade)}`}
+                    >
+                      {card.grade}
+                    </span>
+                  ) : null}
+                </div>
+
+                <div className="space-y-2">
+                  <p className="text-xl font-extrabold tabular-nums text-slate-950">
+                    {card.scoreLabel}
+                  </p>
+                  {card.numericScore !== null ? (
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                      <div
+                        className={`h-full rounded-full ${
+                          cardPercent >= 85
+                            ? "bg-emerald-700"
+                            : cardPercent >= 60
+                              ? "bg-amber-500"
+                              : "bg-red-600"
+                        }`}
+                        style={{ width: `${cardPercent}%` }}
+                      />
+                    </div>
+                  ) : null}
+                  <p className="text-[11px] leading-relaxed text-slate-600">
+                    {card.summary}
+                  </p>
+                  {card.metrics && card.metrics.length > 0 ? (
+                    <div className="grid grid-cols-2 gap-1.5 pt-1">
+                      {card.metrics.map((metric) => (
+                        <div
+                          key={metric.label}
+                          className="rounded-lg border border-slate-100 bg-slate-50 px-2 py-1 text-center"
+                        >
+                          <p className="text-[10px] text-slate-500">
+                            {metric.label}
+                          </p>
+                          <p className="text-xs font-bold tabular-nums text-slate-900">
+                            {metric.value}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
@@ -292,40 +351,6 @@ export function SecurityScoreSection({
           </div>
         </section>
       </div>
-
-      {/* External Live Scanners */}
-      <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-        <div>
-          <h2 className="text-sm font-bold text-slate-950">
-            Pemindai Keamanan Eksternal (Live Audit)
-          </h2>
-          <p className="text-xs text-slate-500">
-            Gunakan layanan pihak ketiga berikut untuk validasi independen pada
-            domain publik.
-          </p>
-        </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {externalScanners.map((scanner) => (
-            <a
-              key={scanner.name}
-              href={scanner.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-emerald-400 hover:bg-emerald-50/40"
-            >
-              <div className="space-y-1">
-                <p className="flex items-center justify-between gap-2 text-xs font-bold text-slate-900 group-hover:text-[#0f5c3a]">
-                  <span>{scanner.name}</span>
-                  <ExternalLink size={13} aria-hidden="true" />
-                </p>
-                <p className="text-[11px] leading-relaxed text-slate-600">
-                  {scanner.desc}
-                </p>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }

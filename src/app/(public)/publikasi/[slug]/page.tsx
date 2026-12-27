@@ -110,6 +110,7 @@ async function PublikasiDetailContent({ params }: PublikasiDetailPageProps) {
         post={post}
         related={related}
         isDraftMode={isDraftMode}
+        articleUrl={articleUrl}
       />
     </>
   );

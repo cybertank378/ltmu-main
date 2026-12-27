@@ -8,6 +8,8 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { ShareButtons } from "@/components/publikasi/ShareButtons";
+import { SITE_URL } from "@/core/seo/metadata";
 import type { PostRecord } from "@/modules/editorial/domain/interfaces/EditorialInterfaces";
 import { RichTextRenderer } from "@/sections/editorial/atoms/RichTextRenderer";
 import { Breadcrumb } from "@/sections/landing/molecules/Breadcrumb";
@@ -16,6 +18,7 @@ interface EditorialDetailSectionProps {
   readonly post: PostRecord;
   readonly related: readonly PostRecord[];
   readonly isDraftMode: boolean;
+  readonly articleUrl?: string;
 }
 
 function resolveAuthorLabel(authorName?: string | null): string {
@@ -53,7 +56,10 @@ export function EditorialDetailSection({
   post,
   related,
   isDraftMode,
+  articleUrl,
 }: EditorialDetailSectionProps) {
+  const shareUrl = articleUrl ?? `${SITE_URL}/publikasi/${post.slug}`;
+  const shareDescription = post.metaDescription || post.excerpt || undefined;
   const authorLabel = resolveAuthorLabel(post.authorName);
   const readingMinutes = estimateReadingMinutes(post.contentJson);
   const publishedDate = post.publishedAt
@@ -134,6 +140,12 @@ export function EditorialDetailSection({
                   {publishedDate}
                 </span>
               </div>
+
+              <ShareButtons
+                title={post.title}
+                url={shareUrl}
+                description={shareDescription}
+              />
             </header>
 
             {/* Full 16:9 Uncropped Cover Banner */}
@@ -162,6 +174,16 @@ export function EditorialDetailSection({
               <RichTextRenderer
                 content={post.contentJson}
                 className="space-y-4 text-[15px] leading-[1.82] text-slate-700 sm:text-base"
+              />
+            </div>
+
+            {/* Bottom Share Bar */}
+            <div className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-4">
+              <ShareButtons
+                title={post.title}
+                url={shareUrl}
+                description={shareDescription}
+                label="Bagikan artikel ini:"
               />
             </div>
 
