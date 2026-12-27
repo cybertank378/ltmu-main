@@ -48,6 +48,17 @@ export function ContentFormView({
   const [seoDescription, setSeoDescription] = useState(
     initialData?.seoDescription ?? "",
   );
+  const [body, setBody] = useState(initialData?.body ?? "");
+
+  function resetForm() {
+    setTitle("");
+    setCode("");
+    setLocale("id");
+    setStatus("DRAFT");
+    setSeoTitle("");
+    setSeoDescription("");
+    setBody("");
+  }
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -58,7 +69,16 @@ export function ContentFormView({
       status,
       seoTitle: seoTitle.trim() || null,
       seoDescription: seoDescription.trim() || null,
+      body: body.trim() || null,
     });
+    if (!initialData) {
+      resetForm();
+    }
+  }
+
+  function handleCancel() {
+    resetForm();
+    onCancel?.();
   }
 
   return (
@@ -110,9 +130,23 @@ export function ContentFormView({
           onChange={(e) => setSeoDescription(e.target.value)}
         />
       </div>
+      <div className="md:col-span-2">
+        <TextAreaField
+          id="content-body"
+          label="Isi Konten Halaman"
+          placeholder="Tulis isi utama halaman statis atau keterangan section dinamis di sini..."
+          rows={10}
+          value={body}
+          onChange={(e) => setBody(e.target.value)}
+        />
+        <p className="mt-1 text-xs text-slate-500">
+          Konten ini otomatis disanitasi sebelum ditampilkan pada halaman
+          publik.
+        </p>
+      </div>
       <div className="md:col-span-2 flex justify-end gap-2 pt-2">
         {onCancel ? (
-          <Button type="button" variant="outline" onClick={onCancel}>
+          <Button type="button" variant="outline" onClick={handleCancel}>
             Batal
           </Button>
         ) : null}

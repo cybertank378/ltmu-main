@@ -24,6 +24,7 @@ describe("CreateContentUseCase", () => {
       code: ContentCode.create("profil-lembaga"),
       locale: "id",
       title: "Profil Lembaga LTMNU",
+      body: "Isi lengkap halaman profil lembaga LTMNU Kota Tangerang.",
       seoTitle: "Profil LTMNU",
       seoDescription: "Profil resmi LTMNU Kota Tangerang",
       ogImageUrl: null,
@@ -45,6 +46,7 @@ describe("CreateContentUseCase", () => {
         code: "Profil Lembaga",
         locale: "id",
         title: "Profil Lembaga LTMNU",
+        body: "Isi lengkap halaman profil lembaga LTMNU Kota Tangerang.",
         status: "PUBLISHED",
       },
       { userId: "editor-1", role: "ADMIN_LTMNU" },
@@ -53,8 +55,14 @@ describe("CreateContentUseCase", () => {
     // Assert
     expect(result.isSuccess).toBe(true);
     expect(result.getValue().code).toBe("profil-lembaga");
+    expect(result.getValue().body).toBe(
+      "Isi lengkap halaman profil lembaga LTMNU Kota Tangerang.",
+    );
     expect(repo.create).toHaveBeenCalledWith(
-      expect.objectContaining({ code: "profil-lembaga" }),
+      expect.objectContaining({
+        code: "profil-lembaga",
+        body: "Isi lengkap halaman profil lembaga LTMNU Kota Tangerang.",
+      }),
       "editor-1",
     );
   });

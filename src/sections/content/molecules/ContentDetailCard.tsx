@@ -1,3 +1,4 @@
+import { sanitizeContentBody } from "@/core/security/richText";
 import type { ContentResponseDTO } from "@/modules/cms/domain/dto/ContentResponseDTO";
 import { ContentDetailField } from "@/sections/content/atoms/ContentDetailField";
 
@@ -6,6 +7,8 @@ interface ContentDetailCardProps {
 }
 
 export function ContentDetailCard({ content }: ContentDetailCardProps) {
+  const safeBody = content.body ? sanitizeContentBody(content.body) : null;
+
   return (
     <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -24,6 +27,21 @@ export function ContentDetailCard({ content }: ContentDetailCardProps) {
           label="SEO Description"
           value={content.seoDescription ?? "—"}
         />
+      </div>
+
+      <div className="border-t border-slate-100 pt-4">
+        <p className="text-xs font-bold uppercase tracking-wider text-emerald-800">
+          Isi Konten Halaman
+        </p>
+        {safeBody ? (
+          <div className="mt-2 whitespace-pre-wrap rounded-xl border border-slate-100 bg-slate-50 p-4 text-sm leading-relaxed text-slate-800">
+            {safeBody}
+          </div>
+        ) : (
+          <p className="mt-2 text-xs italic text-slate-500">
+            Belum ada isi konten halaman.
+          </p>
+        )}
       </div>
 
       <div className="border-t border-slate-100 pt-4">

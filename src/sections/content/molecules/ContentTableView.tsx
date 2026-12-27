@@ -49,10 +49,18 @@ export function ContentTableView({
           items.map((item) => (
             <TableRow key={item.id}>
               <TableCell>
-                <p className="text-sm font-semibold text-slate-950">
-                  {item.title}
-                </p>
-                <p className="font-mono text-xs text-slate-500">/{item.code}</p>
+                <button
+                  type="button"
+                  onClick={() => onSelectEdit(item)}
+                  className="cursor-pointer text-left transition hover:text-emerald-800"
+                >
+                  <p className="text-sm font-semibold text-slate-950 hover:text-emerald-800">
+                    {item.title}
+                  </p>
+                  <p className="font-mono text-xs text-slate-500">
+                    /{item.code}
+                  </p>
+                </button>
               </TableCell>
               <TableCell className="text-xs font-semibold uppercase text-slate-700">
                 {item.locale}
