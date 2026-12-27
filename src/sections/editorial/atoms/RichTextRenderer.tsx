@@ -84,7 +84,7 @@ function renderBlockNode(node: RichTextBlockNode, key: string): ReactNode {
       return (
         <p
           key={key}
-          className="text-sm leading-relaxed text-slate-700 sm:text-base"
+          className="text-[15.5px] leading-[1.82] font-normal text-slate-700"
         >
           {renderInlineNodes(node.content, key)}
         </p>
@@ -135,14 +135,14 @@ function renderBlockNode(node: RichTextBlockNode, key: string): ReactNode {
         return null;
       }
       return (
-        <figure key={key} className="my-4 space-y-2">
-          <div className="relative h-72 w-full overflow-hidden rounded-xl bg-slate-100 sm:h-96">
+        <figure key={key} className="my-5 space-y-2">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100">
             <Image
               src={node.attrs.src}
               alt={node.attrs.alt ?? "Ilustrasi publikasi LTMNU"}
               fill
               unoptimized
-              className="object-cover"
+              className="object-cover object-center"
             />
           </div>
           {node.attrs.alt ? (
