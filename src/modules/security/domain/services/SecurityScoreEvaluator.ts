@@ -54,6 +54,83 @@ function computeGrade(score: number): SecurityGrade {
   return "F";
 }
 
+function extractCspDirective(csp: string, directive: string): string {
+  const lowerDirective = directive.toLowerCase();
+  const parts = csp.split(";");
+  for (const part of parts) {
+    const trimmed = part.trim();
+    const lower = trimmed.toLowerCase();
+    if (lower === lowerDirective || lower.startsWith(`${lowerDirective} `)) {
+      return lower;
+    }
+  }
+  return "";
+}
+
+function evaluateCspCheck(
+  headersAvailable: boolean,
+  csp: string | null,
+): SecurityCheckResult {
+  if (!headersAvailable) {
+    return {
+      id: "csp",
+      category: "headers",
+      title: "Content-Security-Policy (CSP)",
+      status: "warn",
+      points: 0,
+      maxPoints: 20,
+      detail: "Header live belum dapat diakses dari server ini.",
+    };
+  }
+
+  if (!csp) {
+    return {
+      id: "csp",
+      category: "headers",
+      title: "Content-Security-Policy (CSP)",
+      status: "fail",
+      points: 0,
+      maxPoints: 20,
+      detail: "Header CSP tidak ditemukan.",
+      recommendation: "Konfigurasikan Content-Security-Policy di src/proxy.ts.",
+    };
+  }
+
+  const scriptSrc = extractCspDirective(csp, "script-src");
+  const hasUnsafeEval =
+    scriptSrc.includes("'unsafe-eval'") || csp.includes("'unsafe-eval'");
+  const hasUnsafeInlineScript = scriptSrc.includes("'unsafe-inline'");
+
+  if (hasUnsafeEval || hasUnsafeInlineScript) {
+    const issues: string[] = [];
+    if (hasUnsafeEval) issues.push("'unsafe-eval'");
+    if (hasUnsafeInlineScript) issues.push("'unsafe-inline' pada script-src");
+
+    return {
+      id: "csp",
+      category: "headers",
+      title: "Content-Security-Policy (CSP)",
+      status: "warn",
+      points: 10,
+      maxPoints: 20,
+      detail: `CSP aktif namun masih mengizinkan ${issues.join(" dan ")}.`,
+      recommendation: hasUnsafeInlineScript
+        ? "Gunakan CSP berbasis nonce ('nonce-...' 'strict-dynamic') di src/proxy.ts dan hapus 'unsafe-inline' dari script-src."
+        : "Hapus 'unsafe-eval' dari script-src pada mode produksi.",
+    };
+  }
+
+  return {
+    id: "csp",
+    category: "headers",
+    title: "Content-Security-Policy (CSP)",
+    status: "pass",
+    points: 20,
+    maxPoints: 20,
+    detail: "CSP ketat aktif membatasi sumber script, img, dan koneksi.",
+  };
+}
+
 export function evaluateSecurityScore(
   input: SecurityRuntimeInput,
 ): SecurityScoreReport {
@@ -104,37 +181,7 @@ export function evaluateSecurityScore(
           ? "Aktifkan Strict-Transport-Security minimal max-age=31536000; includeSubDomains."
           : undefined,
     },
-    {
-      id: "csp",
-      category: "headers",
-      title: "Content-Security-Policy (CSP)",
-      status: !input.headersAvailable
-        ? "warn"
-        : csp
-          ? csp.includes("'unsafe-eval'")
-            ? "warn"
-            : "pass"
-          : "fail",
-      points:
-        !input.headersAvailable || !csp
-          ? 0
-          : csp.includes("'unsafe-eval'")
-            ? 10
-            : 20,
-      maxPoints: 20,
-      detail: !input.headersAvailable
-        ? "Header live belum dapat diakses dari server ini."
-        : csp
-          ? csp.includes("'unsafe-eval'")
-            ? "CSP aktif namun masih mengizinkan 'unsafe-eval'."
-            : "CSP aktif membatasi sumber script, img, dan koneksi."
-          : "Header CSP tidak ditemukan.",
-      recommendation: csp?.includes("'unsafe-eval'")
-        ? "Hapus 'unsafe-eval' dari script-src pada mode produksi."
-        : !csp && input.headersAvailable
-          ? "Konfigurasikan Content-Security-Policy di src/proxy.ts."
-          : undefined,
-    },
+    evaluateCspCheck(input.headersAvailable, csp),
     {
       id: "nosniff",
       category: "headers",

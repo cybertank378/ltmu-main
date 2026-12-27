@@ -45,4 +45,56 @@ describe("evaluateSecurityScore", () => {
       report.checks.find((c) => c.id === "no-leaked-headers")?.status,
     ).toBe("warn");
   });
+
+  it("memberi peringatan jika script-src masih mengandung unsafe-inline", () => {
+    const report = evaluateSecurityScore({
+      headersAvailable: true,
+      headers: {
+        "strict-transport-security":
+          "max-age=63072000; includeSubDomains; preload",
+        "content-security-policy":
+          "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=()",
+      },
+      hasStrongSessionSecret: true,
+      hasStrongJwtSecret: true,
+      ssoCookieSecure: true,
+      isProduction: true,
+    });
+
+    const cspCheck = report.checks.find((c) => c.id === "csp");
+    expect(cspCheck?.status).toBe("warn");
+    expect(cspCheck?.points).toBe(10);
+    expect(report.score).toBe(90);
+    expect(report.grade).toBe("A");
+  });
+
+  it("lulus penuh untuk script-src berbasis nonce meskipun style-src memakai unsafe-inline", () => {
+    const report = evaluateSecurityScore({
+      headersAvailable: true,
+      headers: {
+        "strict-transport-security":
+          "max-age=63072000; includeSubDomains; preload",
+        "content-security-policy":
+          "default-src 'self'; script-src 'self' 'nonce-abc123' 'strict-dynamic'; style-src 'self' 'unsafe-inline'",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=()",
+      },
+      hasStrongSessionSecret: true,
+      hasStrongJwtSecret: true,
+      ssoCookieSecure: true,
+      isProduction: true,
+    });
+
+    const cspCheck = report.checks.find((c) => c.id === "csp");
+    expect(cspCheck?.status).toBe("pass");
+    expect(cspCheck?.points).toBe(20);
+    expect(report.score).toBe(100);
+    expect(report.grade).toBe("A+");
+  });
 });
