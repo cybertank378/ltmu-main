@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
+import { connection } from "next/server";
 import { getCmsContainer } from "@/core/di/container";
-
-const BASE_URL = "https://www.ltmnukotatangerang.com";
+import { SITE_URL } from "@/core/seo/metadata";
 
 const STATIC_PUBLIC_ROUTES = [
   "",
@@ -15,11 +15,12 @@ const STATIC_PUBLIC_ROUTES = [
 ] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await connection();
   const now = new Date();
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_PUBLIC_ROUTES.map(
     (route) => ({
-      url: `${BASE_URL}${route}`,
+      url: `${SITE_URL}${route}`,
       lastModified: now,
       changeFrequency: route === "" ? "daily" : "weekly",
       priority: route === "" ? 1.0 : 0.8,
@@ -31,7 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const publishedPosts = await publicationRepository.listPublishedPostSlugs();
 
     const postEntries: MetadataRoute.Sitemap = publishedPosts.map((post) => ({
-      url: `${BASE_URL}/publikasi/${post.slug}`,
+      url: `${SITE_URL}/publikasi/${post.slug}`,
       lastModified: post.updatedAt,
       changeFrequency: "weekly",
       priority: 0.7,

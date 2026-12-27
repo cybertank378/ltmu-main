@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-
-const BASE_URL = "https://www.ltmnukotatangerang.com";
+import { SITE_URL } from "@/core/seo/metadata";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -8,9 +7,15 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/dashboard/", "/api/", "/login", "/admin/"],
+        disallow: [
+          "/dashboard/",
+          "/api/",
+          "/login",
+          "/admin/",
+          "/tenant-unavailable",
+        ],
       },
     ],
-    sitemap: `${BASE_URL}/sitemap.xml`,
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

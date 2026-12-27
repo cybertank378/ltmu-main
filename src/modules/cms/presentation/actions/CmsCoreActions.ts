@@ -387,7 +387,9 @@ export async function updateSiteSettingAction(
       actorId: actor.id,
       actorRole: actor.role,
     });
-    revalidateTag(CACHE_TAGS.SITE_SETTINGS, "max");
+    updateTag(CACHE_TAGS.SITE_SETTINGS);
+    revalidatePath("/", "layout");
+    revalidatePath("/dashboard/settings");
     return { ok: true, message: "Pengaturan Global berhasil disimpan." };
   } catch (error: unknown) {
     return {
