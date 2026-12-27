@@ -52,20 +52,31 @@ export function getDefaultSsoCookieConfig(): SsoCookieConfig {
   };
 }
 
+export function resolveRequestHost(headers: Headers): string | null {
+  const forwarded = headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+  if (forwarded && forwarded.length > 0) {
+    return forwarded;
+  }
+  const host = headers.get("host")?.trim();
+  return host && host.length > 0 ? host : null;
+}
+
 export function buildSsoCookieAttributes(
   maxAge: number,
   config: SsoCookieConfig = getDefaultSsoCookieConfig(),
   requestHost?: string | null,
 ): SsoCookieAttributes {
   if (requestHost && requestHost.trim().length > 0) {
+    const isLocal = isLocalHostname(requestHost);
     const useSharedDomain =
-      !isLocalHostname(requestHost) &&
-      hostMatchesCookieDomain(requestHost, config.domain);
+      !isLocal && hostMatchesCookieDomain(requestHost, config.domain);
 
     if (!useSharedDomain) {
       return {
         httpOnly: true,
-        secure: false,
+        secure: isLocal
+          ? false
+          : config.secure || process.env.NODE_ENV === "production",
         sameSite: "lax",
         path: "/",
         maxAge,

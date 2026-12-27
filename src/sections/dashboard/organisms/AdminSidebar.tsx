@@ -16,6 +16,7 @@ import {
   MonitorSmartphone,
   Newspaper,
   Settings,
+  ShieldCheck,
   Sparkles,
   Wallet,
 } from "lucide-react";
@@ -138,6 +139,12 @@ const ADMIN_NAV_GROUPS: readonly NavGroup[] = [
         label: "Audit Log",
         href: "/dashboard/audit-log",
         icon: History,
+        roles: ["SUPER_ADMIN"],
+      },
+      {
+        label: "Skor Keamanan",
+        href: "/dashboard/keamanan",
+        icon: ShieldCheck,
         roles: ["SUPER_ADMIN"],
       },
       {

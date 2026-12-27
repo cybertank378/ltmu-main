@@ -1,5 +1,6 @@
 import type { Prisma, PrismaClient } from "@/generated/prisma/client";
 import { prisma as defaultPrisma } from "@/libs/prisma";
+import { resolveLocalUserId } from "@/libs/resolveLocalUserId";
 import type {
   GalleryItemRecord,
   PostRecord,
@@ -58,47 +59,6 @@ export class PrismaPublicationRepository implements PublicationRepository {
 
   public constructor(prisma: PrismaClient = defaultPrisma) {
     this.prisma = prisma;
-  }
-
-  private async resolveLocalUserId(preferredUserId: string): Promise<string> {
-    // Autentikasi SSO berasal dari Takmir Digital sehingga actorId belum tentu
-    // terdaftar di tabel lokal User (yang menjadi FK Post.authorId & GalleryItem.uploadedById).
-    const directUser = await this.prisma.user.findUnique({
-      where: { id: preferredUserId },
-      select: { id: true },
-    });
-    if (directUser) {
-      return directUser.id;
-    }
-
-    const fallbackAdmin = await this.prisma.user.findFirst({
-      where: {
-        role: { in: ["SUPER_ADMIN", "ADMIN_LTMNU"] },
-      },
-      orderBy: { createdAt: "asc" },
-      select: { id: true },
-    });
-    if (fallbackAdmin) {
-      return fallbackAdmin.id;
-    }
-
-    // Jika tabel lokal User belum berisi akun admin sama sekali (mis. seluruh login lewat SSO),
-    // buat shadow record non-password agar relasi FK Post/GalleryItem tetap valid.
-    const shadowEmail = `sso-${preferredUserId}@ltmnukotatangerang.local`;
-    const shadowUser = await this.prisma.user.upsert({
-      where: { email: shadowEmail },
-      update: {},
-      create: {
-        id: preferredUserId,
-        name: "Admin SSO LTMNU",
-        email: shadowEmail,
-        passwordHash: "!sso-managed-account!",
-        role: "ADMIN_LTMNU",
-        isActive: true,
-      },
-      select: { id: true },
-    });
-    return shadowUser.id;
   }
 
   public async listPosts(filter?: {
@@ -172,7 +132,7 @@ export class PrismaPublicationRepository implements PublicationRepository {
       return mapPost(updated);
     }
 
-    const authorId = await this.resolveLocalUserId(data.authorId);
+    const authorId = await resolveLocalUserId(this.prisma, data.authorId);
 
     const created = await this.prisma.post.create({
       data: {
@@ -234,7 +194,10 @@ export class PrismaPublicationRepository implements PublicationRepository {
       });
     }
 
-    const uploadedById = await this.resolveLocalUserId(data.uploadedById);
+    const uploadedById = await resolveLocalUserId(
+      this.prisma,
+      data.uploadedById,
+    );
 
     return this.prisma.galleryItem.create({
       data: {

@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { CACHE_TAGS } from "@/core/constants/cache-tags";
 import { getCmsContainer } from "@/core/di/container";
 import { AuthError } from "@/core/errors/AuthError";
@@ -63,7 +63,7 @@ export async function recordTransactionAction(
       actorId: actor.id,
       actorRole: actor.role,
     });
-    revalidateTag(CACHE_TAGS.FINANCE_LEDGER, "max");
+    updateTag(CACHE_TAGS.FINANCE_LEDGER);
     revalidatePath("/dashboard/keuangan");
     revalidatePath("/program/keuangan");
     revalidatePath("/");
@@ -94,7 +94,7 @@ export async function deleteTransactionAction(
     actorId: actor.id,
     actorRole: actor.role,
   });
-  revalidateTag(CACHE_TAGS.FINANCE_LEDGER, "max");
+  updateTag(CACHE_TAGS.FINANCE_LEDGER);
   revalidatePath("/dashboard/keuangan");
   revalidatePath("/program/keuangan");
   revalidatePath("/");

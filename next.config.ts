@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  htmlLimitedBots: /.*/,
   compiler: {
     removeConsole:
       process.env.NODE_ENV === "production"

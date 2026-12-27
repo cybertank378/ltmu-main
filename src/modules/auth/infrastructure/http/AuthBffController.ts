@@ -5,6 +5,7 @@ import type { AuthProxyService } from "@/modules/auth/application/services/AuthP
 import {
   attachSsoCookies,
   clearSsoCookies,
+  resolveRequestHost,
 } from "@/modules/auth/infrastructure/http/ssoCookie";
 import {
   changePasswordSchema,
@@ -97,7 +98,12 @@ export class AuthBffController extends BaseController {
       authenticated: true,
       ...(session.user ? { user: session.user } : {}),
     });
-    attachSsoCookies(response, session, undefined, request.headers.get("host"));
+    attachSsoCookies(
+      response,
+      session,
+      undefined,
+      resolveRequestHost(request.headers),
+    );
     return response;
   }
 
@@ -135,7 +141,7 @@ export class AuthBffController extends BaseController {
         response,
         data.session,
         undefined,
-        request.headers.get("host"),
+        resolveRequestHost(request.headers),
       );
     }
 
@@ -143,6 +149,10 @@ export class AuthBffController extends BaseController {
   }
 
   public async refreshToken(request: NextRequest): Promise<NextResponse> {
+    const blocked = this.guardMutation(request, "refreshToken");
+    if (blocked) {
+      return blocked;
+    }
     const rawBody = (await parseJsonBody(request)) ?? {};
     const parsed = refreshTokenSchema.safeParse(rawBody);
     const cookieToken = request.cookies.get(env.SSO_REFRESH_COOKIE_NAME)?.value;
@@ -153,11 +163,12 @@ export class AuthBffController extends BaseController {
       return this.unauthorized("Refresh token tidak ditemukan.");
     }
 
+    const requestHost = resolveRequestHost(request.headers);
     const result = await this.authService.refreshToken({ refreshToken: token });
     if (result.isFailure) {
       const errorResponse = this.fail(result.getError());
       if (result.getError().statusCode === 401) {
-        clearSsoCookies(errorResponse, undefined, request.headers.get("host"));
+        clearSsoCookies(errorResponse, undefined, requestHost);
       }
       return errorResponse;
     }
@@ -167,7 +178,7 @@ export class AuthBffController extends BaseController {
       refreshed: true,
       ...(session.user ? { user: session.user } : {}),
     });
-    attachSsoCookies(response, session, undefined, request.headers.get("host"));
+    attachSsoCookies(response, session, undefined, requestHost);
     return response;
   }
 
@@ -254,7 +265,9 @@ export class AuthBffController extends BaseController {
     if (blocked) {
       return blocked;
     }
-    const sessionToken = request.cookies.get(env.SSO_AUTH_COOKIE_NAME)?.value;
+    const sessionToken =
+      request.cookies.get(env.SSO_AUTH_COOKIE_NAME)?.value ??
+      request.cookies.get(env.AUTH_COOKIE_NAME)?.value;
     if (!sessionToken) {
       return this.unauthorized("Sesi login tidak ditemukan.");
     }
@@ -284,7 +297,9 @@ export class AuthBffController extends BaseController {
   }
 
   public async me(request: NextRequest): Promise<NextResponse> {
-    const sessionToken = request.cookies.get(env.SSO_AUTH_COOKIE_NAME)?.value;
+    const sessionToken =
+      request.cookies.get(env.SSO_AUTH_COOKIE_NAME)?.value ??
+      request.cookies.get(env.AUTH_COOKIE_NAME)?.value;
     if (!sessionToken) {
       return this.unauthorized("Sesi login tidak ditemukan.");
     }
@@ -302,7 +317,9 @@ export class AuthBffController extends BaseController {
     if (blocked) {
       return blocked;
     }
-    const accessToken = request.cookies.get(env.SSO_AUTH_COOKIE_NAME)?.value;
+    const accessToken =
+      request.cookies.get(env.SSO_AUTH_COOKIE_NAME)?.value ??
+      request.cookies.get(env.AUTH_COOKIE_NAME)?.value;
     const refreshToken = request.cookies.get(
       env.SSO_REFRESH_COOKIE_NAME,
     )?.value;
@@ -313,7 +330,7 @@ export class AuthBffController extends BaseController {
         ? result.getValue()
         : { message: "Sesi lokal telah dihapus." },
     );
-    clearSsoCookies(response, undefined, request.headers.get("host"));
+    clearSsoCookies(response, undefined, resolveRequestHost(request.headers));
     return response;
   }
 
@@ -357,7 +374,12 @@ export class AuthBffController extends BaseController {
       authenticated: true,
       ...(session.user ? { user: session.user } : {}),
     });
-    attachSsoCookies(response, session, undefined, request.headers.get("host"));
+    attachSsoCookies(
+      response,
+      session,
+      undefined,
+      resolveRequestHost(request.headers),
+    );
     return response;
   }
 }

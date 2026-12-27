@@ -1,5 +1,6 @@
 import type { PrismaClient } from "@/generated/prisma/client";
 import { prisma as defaultPrisma } from "@/libs/prisma";
+import { resolveLocalUserId } from "@/libs/resolveLocalUserId";
 import { mapLegacyDonationStatusToPaymentStatus } from "@/modules/crowdfunding/domain/mappers/DonationBridgeMapper";
 import type {
   CreateDonationData,
@@ -232,6 +233,7 @@ export class PrismaCrowdfundingRepository implements CrowdfundingRepository {
       }
 
       const amountNumber = Number(existing.amount);
+      const localVerifierId = await resolveLocalUserId(tx, params.verifiedById);
 
       const transaction = await tx.financialTransaction.create({
         data: {
@@ -241,7 +243,7 @@ export class PrismaCrowdfundingRepository implements CrowdfundingRepository {
           description: params.description,
           transactionDate: params.verifiedAt,
           referenceNo: existing.paymentRef ?? existing.id,
-          recordedById: params.verifiedById,
+          recordedById: localVerifierId,
         },
       });
 
@@ -277,7 +279,7 @@ export class PrismaCrowdfundingRepository implements CrowdfundingRepository {
           status: "VERIFIED",
           paymentStatus: "PAID",
           paidAt: params.verifiedAt,
-          verifiedById: params.verifiedById,
+          verifiedById: localVerifierId,
           verifiedAt: params.verifiedAt,
           financialTransactionId: transaction.id,
         },
@@ -307,12 +309,13 @@ export class PrismaCrowdfundingRepository implements CrowdfundingRepository {
     donationId: string,
     verifiedById: string,
   ): Promise<DonationRecord> {
+    const localVerifierId = await resolveLocalUserId(this.prisma, verifiedById);
     const updated = await this.prisma.donation.update({
       where: { id: donationId },
       data: {
         status: "REJECTED",
         paymentStatus: mapLegacyDonationStatusToPaymentStatus("REJECTED"),
-        verifiedById,
+        verifiedById: localVerifierId,
         verifiedAt: new Date(),
       },
       include: {
