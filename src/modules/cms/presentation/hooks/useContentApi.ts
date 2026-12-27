@@ -40,6 +40,7 @@ export function useContentApi() {
 
         const res = await fetch(`/api/contents?${params.toString()}`, {
           cache: "no-store",
+          credentials: "include",
         });
         const json =
           (await res.json()) as ApiEnvelope<PaginatedContentResponseDTO>;
@@ -65,6 +66,7 @@ export function useContentApi() {
       try {
         const res = await fetch(`/api/contents/${encodeURIComponent(id)}`, {
           cache: "no-store",
+          credentials: "include",
         });
         const json = (await res.json()) as ApiEnvelope<ContentResponseDTO>;
         if (!res.ok || !json.success || !json.data) {
@@ -91,6 +93,7 @@ export function useContentApi() {
       try {
         const res = await fetch("/api/contents", {
           method: "POST",
+          credentials: "include",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
@@ -120,6 +123,7 @@ export function useContentApi() {
       try {
         const res = await fetch(`/api/contents/${encodeURIComponent(id)}`, {
           method: "PATCH",
+          credentials: "include",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
@@ -145,6 +149,7 @@ export function useContentApi() {
     try {
       const res = await fetch(`/api/contents/${encodeURIComponent(id)}`, {
         method: "DELETE",
+        credentials: "include",
       });
       const json = (await res.json()) as ApiEnvelope<ContentResponseDTO>;
       if (!res.ok || !json.success) {
@@ -168,6 +173,7 @@ export function useContentApi() {
         `/api/contents/${encodeURIComponent(id)}/restore`,
         {
           method: "POST",
+          credentials: "include",
         },
       );
       const json = (await res.json()) as ApiEnvelope<ContentResponseDTO>;
