@@ -7,7 +7,9 @@ import type {
   ContentLocale,
   ContentStatus,
 } from "@/modules/cms/domain/types/ContentFilter";
+import { plainTextToTiptapJson } from "@/modules/organization/domain/value-objects/orgRichText";
 import { Button } from "@/shared-ui/components/Button";
+import { RichTextEditor } from "@/shared-ui/components/RichTextEditor";
 import SelectField from "@/shared-ui/components/SelectField";
 import TextAreaField from "@/shared-ui/components/TextAreaField";
 import TextField from "@/shared-ui/components/TextField";
@@ -48,7 +50,21 @@ export function ContentFormView({
   const [seoDescription, setSeoDescription] = useState(
     initialData?.seoDescription ?? "",
   );
-  const [body, setBody] = useState(initialData?.body ?? "");
+  const initialBodyJson = initialData?.body
+    ? plainTextToTiptapJson(initialData.body)
+    : "";
+  const draftKey = `ltmnu-cms-content-${initialData?.id ?? "new"}`;
+
+  const [body, setBody] = useState(initialBodyJson);
+  const [editorKey, setEditorKey] = useState(0);
+
+  function clearDraft() {
+    try {
+      window.localStorage.removeItem(draftKey);
+    } catch {
+      // Ignore storage errors
+    }
+  }
 
   function resetForm() {
     setTitle("");
@@ -58,6 +74,8 @@ export function ContentFormView({
     setSeoTitle("");
     setSeoDescription("");
     setBody("");
+    clearDraft();
+    setEditorKey((prev) => prev + 1);
   }
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -71,6 +89,7 @@ export function ContentFormView({
       seoDescription: seoDescription.trim() || null,
       body: body.trim() || null,
     });
+    clearDraft();
     if (!initialData) {
       resetForm();
     }
@@ -130,18 +149,22 @@ export function ContentFormView({
           onChange={(e) => setSeoDescription(e.target.value)}
         />
       </div>
-      <div className="md:col-span-2">
-        <TextAreaField
-          id="content-body"
-          label="Isi Konten Halaman"
+      <div className="space-y-1.5 md:col-span-2">
+        <p className="text-xs font-semibold text-slate-700">
+          Isi Konten Halaman
+        </p>
+        <RichTextEditor
+          key={`${draftKey}-${editorKey}`}
+          draftKey={draftKey}
+          initialJson={initialBodyJson || undefined}
+          mediaFolder="pages"
           placeholder="Tulis isi utama halaman statis atau keterangan section dinamis di sini..."
-          rows={10}
-          value={body}
-          onChange={(e) => setBody(e.target.value)}
+          minHeightClass="min-h-64"
+          onChangeJson={setBody}
         />
-        <p className="mt-1 text-xs text-slate-500">
-          Konten ini otomatis disanitasi sebelum ditampilkan pada halaman
-          publik.
+        <p className="text-xs text-slate-500">
+          Konten disimpan sebagai Tiptap JSON dan otomatis disanitasi (tautan
+          aman) sebelum dirender pada halaman publik.
         </p>
       </div>
       <div className="md:col-span-2 flex justify-end gap-2 pt-2">
