@@ -1,4 +1,5 @@
 import { cacheTag } from "next/cache";
+import { getCachedPublishedPosts } from "@/libs/publicCachedQueries";
 import { GetCmsLandingPageUseCase } from "@/modules/cms/application/usecases/GetCmsLandingPageUseCase";
 import { CMS_LOCALES } from "@/modules/cms/domain/value-objects/CmsLocale";
 import { PrismaCmsPageRepository } from "@/modules/cms/infrastructure/repo/PrismaCmsPageRepository";
@@ -27,15 +28,17 @@ export default async function LocalizedLandingPage({
   params,
 }: LocalePageProps) {
   const { locale } = await params;
-  const [page, portalData] = await Promise.all([
+  const [page, portalData, posts] = await Promise.all([
     getCachedLandingPage(locale),
     getCachedPortalHomeData(),
+    getCachedPublishedPosts(),
   ]);
 
   return (
     <LandingPageSection
       page={page}
       publications={portalData.featuredPublications}
+      latestPosts={posts}
     />
   );
 }

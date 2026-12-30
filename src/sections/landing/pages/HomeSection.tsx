@@ -1,4 +1,5 @@
 import type { ExecutiveSummaryMetrics } from "@/libs/publicCachedQueries";
+import type { PostRecord } from "@/modules/editorial/domain/interfaces/EditorialInterfaces";
 import type { HeroSlideRecord } from "@/modules/hero/domain/interfaces/HeroSlideInterfaces";
 import type { OrganizationTimelineRecord } from "@/modules/organization/domain/interfaces/OrganizationTimelineInterfaces";
 import type { PriorityProgramRecord } from "@/modules/program/domain/interfaces/PriorityProgramInterfaces";
@@ -8,12 +9,14 @@ import { HomeExecutiveSummary } from "@/sections/landing/organisms/HomeExecutive
 import { HomeTakmirDigitalSection } from "@/sections/landing/organisms/HomeTakmirDigitalSection";
 import { HomeOrganizationTimeline } from "@/sections/organization/organisms/HomeOrganizationTimeline";
 import { HomePriorityPrograms } from "@/sections/program/organisms/HomePriorityPrograms";
+import { PublicationHomeSection } from "@/sections/publication/organisms/PublicationHomeSection";
 
 interface HomeSectionProps {
   readonly slides: readonly HeroSlideRecord[];
   readonly takmirDigital: TakmirDigitalSectionRecord | null;
   readonly timelineItems: readonly OrganizationTimelineRecord[];
   readonly programs: readonly PriorityProgramRecord[];
+  readonly posts: readonly PostRecord[];
   readonly summary: ExecutiveSummaryMetrics;
   readonly orgName: string;
   readonly skNumber: string;
@@ -24,6 +27,7 @@ export function HomeSection({
   takmirDigital,
   timelineItems,
   programs,
+  posts,
   summary,
   orgName,
   skNumber,
@@ -57,6 +61,15 @@ export function HomeSection({
           <HomePriorityPrograms programs={programs} />
         </div>
       </div>
+
+      {/* Band 4.5: Publikasi Terbaru */}
+      {posts.length > 0 ? (
+        <div className="relative border-b border-slate-200/70 bg-gradient-to-br from-white via-slate-50/70 to-emerald-50/50 py-14 sm:py-16">
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <PublicationHomeSection items={posts} />
+          </div>
+        </div>
+      ) : null}
 
       {/* Band 5: Ringkasan Eksekutif (Slate Lembut → Putih → Emas Hangat → Zamrud Tipis) */}
       <div className="relative bg-gradient-to-tr from-slate-100/95 via-white to-amber-50/80 py-14 sm:py-16">
