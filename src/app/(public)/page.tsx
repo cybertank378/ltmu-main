@@ -5,6 +5,7 @@ import {
   getCachedOrgProfile,
   getCachedOrgTimeline,
   getCachedPriorityPrograms,
+  getCachedPublishedPosts,
   getCachedTakmirDigitalSection,
 } from "@/libs/publicCachedQueries";
 import { HomeSection } from "@/sections/landing/pages/HomeSection";
@@ -16,15 +17,23 @@ export const metadata: Metadata = {
 };
 
 export default async function SerambiHomePage() {
-  const [slides, takmirDigital, timelineItems, programs, profile, summary] =
-    await Promise.all([
-      getCachedHeroSlides(),
-      getCachedTakmirDigitalSection(),
-      getCachedOrgTimeline(),
-      getCachedPriorityPrograms(),
-      getCachedOrgProfile(),
-      getCachedExecutiveSummary(),
-    ]);
+  const [
+    slides,
+    takmirDigital,
+    timelineItems,
+    programs,
+    posts,
+    profile,
+    summary,
+  ] = await Promise.all([
+    getCachedHeroSlides(),
+    getCachedTakmirDigitalSection(),
+    getCachedOrgTimeline(),
+    getCachedPriorityPrograms(),
+    getCachedPublishedPosts(),
+    getCachedOrgProfile(),
+    getCachedExecutiveSummary(),
+  ]);
 
   return (
     <HomeSection
@@ -32,6 +41,7 @@ export default async function SerambiHomePage() {
       takmirDigital={takmirDigital}
       timelineItems={timelineItems}
       programs={programs}
+      posts={posts}
       summary={summary}
       orgName={profile?.name ?? "LTMNU Kota Tangerang"}
       skNumber={
