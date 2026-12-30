@@ -61,7 +61,7 @@ export function FloatingWhatsApp({
           type: "error",
           text:
             payload?.error?.message ??
-            "Gagal mengirim pesan. Silakan periksa isian Anda dan coba lagi.",
+            `Gagal mengirim pesan (HTTP ${response.status}). Silakan coba beberapa saat lagi.`,
         });
         return;
       }
