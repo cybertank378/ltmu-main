@@ -3,9 +3,18 @@ import { z } from "zod";
 import { env } from "@/core/config/env";
 import { logger } from "@/libs/logger";
 import { getCachedSiteSettings } from "@/libs/publicCachedQueries";
+import {
+  appendChatMessage,
+  resolveOrCreateChatSession,
+} from "@/libs/whatsappChatStore";
 import { cmsRateLimiters, extractClientIp } from "@/security/rateLimiter";
 
 const sendWhatsappSchema = z.object({
+  sessionId: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9_-]{4,64}$/, "Format sessionId tidak valid.")
+    .optional(),
   name: z
     .string()
     .trim()
@@ -19,7 +28,7 @@ const sendWhatsappSchema = z.object({
   message: z
     .string()
     .trim()
-    .min(5, "Pesan minimal 5 karakter.")
+    .min(1, "Pesan tidak boleh kosong.")
     .max(1500, "Pesan maksimal 1500 karakter."),
 });
 
@@ -35,6 +44,44 @@ function normalizeIndonesianPhone(raw: string): string | null {
     return `62${digits}`;
   }
   return digits;
+}
+
+function extractWahaMessageId(rawBody: string): string | undefined {
+  if (!rawBody) {
+    return undefined;
+  }
+  try {
+    const parsed: unknown = JSON.parse(rawBody);
+    if (typeof parsed !== "object" || parsed === null) {
+      return undefined;
+    }
+    const record = parsed as Record<string, unknown>;
+    if (typeof record.id === "string" && record.id.trim().length > 0) {
+      return record.id.trim();
+    }
+    if (typeof record.id === "object" && record.id !== null) {
+      const idObj = record.id as Record<string, unknown>;
+      if (typeof idObj._serialized === "string") {
+        return idObj._serialized;
+      }
+    }
+    const dataObj = record._data;
+    if (typeof dataObj === "object" && dataObj !== null) {
+      const innerId = (dataObj as Record<string, unknown>).id;
+      if (typeof innerId === "string") {
+        return innerId;
+      }
+      if (typeof innerId === "object" && innerId !== null) {
+        const serialized = (innerId as Record<string, unknown>)._serialized;
+        if (typeof serialized === "string") {
+          return serialized;
+        }
+      }
+    }
+    return undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
@@ -145,6 +192,12 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     );
   }
 
+  const chatSession = await resolveOrCreateChatSession({
+    sessionId: parsed.data.sessionId,
+    visitorName: parsed.data.name,
+    visitorPhone: senderPhone,
+  });
+
   const session = env.WA_SELF_HOSTED_SESSION || "default";
   const text = [
     "*Pesan Baru dari Portal LTMNU*",
@@ -152,6 +205,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     `No. WA: ${senderPhone}`,
     "",
     parsed.data.message,
+    "",
+    `[#CHAT-${chatSession.shortCode}]`,
   ].join("\n");
 
   const chatId = `${targetDigits}@c.us`;
@@ -174,16 +229,14 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       signal: AbortSignal.timeout(20_000),
     });
 
+    const responseBody = await response.text().catch(() => "");
+
     if (!response.ok) {
-      const responseBody = await response
-        .text()
-        .then((raw) => raw.slice(0, 500))
-        .catch(() => "");
       logger.error("whatsapp_gateway_send_failed", {
         status: response.status,
         session,
         chatId,
-        responseBody,
+        responseBody: responseBody.slice(0, 500),
       });
       return NextResponse.json(
         {
@@ -198,10 +251,18 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       );
     }
 
+    const wahaMessageId = extractWahaMessageId(responseBody);
+    const savedMessage = await appendChatMessage(chatSession.sessionId, {
+      sender: "USER",
+      text: parsed.data.message,
+      wahaMessageId,
+    });
+
     return NextResponse.json({
       success: true,
-      message:
-        "Pesan berhasil dikirim ke WhatsApp Sekretariat LTMNU Kota Tangerang.",
+      sessionId: chatSession.sessionId,
+      shortCode: chatSession.shortCode,
+      message: savedMessage,
     });
   } catch (error) {
     logger.error("whatsapp_gateway_unreachable", {
