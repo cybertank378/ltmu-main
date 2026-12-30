@@ -88,10 +88,29 @@ const envSchema = z.object({
 export type AppEnv = z.infer<typeof envSchema>;
 
 function emptyToUndefined(value: string | undefined): string | undefined {
-  if (!value || value.trim().length === 0) {
+  if (!value) {
     return undefined;
   }
-  return value.trim();
+  const trimmed = value.trim();
+  if (trimmed.length === 0) {
+    return undefined;
+  }
+  return trimmed;
+}
+
+function cleanEnvValue(value: string | undefined): string | undefined {
+  const trimmed = emptyToUndefined(value);
+  if (!trimmed) {
+    return undefined;
+  }
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    const unwrapped = trimmed.slice(1, -1).trim();
+    return unwrapped.length > 0 ? unwrapped : undefined;
+  }
+  return trimmed;
 }
 
 export function parseEnv(
@@ -188,11 +207,11 @@ export function parseEnv(
     PAYMENT_WEBHOOK_SECRET: emptyToUndefined(rawEnv.PAYMENT_WEBHOOK_SECRET),
     QRIS_WEBHOOK_SECRET: emptyToUndefined(rawEnv.QRIS_WEBHOOK_SECRET),
     REDIS_URL: emptyToUndefined(rawEnv.REDIS_URL),
-    WA_SELF_HOSTED_BASE_URL: emptyToUndefined(rawEnv.WA_SELF_HOSTED_BASE_URL),
+    WA_SELF_HOSTED_BASE_URL: cleanEnvValue(rawEnv.WA_SELF_HOSTED_BASE_URL),
     WA_SELF_HOSTED_SESSION:
-      emptyToUndefined(rawEnv.WA_SELF_HOSTED_SESSION) ?? "default",
-    WA_SELF_HOSTED_API_KEY: emptyToUndefined(rawEnv.WA_SELF_HOSTED_API_KEY),
-    WA_SEKRETARIAT_NUMBER: emptyToUndefined(rawEnv.WA_SEKRETARIAT_NUMBER),
+      cleanEnvValue(rawEnv.WA_SELF_HOSTED_SESSION) ?? "default",
+    WA_SELF_HOSTED_API_KEY: cleanEnvValue(rawEnv.WA_SELF_HOSTED_API_KEY),
+    WA_SEKRETARIAT_NUMBER: cleanEnvValue(rawEnv.WA_SEKRETARIAT_NUMBER),
   });
 }
 

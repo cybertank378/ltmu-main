@@ -154,6 +154,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     parsed.data.message,
   ].join("\n");
 
+  const chatId = `${targetDigits}@c.us`;
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
   };
@@ -167,16 +168,22 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       headers,
       body: JSON.stringify({
         session,
-        chatId: `${targetDigits}@c.us`,
+        chatId,
         text,
       }),
-      signal: AbortSignal.timeout(10_000),
+      signal: AbortSignal.timeout(20_000),
     });
 
     if (!response.ok) {
+      const responseBody = await response
+        .text()
+        .then((raw) => raw.slice(0, 500))
+        .catch(() => "");
       logger.error("whatsapp_gateway_send_failed", {
         status: response.status,
         session,
+        chatId,
+        responseBody,
       });
       return NextResponse.json(
         {
