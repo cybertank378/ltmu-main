@@ -142,6 +142,10 @@ export const publicApiRateLimiters = {
   directory: createRateLimiter({ windowMs: ONE_MINUTE_MS, maxRequests: 60 }),
   exportCsv: createRateLimiter({ windowMs: ONE_MINUTE_MS, maxRequests: 10 }),
   tvSummary: createRateLimiter({ windowMs: ONE_MINUTE_MS, maxRequests: 60 }),
+  whatsappMessages: createRateLimiter({
+    windowMs: ONE_MINUTE_MS,
+    maxRequests: 60,
+  }),
 };
 
 export const cmsRateLimiters = {
