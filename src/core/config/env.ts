@@ -83,6 +83,7 @@ const envSchema = z.object({
   WA_SELF_HOSTED_SESSION: z.string().min(1).default("default"),
   WA_SELF_HOSTED_API_KEY: z.string().min(1).optional(),
   WA_SEKRETARIAT_NUMBER: z.string().min(1).optional(),
+  WA_WEBHOOK_SECRET: z.string().min(1).optional(),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;
@@ -212,6 +213,7 @@ export function parseEnv(
       cleanEnvValue(rawEnv.WA_SELF_HOSTED_SESSION) ?? "default",
     WA_SELF_HOSTED_API_KEY: cleanEnvValue(rawEnv.WA_SELF_HOSTED_API_KEY),
     WA_SEKRETARIAT_NUMBER: cleanEnvValue(rawEnv.WA_SEKRETARIAT_NUMBER),
+    WA_WEBHOOK_SECRET: cleanEnvValue(rawEnv.WA_WEBHOOK_SECRET),
   });
 }
 
