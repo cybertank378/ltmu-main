@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   reactCompiler: true,
   htmlLimitedBots: /.*/,
+  experimental: {
+    serverActions: {
+      allowedOrigins: ["ltmnukotatangerang.com", "www.ltmnukotatangerang.com"],
+    },
+  },
   compiler: {
     removeConsole:
       process.env.NODE_ENV === "production"
